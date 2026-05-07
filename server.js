@@ -4,17 +4,23 @@
 
 import express from 'express';
 import session from 'express-session';
+import SQLiteStoreFactory from 'better-sqlite3-session-store';
+import Database from 'better-sqlite3';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import db, { getUser } from './lib/db.js';
+
+const SQLiteStore = SQLiteStoreFactory(session);
+const sessionDb = new Database(path.join(path.dirname(fileURLToPath(import.meta.url)), 'data', 'sessions.db'));
 import todayRouter      from './routes/today.js';
 import lodestarRouter   from './routes/lodestar.js';
 import wanderingsRouter from './routes/wanderings.js';
 import holdingsRouter   from './routes/holdings.js';
 import authRouter       from './routes/auth.js';
 import checkoutRouter   from './routes/checkout.js';
+import accountRouter    from './routes/account.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3032;
@@ -25,11 +31,20 @@ const app = express();
 // trust the nginx proxy for correct req.protocol / req.ip
 app.set('trust proxy', 1);
 
+// IMPORTANT: the Stripe webhook needs the raw request body to verify the
+// signature, so we mount it BEFORE the JSON / urlencoded parsers below.
+// The route inside checkoutRouter declares its own express.raw() handler.
+app.use('/webhooks/stripe', checkoutRouter);
+
 app.use(express.urlencoded({ extended: false }));
 app.use(express.json({ limit: '2mb' }));
 
 app.use(session({
   name: 'mansion.sid',
+  store: new SQLiteStore({
+    client: sessionDb,
+    expired: { clear: true, intervalMs: 15 * 60 * 1000 }, // sweep every 15min
+  }),
   secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
   resave: false,
   saveUninitialized: false,
@@ -70,6 +85,7 @@ app.use('/',           todayRouter);
 app.use('/lodestar',   lodestarRouter);
 app.use('/wanderings', wanderingsRouter);
 app.use('/',           holdingsRouter);
+app.use('/',           accountRouter);
 app.use('/',           authRouter);
 app.use('/',           checkoutRouter);
 
