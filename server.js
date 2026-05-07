@@ -22,6 +22,8 @@ import authRouter       from './routes/auth.js';
 import checkoutRouter   from './routes/checkout.js';
 import accountRouter    from './routes/account.js';
 import pageRouter       from './routes/page.js';
+import marksRouter      from './routes/marks.js';
+import quillRouter      from './routes/quill.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3032;
@@ -86,6 +88,8 @@ app.use('/',           todayRouter);
 app.use('/lodestar',   lodestarRouter);
 app.use('/wanderings', wanderingsRouter);
 app.use('/',           pageRouter);
+app.use('/',           marksRouter);
+app.use('/',           quillRouter);
 app.use('/',           holdingsRouter);
 app.use('/',           accountRouter);
 app.use('/',           authRouter);

@@ -221,13 +221,57 @@ function formatGloss(s) {
     .replace(/(^|\W)\*([^*]+)\*(\W|$)/g, '$1<i>$2</i>$3');
 }
 
+// ────────── Diversions ──────────
+const GAMES = [
+  { id: 'klondike', name: 'Klondike Solitaire', desc: 'A patient, well-trodden path. The classic 52-card patience.', glyph: '♠', cloth: '#1d3a4f', ink: '#e8d4a8', url: '/mansion/games/klondike.html' },
+  // Add chess / sudoku / go later
+];
+
+router.get('/diversions', (req, res) => {
+  const user = req.user || null;
+  const tiles = GAMES.map(g => `
+<a class="div-card" href="${escapeHtml(g.url)}">
+  <div class="div-cover" style="background:${escapeHtml(g.cloth)}; color:${escapeHtml(g.ink)};">
+    <div class="div-glyph">${escapeHtml(g.glyph)}</div>
+    <div class="div-name">${escapeHtml(g.name)}</div>
+  </div>
+  <div class="div-desc">${escapeHtml(g.desc)}</div>
+</a>`).join('');
+  const body = `
+<p class="kicker"><a href="/mansion/wanderings" style="color:var(--ink-3)">← Wanderings</a></p>
+<h1 class="page-title">Diversions</h1>
+<p class="page-subtitle">A short game between chapters. Five minutes, then back to the book.</p>
+
+<div class="div-grid">${tiles}</div>
+
+<style>
+.div-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 28px; margin-top: 24px; }
+.div-card { display: block; }
+.div-cover {
+  aspect-ratio: 5 / 3; padding: 28px 24px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 18px -10px rgba(0,0,0,0.18);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+.div-card:hover .div-cover { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 14px 28px -10px rgba(0,0,0,0.28); }
+.div-cover::before, .div-cover::after { content: ''; position: absolute; left: 14px; right: 14px; height: 1px; background: currentColor; opacity: 0.35; }
+.div-cover::before { top: 14px; } .div-cover::after { bottom: 14px; }
+.div-glyph { font-family: var(--serif-display); font-size: 60px; line-height: 1; margin-bottom: 14px; }
+.div-name { font-family: var(--serif-display); font-weight: 400; font-size: 18px; letter-spacing: 0.5px; }
+.div-desc { margin-top: 14px; font-family: var(--serif-old); font-style: italic; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+</style>
+`;
+  res.send(layout({ title: 'Diversions', body, user, surface: 'wanderings' }));
+});
+
 // ────────── stubs for the other rooms (full builds in Day 2-4) ──────────
 const STUBS = {
   oasis: { title: 'The Oasis', subtitle: 'A clearing, glimpsed through trees.', body: `<p class="empty">Opening soon. Six moods, hand-curated, public-domain fine art only.</p>` },
   folio: { title: 'The Folio', subtitle: 'Plates, engravings, and prints.', body: `<p class="empty">Opening soon. ~50 plates from the Met Open Access archive.</p>` },
   kinema: { title: 'Kinema', subtitle: 'Five quiet silents.', body: `<p class="empty">Opening soon. Embedded from the Internet Archive.</p>` },
   airs: { title: 'Airs', subtitle: 'Music for reading.', body: `<p class="empty">Opening soon. Six soundscapes, each tuned to an author.</p>` },
-  diversions: { title: 'Diversions', subtitle: 'A short break.', body: `<p class="empty">Klondike opens here.</p><div class="actions" style="justify-content:center; margin-top:24px;"><a class="btn" href="/readingroom/games/klondike.html">Play Klondike →</a></div>` },
 };
 
 for (const [k, v] of Object.entries(STUBS)) {

@@ -105,8 +105,9 @@ router.get('/page/lodestar/:id/:chapter?', (req, res) => {
   const userIdx1 = chapterIdx + 1;
   const total = content.chapters.length;
 
-  // build chapter body
-  const paragraphs = ch.paragraphs.map(p => `<p>${formatInline(p)}</p>`).join('\n');
+  // build chapter body. Each paragraph gets a stable index so we can
+  // record selections as `chapterIdx:paraIdx:start:end` (a poor-man's CFI).
+  const paragraphs = ch.paragraphs.map((p, i) => `<p data-p="${i}">${formatInline(p)}</p>`).join('\n');
 
   // navigation
   const prevBtn = chapterIdx > 0
@@ -136,18 +137,39 @@ router.get('/page/lodestar/:id/:chapter?', (req, res) => {
     <a class="page-back" href="/mansion/lodestar/${escapeHtml(b.id)}">← ${escapeHtml(b.title)}</a>
     <span class="page-progress">Chapter ${userIdx1} of ${total}${isSample ? ' · sample' : ''}</span>
     <div class="page-controls">
+      <button class="page-ctl" data-act="marks" title="Highlights and bookmarks">⁂</button>
       <button class="page-ctl" data-act="bigger" title="Larger type">A+</button>
       <button class="page-ctl" data-act="smaller" title="Smaller type">A−</button>
       <button class="page-ctl" data-act="theme" title="Theme">◐</button>
     </div>
   </header>
 
-  <article class="page-content">
+  <article class="page-content" data-book="${escapeHtml(b.id)}" data-chapter="${chapterIdx}" data-owns="${owns ? '1' : '0'}">
     <p class="page-kicker">${escapeHtml(b.title)} · ${escapeHtml(b.author)}</p>
     <h1 class="page-chapter-title">${escapeHtml(ch.title)}</h1>
     ${paragraphs}
     ${samplePaywall}
   </article>
+
+  <!-- Floating highlight button — appears on text selection (owners only) -->
+  <div id="page-hilite-btn" hidden role="button" tabindex="0" aria-label="Highlight selection">
+    <span class="hl-glyph">✎</span> Highlight
+  </div>
+
+  <!-- Marks panel — slides in from the right -->
+  <aside id="page-marks-panel" hidden aria-label="Highlights and bookmarks">
+    <header class="marks-header">
+      <span class="marks-title">Marks</span>
+      <button class="marks-close" type="button" aria-label="Close">×</button>
+    </header>
+    <div class="marks-tabs">
+      <button class="marks-tab active" data-tab="highlights">Highlights</button>
+      <button class="marks-tab" data-tab="bookmarks">Bookmarks</button>
+    </div>
+    <div class="marks-list" id="marks-list">
+      <p class="marks-empty">No marks yet.</p>
+    </div>
+  </aside>
 
   <nav class="page-nav">
     ${prevBtn}
@@ -212,6 +234,79 @@ body.surface-page { background: var(--paper); }
   font-family: var(--serif-old); font-style: italic; color: var(--ink-3);
 }
 .page-nav-toc:hover { color: var(--accent); }
+
+/* Highlight rendering */
+.page-content .hl {
+  background: rgba(176, 147, 90, 0.22);
+  padding: 0 1px;
+  border-bottom: 1px solid rgba(176, 147, 90, 0.6);
+  cursor: pointer;
+}
+body.reader-lamp .page-content .hl {
+  background: rgba(216, 184, 116, 0.22);
+  border-bottom-color: rgba(216, 184, 116, 0.55);
+}
+
+/* Floating Highlight button */
+#page-hilite-btn {
+  position: absolute; z-index: 30;
+  background: var(--ink); color: var(--paper);
+  font-family: var(--sans); font-size: 12px; letter-spacing: 0.6px;
+  text-transform: uppercase; padding: 8px 14px;
+  border-radius: 2px; cursor: pointer; user-select: none;
+  box-shadow: 0 4px 14px -4px rgba(0,0,0,0.35);
+  display: flex; align-items: center; gap: 6px;
+}
+#page-hilite-btn .hl-glyph { font-size: 13px; opacity: 0.85; }
+#page-hilite-btn:hover { background: var(--accent); }
+
+/* Marks panel */
+#page-marks-panel {
+  position: fixed; top: 0; right: 0; bottom: 0; width: min(380px, 100vw);
+  background: var(--paper); border-left: var(--hairline);
+  z-index: 40; display: flex; flex-direction: column;
+  box-shadow: -10px 0 30px -15px rgba(0,0,0,0.18);
+}
+body.reader-lamp #page-marks-panel { background: #1A1610; border-left-color: rgba(216,201,168,.15); }
+body.reader-sepia #page-marks-panel { background: #F5EFE0; }
+.marks-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 22px; border-bottom: var(--hairline);
+  font-family: var(--sans); font-size: 13px; letter-spacing: 0.6px; text-transform: uppercase;
+  color: var(--ink-2);
+}
+.marks-close {
+  background: transparent; border: 0; font-size: 22px; line-height: 1;
+  color: var(--ink-3); cursor: pointer; padding: 0 4px;
+}
+.marks-close:hover { color: var(--ink); }
+.marks-tabs { display: flex; border-bottom: var(--hairline); }
+.marks-tab {
+  flex: 1; background: transparent; border: 0; padding: 12px 0;
+  font-family: var(--sans); font-size: 12px; letter-spacing: 0.5px;
+  color: var(--ink-3); cursor: pointer; border-bottom: 2px solid transparent;
+}
+.marks-tab.active { color: var(--ink); border-bottom-color: var(--gold); }
+.marks-list { flex: 1; overflow-y: auto; padding: 18px 22px; }
+.marks-empty { font-family: var(--serif-old); font-style: italic; color: var(--ink-3); text-align: center; margin-top: 32px; }
+.mark-row {
+  border-bottom: var(--hairline); padding: 14px 0; cursor: pointer;
+}
+.mark-row:last-child { border-bottom: 0; }
+.mark-text {
+  font-family: var(--serif-old); font-style: italic; font-size: 14px;
+  color: var(--ink); line-height: 1.5; margin: 0 0 6px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.mark-loc {
+  font-family: var(--sans); font-size: 11px; color: var(--ink-3);
+  letter-spacing: 0.4px; display: flex; justify-content: space-between;
+}
+.mark-del {
+  background: transparent; border: 0; color: var(--ink-3);
+  font-family: var(--sans); font-size: 11px; cursor: pointer; padding: 0;
+}
+.mark-del:hover { color: var(--accent); }
 
 .sample-paywall {
   margin: 56px auto 0; max-width: 540px;
@@ -298,6 +393,209 @@ body.reader-lamp .page-ctl { color: #D8C9A8; border-color: rgba(216,201,168,.15)
       if (a && a.textContent.includes('Next')) a.click();
     }
   });
+
+  // ─────────── HIGHLIGHTS ───────────
+  // CFI shape: "chapterIdx:paraIdx:startOffset:endOffset"
+  // We store the plain start/end character offsets within a single paragraph.
+  // Cross-paragraph selections are clipped to the first paragraph's tail.
+
+  const article = document.querySelector('.page-content');
+  if (!article) return;
+  const bookId = article.dataset.book;
+  const chapterIdx = parseInt(article.dataset.chapter, 10);
+  const owns = article.dataset.owns === '1';
+  const hlBtn = document.getElementById('page-hilite-btn');
+  const panel = document.getElementById('page-marks-panel');
+  const marksList = document.getElementById('marks-list');
+  let activeTab = 'highlights';
+  let lastSelectionRange = null;
+
+  function paraOf(node) {
+    while (node && node.nodeType !== 1) node = node.parentNode;
+    while (node && !(node.tagName === 'P' && node.dataset.p != null)) node = node.parentNode;
+    return node;
+  }
+
+  // Get character offset of a selection point within the paragraph's plain text.
+  function offsetInParagraph(p, container, offset) {
+    if (!p || !p.contains(container)) return -1;
+    let pos = 0;
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node === container) return pos + offset;
+      pos += node.nodeValue.length;
+    }
+    return -1;
+  }
+
+  // Hide the floating Highlight button.
+  function hideHlBtn() { hlBtn.hidden = true; lastSelectionRange = null; }
+
+  document.addEventListener('selectionchange', () => {
+    if (!owns) { hideHlBtn(); return; }
+    const sel = window.getSelection();
+    if (!sel || sel.isCollapsed || !sel.rangeCount) { hideHlBtn(); return; }
+    const range = sel.getRangeAt(0);
+    const pStart = paraOf(range.startContainer);
+    const pEnd   = paraOf(range.endContainer);
+    if (!pStart || pStart !== pEnd) { hideHlBtn(); return; }   // single-paragraph only, v1
+    const text = range.toString().trim();
+    if (text.length < 2 || text.length > 1500) { hideHlBtn(); return; }
+    lastSelectionRange = range.cloneRange();
+    const rect = range.getBoundingClientRect();
+    if (!rect.width || !rect.height) { hideHlBtn(); return; }
+    // Position above selection, offset by scroll.
+    hlBtn.hidden = false;
+    const top = window.scrollY + rect.top - hlBtn.offsetHeight - 10;
+    const left = window.scrollX + rect.left + rect.width / 2 - hlBtn.offsetWidth / 2;
+    hlBtn.style.top  = Math.max(8, top)  + 'px';
+    hlBtn.style.left = Math.max(8, left) + 'px';
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    if (e.target !== hlBtn && !hlBtn.contains(e.target)) hideHlBtn();
+  });
+
+  hlBtn.addEventListener('click', async () => {
+    const range = lastSelectionRange;
+    if (!range) return;
+    const p = paraOf(range.startContainer);
+    const paraIdx = parseInt(p.dataset.p, 10);
+    const start = offsetInParagraph(p, range.startContainer, range.startOffset);
+    const end   = offsetInParagraph(p, range.endContainer,   range.endOffset);
+    if (start < 0 || end < 0 || end <= start) { hideHlBtn(); return; }
+    const text = range.toString();
+    const cfi = chapterIdx + ':' + paraIdx + ':' + start + ':' + end;
+    hideHlBtn();
+    window.getSelection().removeAllRanges();
+    try {
+      const r = await fetch('/mansion/api/marks/highlights/lodestar_book/' + encodeURIComponent(bookId), {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ cfi, text }),
+      });
+      if (r.status === 401) { alert('Sign in to highlight.'); return; }
+      if (r.status === 403) { alert('Buy this book to highlight.'); return; }
+      if (!r.ok) throw new Error('save failed');
+      const { id } = await r.json();
+      paintHighlight({ id, cfi, text });
+    } catch (e) { console.error(e); alert('Could not save highlight.'); }
+  });
+
+  // Paint a highlight onto the page text.
+  function paintHighlight(h) {
+    const [chStr, pStr, sStr, eStr] = String(h.cfi).split(':');
+    if (parseInt(chStr, 10) !== chapterIdx) return;       // not this chapter
+    const p = article.querySelector('p[data-p="' + pStr + '"]');
+    if (!p) return;
+    const start = parseInt(sStr, 10), end = parseInt(eStr, 10);
+    // Walk text nodes, find the start and end, wrap that region in a span.hl.
+    let pos = 0; let startNode, startOff, endNode, endOff;
+    const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while ((n = walker.nextNode())) {
+      const len = n.nodeValue.length;
+      if (!startNode && pos + len >= start) { startNode = n; startOff = start - pos; }
+      if (!endNode   && pos + len >= end)   { endNode   = n; endOff   = end - pos; break; }
+      pos += len;
+    }
+    if (!startNode || !endNode) return;
+    try {
+      const range = document.createRange();
+      range.setStart(startNode, startOff);
+      range.setEnd(endNode, endOff);
+      const span = document.createElement('span');
+      span.className = 'hl';
+      span.dataset.hid = h.id;
+      range.surroundContents(span);
+    } catch (_) { /* surroundContents fails across element boundaries; skip */ }
+  }
+
+  // ─────────── MARKS PANEL ───────────
+  const marksBtn = document.querySelector('.page-ctl[data-act="marks"]');
+  marksBtn.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    if (!panel.hidden) loadMarks();
+  });
+  panel.querySelector('.marks-close').addEventListener('click', () => { panel.hidden = true; });
+  panel.querySelectorAll('.marks-tab').forEach(t => {
+    t.addEventListener('click', () => {
+      panel.querySelectorAll('.marks-tab').forEach(x => x.classList.toggle('active', x === t));
+      activeTab = t.dataset.tab;
+      loadMarks();
+    });
+  });
+
+  async function loadMarks() {
+    const url = '/mansion/api/marks/' + activeTab + '/lodestar_book/' + encodeURIComponent(bookId);
+    try {
+      const r = await fetch(url);
+      if (r.status === 401 || r.status === 403) {
+        marksList.innerHTML = '<p class="marks-empty">' + (r.status === 401 ? 'Sign in to keep marks.' : 'Buy this book to keep marks.') + '</p>';
+        return;
+      }
+      const data = await r.json();
+      const items = data.highlights || data.bookmarks || [];
+      if (!items.length) {
+        marksList.innerHTML = '<p class="marks-empty">No ' + activeTab + ' yet.</p>';
+        return;
+      }
+      marksList.innerHTML = items.map(it => {
+        const [chN, pN] = String(it.cfi).split(':');
+        const text = it.text || it.note || '—';
+        return '<div class="mark-row" data-cfi="' + escapeAttr(it.cfi) + '">' +
+               '<p class="mark-text">' + escapeText(text) + '</p>' +
+               '<div class="mark-loc"><span>Chapter ' + (parseInt(chN,10) + 1) + '</span>' +
+               '<button class="mark-del" data-id="' + escapeAttr(it.id) + '" data-kind="' + activeTab + '">Remove</button></div>' +
+               '</div>';
+      }).join('');
+      marksList.querySelectorAll('.mark-row').forEach(row => {
+        row.addEventListener('click', (e) => {
+          if (e.target.classList.contains('mark-del')) return;
+          const cfi = row.dataset.cfi;
+          const [chN] = cfi.split(':');
+          const targetCh = parseInt(chN, 10) + 1;
+          if (targetCh - 1 === chapterIdx) {
+            // same chapter — scroll to it
+            const span = article.querySelector('.hl[data-hid="' + items.find(i => i.cfi === cfi)?.id + '"]');
+            if (span) { span.scrollIntoView({ behavior: 'smooth', block: 'center' }); panel.hidden = true; }
+          } else {
+            location.href = '/mansion/page/lodestar/' + encodeURIComponent(bookId) + '/' + targetCh + '#cfi=' + encodeURIComponent(cfi);
+          }
+        });
+      });
+      marksList.querySelectorAll('.mark-del').forEach(b => {
+        b.addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const id = b.dataset.id;
+          const kind = b.dataset.kind === 'highlights' ? 'highlights' : 'bookmarks';
+          await fetch('/mansion/api/marks/' + kind + '/' + encodeURIComponent(id), { method: 'DELETE' });
+          // remove inline highlight if present
+          if (kind === 'highlights') {
+            const span = article.querySelector('.hl[data-hid="' + id + '"]');
+            if (span) {
+              const parent = span.parentNode;
+              while (span.firstChild) parent.insertBefore(span.firstChild, span);
+              parent.removeChild(span);
+              parent.normalize();
+            }
+          }
+          loadMarks();
+        });
+      });
+    } catch (e) { console.error(e); }
+  }
+  function escapeAttr(s) { return String(s).replace(/["&<>]/g, c => ({'"':'&quot;','&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+  function escapeText(s) { return String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+
+  // On load: paint existing highlights for THIS chapter.
+  if (owns) {
+    fetch('/mansion/api/marks/highlights/lodestar_book/' + encodeURIComponent(bookId))
+      .then(r => r.ok ? r.json() : { highlights: [] })
+      .then(data => (data.highlights || []).forEach(paintHighlight))
+      .catch(() => {});
+  }
 })();
 </script>
 `;
