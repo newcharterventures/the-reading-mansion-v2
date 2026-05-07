@@ -1,8 +1,8 @@
 node_modules/
-data/mansion.db
-data/mansion.db-journal
-data/mansion.db-wal
-data/mansion.db-shm
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
 .env
 .env.local
 *.log
