@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { layout, escapeHtml } from '../views/layout.js';
 import { LODESTAR_BOOKS, lodestarById, PRICING } from '../lib/catalog.js';
 import { userOwns } from '../lib/db.js';
+import { loadBookContent } from '../lib/books.js';
 
 const router = Router();
 
@@ -88,14 +89,46 @@ router.get('/:id', (req, res) => {
   </div>
 </section>
 
-<hr class="section-rule">
+${(() => {
+    const content = loadBookContent(b.id);
+    const intro = content?.introduction_md;
+    if (!intro) {
+      return `<hr class="section-rule">
 <p class="kicker">From the editors' introduction</p>
 <div style="max-width: var(--maxw-text); font-family: var(--serif-text); font-size: 17px; line-height: 1.7; color: var(--ink-2);">
   <p style="font-family: var(--serif-old); font-style: italic; font-size: 19px; color: var(--ink);">
     Each Lodestar volume opens with a freshly-commissioned introduction — not a recycled academic preface, but a quiet, considered essay written for the reader who is opening this particular book today.
   </p>
-  <p>${owns ? 'Open the book to read the full introduction.' : 'Buy the book to read the full introduction.'}</p>
-</div>
+  <p>An introduction for this volume is being prepared.</p>
+</div>`;
+    }
+
+    // Render the intro: full for owners, ~400-word teaser for non-owners.
+    const fullText = intro.replace(/^# Introduction.*?\n+/m, '').replace(/\n*\u2014 The Editors, Lodestar Editions\s*$/, '').trim();
+    const paragraphs = fullText.split(/\n{2,}/);
+    const visible = owns
+      ? paragraphs
+      : paragraphs.slice(0, Math.min(2, paragraphs.length));
+    const html = visible.map(p => {
+      // *italic* in the source
+      const escaped = escapeHtml(p).replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+      return `<p>${escaped}</p>`;
+    }).join('\n');
+    const moreNote = !owns && paragraphs.length > visible.length
+      ? `<p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); font-size: 15px; margin-top: 18px; padding-top: 14px; border-top: var(--hairline);">${paragraphs.length - visible.length} more paragraph${paragraphs.length - visible.length === 1 ? '' : 's'} of the introduction unlock with the book.</p>`
+      : '';
+    const sig = owns ? '<p class="intro-sig">— The Editors, Lodestar Editions</p>' : '';
+    return `<hr class="section-rule">
+<p class="kicker">Introduction · on the occasion of a new edition</p>
+<div class="lodestar-intro">${html}${moreNote}${sig}</div>
+<style>
+.lodestar-intro { max-width: var(--maxw-text); font-family: var(--serif-text); font-size: 17px; line-height: 1.75; color: var(--ink); }
+.lodestar-intro p { margin: 0 0 1.1em; text-align: justify; hyphens: auto; }
+.lodestar-intro p + p { text-indent: 1.6em; }
+.lodestar-intro em { font-style: italic; }
+.intro-sig { font-family: var(--serif-old); font-style: italic; color: var(--ink-2); margin-top: 28px !important; text-indent: 0 !important; text-align: right; font-size: 15px; }
+</style>`;
+  })()}
 `;
   res.send(layout({ title: b.title, body, user, surface: 'lodestar' }));
 });
