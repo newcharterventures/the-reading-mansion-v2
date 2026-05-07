@@ -1,0 +1,96 @@
+// server.js — The Reading Mansion
+// Node + Express + SQLite. Static assets at /css, /js, /img.
+// Mounted at /mansion via nginx in production, served at /mansion locally too.
+
+import express from 'express';
+import session from 'express-session';
+import path from 'node:path';
+import fs from 'node:fs';
+import { fileURLToPath } from 'node:url';
+
+import db from './lib/db.js';
+import todayRouter      from './routes/today.js';
+import lodestarRouter   from './routes/lodestar.js';
+import wanderingsRouter from './routes/wanderings.js';
+import holdingsRouter   from './routes/holdings.js';
+import authRouter       from './routes/auth.js';
+import checkoutRouter   from './routes/checkout.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const PORT = process.env.PORT ? Number(process.env.PORT) : 3032;
+const PREFIX = '/mansion';
+
+const app = express();
+
+// trust the nginx proxy for correct req.protocol / req.ip
+app.set('trust proxy', 1);
+
+app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: '2mb' }));
+
+app.use(session({
+  name: 'mansion.sid',
+  secret: process.env.SESSION_SECRET || 'dev-secret-change-me',
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    sameSite: 'lax',
+    secure: process.env.NODE_ENV === 'production',
+    maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days
+  },
+}));
+
+// hydrate req.user from the session (auth middleware will populate session.userId)
+app.use((req, res, next) => {
+  if (req.session?.userId) {
+    req.user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId) || null;
+  } else {
+    req.user = null;
+  }
+  next();
+});
+
+// strip nginx prefix when present so route paths stay clean
+app.use((req, res, next) => {
+  if (req.url.startsWith(PREFIX)) req.url = req.url.slice(PREFIX.length) || '/';
+  next();
+});
+
+// static
+app.use(express.static(path.join(__dirname, 'public'), {
+  maxAge: process.env.NODE_ENV === 'production' ? '1d' : 0,
+  setHeaders: (res, filePath) => {
+    if (filePath.endsWith('.html')) res.setHeader('cache-control', 'no-cache');
+  },
+}));
+
+// health
+app.get('/health', (req, res) => res.json({ ok: true, ts: Date.now() }));
+
+// routes
+app.use('/',           todayRouter);
+app.use('/lodestar',   lodestarRouter);
+app.use('/wanderings', wanderingsRouter);
+app.use('/',           holdingsRouter);
+app.use('/',           authRouter);
+app.use('/',           checkoutRouter);
+
+// 404
+app.use((req, res) => {
+  res.status(404).send(`<!doctype html><html><head><meta charset="utf-8"><title>Not found</title>
+<link rel="stylesheet" href="/mansion/css/app.css"></head><body>
+<main class="mansion-main"><h1 class="page-title">Not found</h1>
+<p class="page-subtitle">That door doesn't open.</p>
+<a class="btn" href="/mansion/">← Today</a></main></body></html>`);
+});
+
+// error
+app.use((err, req, res, next) => {
+  console.error('[mansion error]', err);
+  res.status(500).send('Something went wrong.');
+});
+
+app.listen(PORT, '127.0.0.1', () => {
+  console.log(`The Reading Mansion is open on http://127.0.0.1:${PORT}${PREFIX}/`);
+});

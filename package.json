@@ -1,0 +1,20 @@
+{
+  "name": "the-reading-mansion",
+  "version": "0.2.0",
+  "description": "The Reading Mansion — a quiet place for readers",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "init-db": "node scripts/init-db.js",
+    "seed-stoa": "node scripts/seed-stoa.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "express-session": "^1.18.0",
+    "better-sqlite3": "^11.3.0",
+    "stripe": "^17.0.0",
+    "@supabase/supabase-js": "^2.45.0"
+  }
+}

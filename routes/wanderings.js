@@ -1,0 +1,246 @@
+// routes/wanderings.js — The East Wing
+import { Router } from 'express';
+import { layout, escapeHtml } from '../views/layout.js';
+import { STOA_BOOKS, stoaById, stoaCatalogView, PRICING } from '../lib/catalog.js';
+import { getTodaysPoem, getAllPoems, getPoemById } from '../lib/poems.js';
+import { hasStoaAccess, userOwns } from '../lib/db.js';
+
+const router = Router();
+
+const LANG_NAMES = {
+  greek: 'Greek',
+  latin: 'Latin',
+  'old-english': 'Old English',
+  oldenglish: 'Old English',
+  german: 'German',
+  french: 'French',
+  italian: 'Italian',
+};
+
+// ───── East Wing index ─────
+router.get('/', (req, res) => {
+  const user = req.user || null;
+  const poem = getTodaysPoem();
+  const body = `
+<p class="kicker">The East Wing</p>
+<h1 class="page-title">Wanderings</h1>
+<p class="page-subtitle">A corridor of doors, none of them urgent.</p>
+
+<div class="rooms-grid">
+  <a class="room-card" href="/mansion/wanderings/poets-corner">
+    <div class="room-tag">Today's poem</div>
+    <h2 class="room-name">The Poet's Corner</h2>
+    <p class="room-desc">${escapeHtml(poem.title)} · ${escapeHtml(poem.author)}</p>
+  </a>
+  <a class="room-card" href="/mansion/wanderings/stoa">
+    <div class="room-tag">The classics, line by line</div>
+    <h2 class="room-name">The Stoa</h2>
+    <p class="room-desc">Homer, Virgil, Sappho, Beowulf — original and English on facing columns.</p>
+  </a>
+  <a class="room-card" href="/mansion/wanderings/oasis">
+    <div class="room-tag">An hour of beauty</div>
+    <h2 class="room-name">The Oasis</h2>
+    <p class="room-desc">Curated by mood. One image at a time.</p>
+  </a>
+  <a class="room-card" href="/mansion/wanderings/folio">
+    <div class="room-tag">Plates &amp; engravings</div>
+    <h2 class="room-name">The Folio</h2>
+    <p class="room-desc">A scholarly gallery from major archives.</p>
+  </a>
+  <a class="room-card" href="/mansion/wanderings/kinema">
+    <div class="room-tag">Public domain films</div>
+    <h2 class="room-name">Kinema</h2>
+    <p class="room-desc">Five quiet silents, paired to the books.</p>
+  </a>
+  <a class="room-card" href="/mansion/wanderings/airs">
+    <div class="room-tag">Music for reading</div>
+    <h2 class="room-name">Airs</h2>
+    <p class="room-desc">Six soundscapes, each tuned to an author.</p>
+  </a>
+  <a class="room-card" href="/mansion/wanderings/diversions">
+    <div class="room-tag">A short break</div>
+    <h2 class="room-name">Diversions</h2>
+    <p class="room-desc">Klondike, chess, sudoku.</p>
+  </a>
+</div>
+`;
+  res.send(layout({ title: 'Wanderings', body, user, surface: 'wanderings' }));
+});
+
+// ────────── Poet's Corner ──────────
+router.get('/poets-corner', (req, res) => {
+  const user = req.user || null;
+  const poem = getTodaysPoem();
+  res.redirect(`/mansion/wanderings/poets-corner/today`);
+});
+
+router.get('/poets-corner/today', (req, res) => {
+  const user = req.user || null;
+  const poem = getTodaysPoem();
+  const body = poemPage(poem);
+  res.send(layout({ title: `${poem.title} — The Poet's Corner`, body, user, surface: 'wanderings' }));
+});
+
+router.get('/poets-corner/archive', (req, res) => {
+  const user = req.user || null;
+  const all = getAllPoems();
+  const rows = all.map(p => `
+<li class="work-row">
+  <span class="work-title"><a href="/mansion/wanderings/poets-corner/${escapeHtml(p.id)}">${escapeHtml(p.title)}</a></span>
+  <span class="work-meta">${escapeHtml(p.author)}</span>
+  <span class="work-price">${escapeHtml(p.author_dates || '')}</span>
+</li>`).join('');
+  const body = `
+<p class="kicker"><a href="/mansion/wanderings/poets-corner/today" style="color:var(--ink-3)">← Today</a></p>
+<h1 class="page-title">The Poet's Corner</h1>
+<p class="page-subtitle">An archive of the room's mornings.</p>
+<ul class="work-list">${rows}</ul>
+`;
+  res.send(layout({ title: 'The Poet\'s Corner — Archive', body, user, surface: 'wanderings' }));
+});
+
+router.get('/poets-corner/:id', (req, res) => {
+  const poem = getPoemById(req.params.id);
+  if (!poem) return res.status(404).send('Not found');
+  const user = req.user || null;
+  res.send(layout({ title: `${poem.title} — The Poet's Corner`, body: poemPage(poem), user, surface: 'wanderings' }));
+});
+
+function poemPage(poem) {
+  return `
+<p class="kicker"><a href="/mansion/wanderings/poets-corner/archive" style="color:var(--ink-3)">The Poet's Corner</a></p>
+<article class="stoa-reader" style="max-width: 720px;">
+  <h1>${escapeHtml(poem.title)}</h1>
+  <p class="by">${escapeHtml(poem.author)} · ${escapeHtml(poem.author_dates || '')}</p>
+  <div style="font-family: var(--serif-text); font-size: 18px; line-height: 1.85; white-space: pre-line; color: var(--ink); margin-bottom: 36px;">
+${escapeHtml(poem.english_text || '')}
+  </div>
+  <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); font-size: 14px;">
+    ${escapeHtml(poem.pd_status_note || 'Public domain.')}
+  </p>
+</article>
+`;
+}
+
+// ────────── The Stoa ──────────
+router.get('/stoa', (req, res) => {
+  const user = req.user || null;
+  const works = stoaCatalogView();
+
+  // group by language
+  const byLang = {};
+  for (const w of works) {
+    const k = (w.language || 'unknown').toLowerCase();
+    (byLang[k] ||= []).push(w);
+  }
+
+  const langOrder = ['greek', 'latin', 'old-english', 'oldenglish', 'german', 'french', 'italian'];
+  const sections = langOrder
+    .filter(k => byLang[k])
+    .map(k => {
+      const rows = byLang[k].map(w => `
+<li class="work-row${w.is_gateway ? ' gateway' : ''}">
+  <span class="work-title"><a href="/mansion/wanderings/stoa/${escapeHtml(w.id)}">${escapeHtml(w.title)}</a></span>
+  <span class="work-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date_composed || '')} · ${w.line_count} lines</span>
+  <span class="work-price">${w.is_gateway ? 'Free — the gateway' : '$' + (w.price_cents / 100).toFixed(2)}</span>
+</li>`).join('');
+      return `
+<section class="lang-section">
+  <h2>${escapeHtml(LANG_NAMES[k] || k)}</h2>
+  <p class="lang-note">Original on the left. English, line by line, on the right.</p>
+  <ul class="work-list">${rows}</ul>
+</section>`;
+    }).join('');
+
+  const body = `
+<p class="kicker">The East Wing</p>
+<h1 class="page-title">The Stoa</h1>
+<p class="page-subtitle">Where the classics live in their own languages.</p>
+
+<div class="stoa-intro">
+  <p>The Stoa is a colonnade — Zeno's, in Athens — and the place where Greek philosophers taught while walking. Here it is the room for slow, line-by-line reading: Greek, Latin, Old English, German, French, Italian, with English in the next column and a word-by-word gloss beneath.</p>
+  <p><em>The Odyssey, Book 1</em> is open to everyone. The rest are <b>$9.99</b> each, or <b>$12.99 a month</b> for the Stoa Pass — every work, present and future.</p>
+</div>
+
+${sections}
+`;
+  res.send(layout({ title: 'The Stoa', body, user, surface: 'wanderings' }));
+});
+
+router.get('/stoa/:id', (req, res) => {
+  const w = stoaById(req.params.id);
+  if (!w) return res.status(404).send('Not found');
+  const user = req.user || null;
+  const access = hasStoaAccess(user, w);
+
+  const lines = w.lines || [];
+  const visibleLines = access ? lines : lines.slice(0, 5);
+
+  const lineHtml = visibleLines.map(ln => `
+<div class="stoa-line" data-line="${ln.n}">
+  <div class="n">${ln.n}</div>
+  <div class="original">${escapeHtml(ln.original)}</div>
+  <div class="english">${escapeHtml(ln.english)}</div>
+  ${ln.gloss ? `<button class="gloss-toggle" onclick="this.closest('.stoa-line').classList.toggle('expanded')">show the gloss</button>
+  <div class="gloss">${formatGloss(ln.gloss)}</div>` : ''}
+</div>`).join('');
+
+  const paywallHtml = !access && lines.length > 5 ? `
+<div class="paywall-fade"></div>
+<div class="paywall-card">
+  <h3>Continue reading</h3>
+  <p>${lines.length - 5} more lines. $9.99 once, or $12.99/month for the whole Stoa.</p>
+  <div class="actions" style="justify-content:center;">
+    <form method="POST" action="/mansion/checkout/stoa-book/${escapeHtml(w.id)}" style="display:inline">
+      <button class="btn btn-primary" type="submit">Buy this work — $9.99</button>
+    </form>
+    <form method="POST" action="/mansion/checkout/stoa-pass" style="display:inline">
+      <button class="btn btn-quiet" type="submit">Stoa Pass — $12.99/mo</button>
+    </form>
+  </div>
+</div>` : '';
+
+  const body = `
+<p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
+<article class="stoa-reader">
+  <h1>${escapeHtml(w.title)}</h1>
+  <p class="by">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</p>
+  <p class="by" style="font-size: 14px; color: var(--ink-3); font-style: normal;">Translation: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}</p>
+
+  ${lineHtml}
+  ${paywallHtml}
+</article>
+`;
+  res.send(layout({ title: w.title, body, user, surface: 'wanderings' }));
+});
+
+function formatGloss(s) {
+  // Bold **markdown** and italicize *markdown*
+  return escapeHtml(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
+    .replace(/(^|\W)\*([^*]+)\*(\W|$)/g, '$1<i>$2</i>$3');
+}
+
+// ────────── stubs for the other rooms (full builds in Day 2-4) ──────────
+const STUBS = {
+  oasis: { title: 'The Oasis', subtitle: 'A clearing, glimpsed through trees.', body: `<p class="empty">Opening soon. Six moods, hand-curated, public-domain fine art only.</p>` },
+  folio: { title: 'The Folio', subtitle: 'Plates, engravings, and prints.', body: `<p class="empty">Opening soon. ~50 plates from the Met Open Access archive.</p>` },
+  kinema: { title: 'Kinema', subtitle: 'Five quiet silents.', body: `<p class="empty">Opening soon. Embedded from the Internet Archive.</p>` },
+  airs: { title: 'Airs', subtitle: 'Music for reading.', body: `<p class="empty">Opening soon. Six soundscapes, each tuned to an author.</p>` },
+  diversions: { title: 'Diversions', subtitle: 'A short break.', body: `<p class="empty">Klondike opens here.</p><div class="actions" style="justify-content:center; margin-top:24px;"><a class="btn" href="/readingroom/games/klondike.html">Play Klondike →</a></div>` },
+};
+
+for (const [k, v] of Object.entries(STUBS)) {
+  router.get(`/${k}`, (req, res) => {
+    const user = req.user || null;
+    const body = `
+<p class="kicker"><a href="/mansion/wanderings" style="color:var(--ink-3)">← Wanderings</a></p>
+<h1 class="page-title">${escapeHtml(v.title)}</h1>
+<p class="page-subtitle">${escapeHtml(v.subtitle)}</p>
+${v.body}
+`;
+    res.send(layout({ title: v.title, body, user, surface: 'wanderings' }));
+  });
+}
+
+export default router;

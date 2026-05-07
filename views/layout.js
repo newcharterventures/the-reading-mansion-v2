@@ -1,0 +1,76 @@
+// views/layout.js — base HTML layout. Plain template literals. No JSX.
+
+export const SITE_TITLE = 'The Reading Mansion';
+export const SITE_TAGLINE = 'A quiet place for readers';
+
+export function escapeHtml(s) {
+  if (s == null) return '';
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function layout({ title, body, user, surface = '', extraHead = '', extraBody = '' }) {
+  const fullTitle = title ? `${title} — ${SITE_TITLE}` : SITE_TITLE;
+  const isHere = (s) => surface === s ? 'active' : '';
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(fullTitle)}</title>
+  <meta name="description" content="${escapeHtml(SITE_TAGLINE)}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/mansion/css/app.css">
+  ${extraHead}
+</head>
+<body class="surface-${escapeHtml(surface)}">
+
+<header class="mansion-header">
+  <div class="header-inner">
+    <a class="brand" href="/mansion/" aria-label="${escapeHtml(SITE_TITLE)}">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">${escapeHtml(SITE_TITLE)}</span>
+    </a>
+    <nav class="primary-nav">
+      <a href="/mansion/" class="nav-item ${isHere('today')}">Today</a>
+      <a href="/mansion/lodestar" class="nav-item ${isHere('lodestar')}">Lodestar</a>
+      <a href="/mansion/holdings" class="nav-item ${isHere('holdings')}">Holdings</a>
+      <a href="/mansion/quill" class="nav-item ${isHere('quill')}">Quill</a>
+      <span class="nav-sep">·</span>
+      <a href="/mansion/wanderings" class="nav-item ${isHere('wanderings')}">Wanderings</a>
+    </nav>
+    <div class="header-right">
+      ${user
+        ? `<a class="account-link" href="/mansion/account">${escapeHtml(user.display_name || user.email)}</a>`
+        : `<a class="account-link" href="/mansion/login">Enter</a>`
+      }
+    </div>
+  </div>
+</header>
+
+<main class="mansion-main">
+${body}
+</main>
+
+<footer class="mansion-footer">
+  <div class="footer-inner">
+    <span class="copy">© New Charter Ventures · ${SITE_TAGLINE}</span>
+    <nav class="footer-nav">
+      <a href="/mansion/about">About</a>
+      <a href="/mansion/terms">Terms</a>
+      <a href="/mansion/contact">Contact</a>
+    </nav>
+  </div>
+</footer>
+
+${extraBody}
+</body>
+</html>`;
+}

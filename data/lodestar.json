@@ -1,0 +1,232 @@
+{
+  "imprint": "Lodestar Editions",
+  "tagline": "Scholarly editions of the greatest works in the English language. Original introductions. Designed for deep reading.",
+  "version": "0.1",
+  "currency": "USD",
+  "default_price_cents": 299,
+  "default_introduction_author": "The Editors, Lodestar Editions",
+  "books": [
+    {
+      "id": "wuthering-heights",
+      "title": "Wuthering Heights",
+      "author": "Emily Brontë",
+      "year": 1847,
+      "gutenberg_id": 768,
+      "cover": { "cloth": "#4a2030", "text": "#d4b896", "ornament": "❧" },
+      "blurb": "A tale of consuming passion on the Yorkshire moors, told through nested narrators and spanning two generations of intertwined families.",
+      "tags": ["19th-century", "english", "novel", "gothic", "romantic"],
+      "introduction_md_path": "examples/wuthering-heights-introduction.md",
+      "featured_at_launch": true
+    },
+    {
+      "id": "pride-and-prejudice",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "year": 1813,
+      "gutenberg_id": 1342,
+      "cover": { "cloth": "#1e4040", "text": "#c8b890", "ornament": "✦" },
+      "blurb": "Austen's sharpest comedy of manners, tracing Elizabeth Bennet's journey from first impressions to self-knowledge.",
+      "tags": ["19th-century", "english", "novel", "comedy-of-manners"],
+      "introduction_md_path": "examples/pride-and-prejudice-introduction.md",
+      "featured_at_launch": true
+    },
+    {
+      "id": "jane-eyre",
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "year": 1847,
+      "gutenberg_id": 1260,
+      "cover": { "cloth": "#5a2828", "text": "#d8c4a0", "ornament": "✣" },
+      "blurb": "A governess's fierce declaration of independence and desire, set against the Gothic secrets of Thornfield Hall.",
+      "tags": ["19th-century", "english", "novel", "gothic"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "great-expectations",
+      "title": "Great Expectations",
+      "author": "Charles Dickens",
+      "year": 1861,
+      "gutenberg_id": 1400,
+      "cover": { "cloth": "#2a4428", "text": "#c8bc94", "ornament": "❦" },
+      "blurb": "Pip's journey from the marshes to London and back. A searching meditation on ambition, loyalty, and the sources of true worth.",
+      "tags": ["19th-century", "english", "novel", "bildungsroman"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "frankenstein",
+      "title": "Frankenstein",
+      "author": "Mary Shelley",
+      "year": 1818,
+      "gutenberg_id": 84,
+      "cover": { "cloth": "#28284a", "text": "#a8c8b0", "ornament": "⚘" },
+      "blurb": "The foundational science fiction novel. A creator's horror at his own ambition and the creature's anguished demand for recognition.",
+      "tags": ["19th-century", "english", "novel", "gothic", "sci-fi"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "dracula",
+      "title": "Dracula",
+      "author": "Bram Stoker",
+      "year": 1897,
+      "gutenberg_id": 345,
+      "cover": { "cloth": "#3a1010", "text": "#c89898", "ornament": "✝" },
+      "blurb": "An epistolary masterpiece of Victorian anxiety. The ancient Count invades modern London through letters, diaries, and newspaper clippings.",
+      "tags": ["19th-century", "english", "novel", "gothic", "horror"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "the-picture-of-dorian-gray",
+      "title": "The Picture of Dorian Gray",
+      "author": "Oscar Wilde",
+      "year": 1890,
+      "gutenberg_id": 174,
+      "cover": { "cloth": "#38204a", "text": "#c8b478", "ornament": "❋" },
+      "blurb": "Wilde's only novel: a Faustian parable of beauty, corruption, and the cost of separating the self from its moral consequences.",
+      "tags": ["19th-century", "english", "novel", "decadence"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "heart-of-darkness",
+      "title": "Heart of Darkness",
+      "author": "Joseph Conrad",
+      "year": 1899,
+      "gutenberg_id": 219,
+      "cover": { "cloth": "#1a2a18", "text": "#b8a870", "ornament": "☙" },
+      "blurb": "Marlow's journey upriver into the Congo becomes an inward voyage toward the limits of European civilization and moral comprehension.",
+      "tags": ["19th-century", "english", "novella", "modernist"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "dr-jekyll-and-mr-hyde",
+      "title": "The Strange Case of Dr Jekyll and Mr Hyde",
+      "author": "Robert Louis Stevenson",
+      "year": 1886,
+      "gutenberg_id": 43,
+      "cover": { "cloth": "#2a2a2a", "text": "#a8b8a0", "ornament": "☤" },
+      "blurb": "The duality of human nature made literal. A respectable doctor's experiment unleashes the beast he has always contained.",
+      "tags": ["19th-century", "english", "novella", "gothic"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "moby-dick",
+      "title": "Moby-Dick",
+      "author": "Herman Melville",
+      "year": 1851,
+      "gutenberg_id": 2701,
+      "cover": { "cloth": "#1a2a40", "text": "#c8d0d4", "ornament": "⚓" },
+      "blurb": "Ahab's monomaniacal pursuit of the white whale. An encyclopedic exploration of obsession, knowledge, and the unknowable.",
+      "tags": ["19th-century", "american", "novel"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "the-adventures-of-sherlock-holmes",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "year": 1892,
+      "gutenberg_id": 1661,
+      "cover": { "cloth": "#3a3420", "text": "#d0c8a8", "ornament": "⚷" },
+      "blurb": "Twelve tales of deduction from 221B Baker Street. The cases that established Holmes as literature's supreme rational mind.",
+      "tags": ["19th-century", "english", "short-stories", "detective"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "a-tale-of-two-cities",
+      "title": "A Tale of Two Cities",
+      "author": "Charles Dickens",
+      "year": 1859,
+      "gutenberg_id": 98,
+      "cover": { "cloth": "#28284a", "text": "#c8a8a8", "ornament": "⚜" },
+      "blurb": "London and Paris during the French Revolution. Dickens weaves personal sacrifice into the machinery of historical catastrophe.",
+      "tags": ["19th-century", "english", "novel", "historical"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "the-importance-of-being-earnest",
+      "title": "The Importance of Being Earnest",
+      "author": "Oscar Wilde",
+      "year": 1895,
+      "gutenberg_id": 844,
+      "cover": { "cloth": "#40401e", "text": "#c8b878", "ornament": "✾" },
+      "blurb": "Wilde's funniest play. A comedy of mistaken identities where the trivial is treated with absolute seriousness.",
+      "tags": ["19th-century", "english", "play", "comedy"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "sense-and-sensibility",
+      "title": "Sense and Sensibility",
+      "author": "Jane Austen",
+      "year": 1811,
+      "gutenberg_id": 161,
+      "cover": { "cloth": "#4a2a2a", "text": "#d4b0a8", "ornament": "❀" },
+      "blurb": "Two sisters navigate love and loss. Austen's debut novel tests reason against feeling with characteristic wit.",
+      "tags": ["19th-century", "english", "novel", "comedy-of-manners"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "tess-of-the-durbervilles",
+      "title": "Tess of the d'Urbervilles",
+      "author": "Thomas Hardy",
+      "year": 1891,
+      "gutenberg_id": 110,
+      "cover": { "cloth": "#2a3a28", "text": "#c0ac88", "ornament": "✿" },
+      "blurb": "Hardy's most devastating novel traces a young woman's destruction by the men and social forces that claim to protect her.",
+      "tags": ["19th-century", "english", "novel"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "treasure-island",
+      "title": "Treasure Island",
+      "author": "Robert Louis Stevenson",
+      "year": 1883,
+      "gutenberg_id": 120,
+      "cover": { "cloth": "#2e2e18", "text": "#c8b870", "ornament": "⚔" },
+      "blurb": "The adventure novel perfected. Young Jim Hawkins, Long John Silver, and the most famous treasure map in literature.",
+      "tags": ["19th-century", "english", "novel", "adventure"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "the-war-of-the-worlds",
+      "title": "The War of the Worlds",
+      "author": "H.G. Wells",
+      "year": 1898,
+      "gutenberg_id": 36,
+      "cover": { "cloth": "#181830", "text": "#b8a0a0", "ornament": "✧" },
+      "blurb": "Wells's Martian invasion. The definitive first-contact narrative, and a searing critique of imperial complacency.",
+      "tags": ["19th-century", "english", "novel", "sci-fi"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "the-turn-of-the-screw",
+      "title": "The Turn of the Screw",
+      "author": "Henry James",
+      "year": 1898,
+      "gutenberg_id": 209,
+      "cover": { "cloth": "#301830", "text": "#b8a0b8", "ornament": "❡" },
+      "blurb": "Are the ghosts real or imagined? James's ambiguous novella remains the most unsettling ghost story in the English language.",
+      "tags": ["19th-century", "english", "novella", "gothic"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "middlemarch",
+      "title": "Middlemarch",
+      "author": "George Eliot",
+      "year": 1871,
+      "gutenberg_id": 145,
+      "cover": { "cloth": "#3a3434", "text": "#c0a8b0", "ornament": "✥" },
+      "blurb": "Eliot's panoramic study of provincial life. Dorothea Brooke's idealism collides with the compromises of an imperfect world.",
+      "tags": ["19th-century", "english", "novel"],
+      "introduction_md_path": null
+    },
+    {
+      "id": "the-scarlet-letter",
+      "title": "The Scarlet Letter",
+      "author": "Nathaniel Hawthorne",
+      "year": 1850,
+      "gutenberg_id": 25344,
+      "cover": { "cloth": "#481818", "text": "#c89890", "ornament": "✠" },
+      "blurb": "Hester Prynne bears her scarlet A through Puritan Boston. Hawthorne's meditation on sin, punishment, and the hidden self.",
+      "tags": ["19th-century", "american", "novel"],
+      "introduction_md_path": null
+    }
+  ]
+}
