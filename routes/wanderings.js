@@ -4,6 +4,8 @@ import { layout, escapeHtml } from '../views/layout.js';
 import { STOA_BOOKS, stoaById, stoaCatalogView, PRICING } from '../lib/catalog.js';
 import { getTodaysPoem, getAllPoems, getPoemById } from '../lib/poems.js';
 import { hasStoaAccess, userOwns } from '../lib/db.js';
+import folioRouter from './folio.js';
+import oasisRouter from './oasis.js';
 
 const router = Router();
 
@@ -221,6 +223,12 @@ function formatGloss(s) {
     .replace(/(^|\W)\*([^*]+)\*(\W|$)/g, '$1<i>$2</i>$3');
 }
 
+// ────────── The Folio ──────────
+router.use('/folio', folioRouter);
+
+// ────────── The Oasis ──────────
+router.use('/oasis', oasisRouter);
+
 // ────────── Diversions ──────────
 const GAMES = [
   { id: 'klondike', name: 'Klondike Solitaire', desc: 'A patient, well-trodden path. The classic 52-card patience.', glyph: '♠', cloth: '#1d3a4f', ink: '#e8d4a8', url: '/mansion/games/klondike.html' },
@@ -268,8 +276,6 @@ router.get('/diversions', (req, res) => {
 
 // ────────── stubs for the other rooms (full builds in Day 2-4) ──────────
 const STUBS = {
-  oasis: { title: 'The Oasis', subtitle: 'A clearing, glimpsed through trees.', body: `<p class="empty">Opening soon. Six moods, hand-curated, public-domain fine art only.</p>` },
-  folio: { title: 'The Folio', subtitle: 'Plates, engravings, and prints.', body: `<p class="empty">Opening soon. ~50 plates from the Met Open Access archive.</p>` },
   kinema: { title: 'Kinema', subtitle: 'Five quiet silents.', body: `<p class="empty">Opening soon. Embedded from the Internet Archive.</p>` },
   airs: { title: 'Airs', subtitle: 'Music for reading.', body: `<p class="empty">Opening soon. Six soundscapes, each tuned to an author.</p>` },
 };
