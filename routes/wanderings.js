@@ -6,6 +6,8 @@ import { getTodaysPoem, getAllPoems, getPoemById } from '../lib/poems.js';
 import { hasStoaAccess, userOwns } from '../lib/db.js';
 import folioRouter from './folio.js';
 import oasisRouter from './oasis.js';
+import kinemaRouter from './kinema.js';
+import airsRouter from './airs.js';
 
 const router = Router();
 
@@ -229,6 +231,12 @@ router.use('/folio', folioRouter);
 // ────────── The Oasis ──────────
 router.use('/oasis', oasisRouter);
 
+// ────────── Kinema ──────────
+router.use('/kinema', kinemaRouter);
+
+// ────────── Airs ──────────
+router.use('/airs', airsRouter);
+
 // ────────── Diversions ──────────
 const GAMES = [
   { id: 'klondike', name: 'Klondike Solitaire', desc: 'A patient, well-trodden path. The classic 52-card patience.', glyph: '♠', cloth: '#1d3a4f', ink: '#e8d4a8', url: '/mansion/games/klondike.html' },
@@ -275,22 +283,6 @@ router.get('/diversions', (req, res) => {
 });
 
 // ────────── stubs for the other rooms (full builds in Day 2-4) ──────────
-const STUBS = {
-  kinema: { title: 'Kinema', subtitle: 'Five quiet silents.', body: `<p class="empty">Opening soon. Embedded from the Internet Archive.</p>` },
-  airs: { title: 'Airs', subtitle: 'Music for reading.', body: `<p class="empty">Opening soon. Six soundscapes, each tuned to an author.</p>` },
-};
-
-for (const [k, v] of Object.entries(STUBS)) {
-  router.get(`/${k}`, (req, res) => {
-    const user = req.user || null;
-    const body = `
-<p class="kicker"><a href="/mansion/wanderings" style="color:var(--ink-3)">← Wanderings</a></p>
-<h1 class="page-title">${escapeHtml(v.title)}</h1>
-<p class="page-subtitle">${escapeHtml(v.subtitle)}</p>
-${v.body}
-`;
-    res.send(layout({ title: v.title, body, user, surface: 'wanderings' }));
-  });
-}
+// All East-Wing rooms are now built. No stubs.
 
 export default router;
