@@ -1,7 +1,7 @@
 // routes/holdings.js — what the user owns
 import { Router } from 'express';
 import { layout, escapeHtml } from '../views/layout.js';
-import db from '../lib/db.js';
+import { listHoldings } from '../lib/db.js';
 import { lodestarById, stoaById } from '../lib/catalog.js';
 
 const router = Router();
@@ -19,7 +19,7 @@ router.get('/holdings', (req, res) => {
     return res.send(layout({ title: 'Holdings', body, user, surface: 'holdings' }));
   }
 
-  const rows = db.prepare(`SELECT * FROM holdings WHERE user_id = ? ORDER BY acquired_at DESC`).all(user.id);
+  const rows = listHoldings(user.id);
 
   const lodestar = rows.filter(r => r.product_kind === 'lodestar_book')
     .map(r => ({ row: r, book: lodestarById(r.product_id) }))

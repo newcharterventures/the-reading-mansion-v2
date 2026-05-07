@@ -8,7 +8,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-import db from './lib/db.js';
+import db, { getUser } from './lib/db.js';
 import todayRouter      from './routes/today.js';
 import lodestarRouter   from './routes/lodestar.js';
 import wanderingsRouter from './routes/wanderings.js';
@@ -41,13 +41,10 @@ app.use(session({
   },
 }));
 
-// hydrate req.user from the session (auth middleware will populate session.userId)
+// hydrate req.user from the session (auth middleware populates session.userId).
+// User identity + subscription state come from the SHARED accounts DB.
 app.use((req, res, next) => {
-  if (req.session?.userId) {
-    req.user = db.prepare('SELECT * FROM users WHERE id = ?').get(req.session.userId) || null;
-  } else {
-    req.user = null;
-  }
+  req.user = req.session?.userId ? getUser(req.session.userId) : null;
   next();
 });
 
