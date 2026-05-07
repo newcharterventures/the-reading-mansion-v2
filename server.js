@@ -21,6 +21,7 @@ import holdingsRouter   from './routes/holdings.js';
 import authRouter       from './routes/auth.js';
 import checkoutRouter   from './routes/checkout.js';
 import accountRouter    from './routes/account.js';
+import pageRouter       from './routes/page.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3032;
@@ -84,6 +85,7 @@ app.get('/health', (req, res) => res.json({ ok: true, ts: Date.now() }));
 app.use('/',           todayRouter);
 app.use('/lodestar',   lodestarRouter);
 app.use('/wanderings', wanderingsRouter);
+app.use('/',           pageRouter);
 app.use('/',           holdingsRouter);
 app.use('/',           accountRouter);
 app.use('/',           authRouter);
