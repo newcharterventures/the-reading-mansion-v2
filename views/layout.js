@@ -54,6 +54,9 @@ export function layout({ title, body, user, surface = '', extraHead = '', extraB
       <a href="/mansion/wanderings" class="nav-item ${isHere('wanderings')}">Wanderings</a>
     </nav>
     <div class="header-right">
+      <form action="/mansion/search" method="GET" class="header-search" role="search">
+        <input type="search" name="q" placeholder="Find…" aria-label="Search the Mansion">
+      </form>
       ${user
         ? `<a class="account-link" href="/mansion/account">${escapeHtml(user.display_name || user.email)}</a>`
         : `<a class="account-link" href="/mansion/login">Enter</a>`

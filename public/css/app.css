@@ -86,7 +86,18 @@ a:hover { color: var(--accent); }
 .nav-item { color: var(--ink-2); transition: color 0.15s; }
 .nav-item:hover, .nav-item.active { color: var(--accent); }
 .nav-sep { color: var(--rule); }
-.header-right { font-family: var(--sans); font-size: 13px; }
+.header-right { font-family: var(--sans); font-size: 13px; display: flex; align-items: center; gap: 12px; }
+.header-search input {
+  font-family: var(--serif-old); font-style: italic; font-size: 14px;
+  padding: 6px 12px; border: var(--hairline); background: var(--paper-warm);
+  width: 140px; transition: width 0.2s, border-color 0.15s;
+  color: var(--ink);
+}
+.header-search input:focus {
+  outline: none; width: 200px; border-color: var(--ink); background: var(--paper);
+}
+.header-search input::placeholder { color: var(--ink-3); }
+@media (max-width: 760px) { .header-search { display: none; } }
 .account-link {
   border: var(--hairline);
   padding: 6px 14px;

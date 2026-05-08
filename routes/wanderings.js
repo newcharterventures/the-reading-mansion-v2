@@ -3,7 +3,7 @@ import { Router } from 'express';
 import { layout, escapeHtml } from '../views/layout.js';
 import { STOA_BOOKS, stoaById, stoaCatalogView, PRICING } from '../lib/catalog.js';
 import { getTodaysPoem, getAllPoems, getPoemById } from '../lib/poems.js';
-import { hasStoaAccess, userOwns } from '../lib/db.js';
+import { hasStoaAccess, userOwns, saveReadingProgress, getHolding } from '../lib/db.js';
 import folioRouter from './folio.js';
 import oasisRouter from './oasis.js';
 import kinemaRouter from './kinema.js';
@@ -218,6 +218,16 @@ router.get('/stoa/:id', (req, res) => {
   const lines = w.lines || [];
   const visibleLines = access ? lines : lines.slice(0, 5);
 
+  // Resume: if owner has read this work before, jump to the last line read.
+  let resumeLineN = null;
+  if (user && access) {
+    const h = getHolding(user.id, 'stoa_book', w.id);
+    if (h && h.last_cfi && /^stoa:\d+/.test(h.last_cfi)) {
+      const m = h.last_cfi.match(/^stoa:(\d+)/);
+      if (m) resumeLineN = parseInt(m[1], 10);
+    }
+  }
+
   const lineHtml = visibleLines.map(ln => `
 <div class="stoa-line" data-line="${ln.n}">
   <div class="n">${ln.n}</div>
@@ -242,6 +252,61 @@ router.get('/stoa/:id', (req, res) => {
   </div>
 </div>` : '';
 
+  // Resume banner for owners with prior progress
+  const resumeHtml = (resumeLineN && resumeLineN > 1) ? `
+<div class="stoa-resume">
+  <span>You left off at line ${resumeLineN}.</span>
+  <a href="#line-${resumeLineN}" class="stoa-resume-link">Resume →</a>
+</div>
+<style>
+.stoa-resume { background: var(--paper-warm); border-left: 3px solid var(--gold); padding: 14px 22px; margin: 16px 0 28px; display: flex; justify-content: space-between; align-items: center; font-family: var(--serif-old); font-style: italic; color: var(--ink-2); }
+.stoa-resume-link { font-family: var(--sans); font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); font-style: normal; }
+.stoa-resume-link:hover { color: var(--ink); }
+</style>` : '';
+
+  const progressJs = (user && access) ? `
+<script>
+(function(){
+  // Track which line the reader has scrolled past most recently.
+  // Save on idle (debounced) so we don't hammer the API.
+  const lines = document.querySelectorAll('.stoa-line[data-line]');
+  if (!lines.length) return;
+  let lastLine = ${resumeLineN ? resumeLineN : 1};
+  let timer = null;
+
+  function visibleLineNow() {
+    const mid = window.scrollY + window.innerHeight * 0.4;
+    let best = lastLine;
+    for (const el of lines) {
+      const top = el.offsetTop;
+      if (top <= mid) best = parseInt(el.dataset.line, 10);
+      else break;
+    }
+    return best;
+  }
+
+  function save() {
+    const n = visibleLineNow();
+    if (n === lastLine) return;
+    lastLine = n;
+    fetch('/mansion/api/stoa/progress/${escapeHtml(w.id)}', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ line: n, total: ${lines.length} }),
+    }).catch(() => {});
+  }
+
+  window.addEventListener('scroll', () => {
+    clearTimeout(timer);
+    timer = setTimeout(save, 600);
+  }, { passive: true });
+  window.addEventListener('beforeunload', save);
+
+  // Anchor IDs for the resume link
+  lines.forEach(el => { el.id = 'line-' + el.dataset.line; });
+})();
+</script>` : '';
+
   const body = `
 <p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
 <article class="stoa-reader">
@@ -249,9 +314,11 @@ router.get('/stoa/:id', (req, res) => {
   <p class="by">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</p>
   <p class="by" style="font-size: 14px; color: var(--ink-3); font-style: normal;">Translation: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}</p>
 
+  ${resumeHtml}
   ${lineHtml}
   ${paywallHtml}
 </article>
+${progressJs}
 `;
   res.send(layout({ title: w.title, body, user, surface: 'wanderings' }));
 });

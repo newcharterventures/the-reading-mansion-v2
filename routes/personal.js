@@ -519,9 +519,9 @@ body.surface-personal { background: var(--paper); }
     rendition.themes.fontSize(fontSize + '%');
     localStorage.setItem('mansion.personal.size', fontSize);
   }
-  rendition.themes.register('mansion', { 'body': { 'background': '#FAF7F2', 'color': '#1F1B16', 'font-family': 'Lora, Georgia, serif !important', 'line-height': '1.7 !important' } });
+  rendition.themes.register('mansion', { 'body': { 'background': '#FAF7F2', 'color': '#1F1B16', 'font-family': 'Lora, Georgia, serif !important', 'line-height': '1.7 !important' }, '.mansion-hl': { 'background': 'rgba(176, 147, 90, 0.22)', 'border-bottom': '1px solid rgba(176, 147, 90, 0.6)' } });
   rendition.themes.select('mansion');
-  rendition.display(startCfi || undefined).then(applySize);
+  rendition.display(startCfi || undefined).then(applySize).then(() => loadAndPaintHighlights());
 
   const locEl = document.getElementById('r-loc');
   rendition.on('relocated', (loc) => {
@@ -545,6 +545,52 @@ body.surface-personal { background: var(--paper); }
     if (e.target.tagName === 'INPUT') return;
     if (e.key === 'ArrowLeft') rendition.prev();
     if (e.key === 'ArrowRight') rendition.next();
+  });
+
+  // ──────── Highlights (epub.js annotations API) ────────
+  // epub.js gives us .annotations.highlight(cfi, ...) and the iframe's
+  // 'selected' event for new selections. We persist via /api/marks.
+  const highlightsForBook = [];
+
+  async function loadAndPaintHighlights() {
+    try {
+      const r = await fetch('/mansion/api/marks/highlights/personal_file/' + encodeURIComponent(fileId));
+      if (!r.ok) return;
+      const data = await r.json();
+      (data.highlights || []).forEach(h => {
+        try {
+          rendition.annotations.highlight(h.cfi, { id: h.id }, undefined, 'mansion-hl', { fill: 'rgba(176,147,90,0.22)' });
+          highlightsForBook.push(h);
+        } catch (e) { /* invalid CFI — skip silently */ }
+      });
+    } catch (e) { console.warn('highlights load failed', e); }
+  }
+
+  rendition.on('selected', async (cfiRange, contents) => {
+    const sel = contents.window.getSelection();
+    const text = sel ? sel.toString().trim() : '';
+    if (!text || text.length < 2 || text.length > 4000) return;
+    if (!confirm('Highlight this passage?')) {
+      try { sel.removeAllRanges(); } catch {}
+      return;
+    }
+    try {
+      const r = await fetch('/mansion/api/marks/highlights/personal_file/' + encodeURIComponent(fileId), {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ cfi: cfiRange, text }),
+      });
+      if (!r.ok) {
+        if (r.status === 401) alert('Sign in to highlight.');
+        else if (r.status === 404) alert('We could not find this file in your library.');
+        else alert('Could not save the highlight.');
+        return;
+      }
+      const { id } = await r.json();
+      rendition.annotations.highlight(cfiRange, { id }, undefined, 'mansion-hl', { fill: 'rgba(176,147,90,0.22)' });
+      highlightsForBook.push({ id, cfi: cfiRange, text });
+      try { sel.removeAllRanges(); } catch {}
+    } catch (e) { console.error(e); }
   });
 })();
 </script>

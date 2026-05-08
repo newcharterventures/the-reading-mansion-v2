@@ -5,8 +5,8 @@
 // Kalopaideia would store its own marks for its own books).
 
 import { Router } from 'express';
-import db, { userOwns } from '../lib/db.js';
-import { lodestarById } from '../lib/catalog.js';
+import db, { userOwns, hasStoaAccess, saveReadingProgress } from '../lib/db.js';
+import { lodestarById, stoaById } from '../lib/catalog.js';
 import { randomBytes } from 'node:crypto';
 
 const router = Router();
@@ -19,10 +19,16 @@ function require401(req, res) {
   return req.user;
 }
 function requireOwnership(user, kind, id, res) {
-  // gateway exception for the free Stoa work; for Lodestar, owner-only.
   if (kind === 'lodestar_book') {
     if (!userOwns(user.id, kind, id)) { res.status(403).json({ error: 'not owned' }); return false; }
     if (!lodestarById(id)) { res.status(404).json({ error: 'unknown book' }); return false; }
+    return true;
+  }
+  if (kind === 'personal_file') {
+    // Personal files are private to the user; ownership is checked against
+    // the personal_files table (Mansion-only DB, not the shared accounts.db).
+    const row = db.prepare('SELECT 1 FROM personal_files WHERE id = ? AND user_id = ?').get(id, user.id);
+    if (!row) { res.status(404).json({ error: 'unknown file or not yours' }); return false; }
     return true;
   }
   // Marks on Stoa works are out of scope for v1.
@@ -61,6 +67,21 @@ router.delete('/api/marks/highlights/:hid', (req, res) => {
   const r = db.prepare('DELETE FROM highlights WHERE id = ? AND user_id = ?')
     .run(req.params.hid, u.id);
   if (!r.changes) return res.status(404).json({ error: 'not found' });
+  res.json({ ok: true });
+});
+
+// ─── Stoa progress (line number) ───
+router.post('/api/stoa/progress/:id', (req, res) => {
+  const u = require401(req, res); if (!u) return;
+  const w = stoaById(req.params.id);
+  if (!w) return res.status(404).json({ error: 'unknown work' });
+  if (!hasStoaAccess(u, w)) return res.status(403).json({ error: 'no access' });
+  const line = parseInt(req.body?.line, 10);
+  const total = parseInt(req.body?.total, 10);
+  if (!Number.isFinite(line) || line < 1) return res.status(400).json({ error: 'bad line' });
+  const cfi = `stoa:${line}`;
+  const pct = (Number.isFinite(total) && total > 0) ? Math.round((line / total) * 100) : null;
+  saveReadingProgress(u.id, 'stoa_book', w.id, { cfi, progressPct: pct });
   res.json({ ok: true });
 });
 

@@ -11,9 +11,18 @@ router.get('/', (req, res) => {
   const poem = getTodaysPoem();
   const featured = LODESTAR_BOOKS.slice(0, 3);
 
-  const greeting = user
-    ? `<p class="greeting">Welcome back, ${escapeHtml(user.display_name || user.email.split('@')[0])}.</p>`
-    : `<p class="greeting">Welcome.</p>`;
+  // Unsigned-in visitors get a marketing landing.
+  // Signed-in users get the in-app Foyer.
+  if (!user) {
+    return res.send(layout({
+      title: '',
+      body: marketingLanding(poem, featured),
+      user: null,
+      surface: 'today',
+    }));
+  }
+
+  const greeting = `<p class="greeting">Welcome back, ${escapeHtml(user.display_name || user.email.split('@')[0])}.</p>`;
 
   const body = `
 <section class="today-hero">
@@ -94,5 +103,161 @@ router.get('/', (req, res) => {
 
   res.send(layout({ title: '', body, user, surface: 'today' }));
 });
+
+// ──────── Marketing landing (unsigned visitors) ────────
+function marketingLanding(poem, featured) {
+  const featTiles = featured.map(b => `
+<a class="feat-tile" href="/mansion/lodestar/${escapeHtml(b.id)}">
+  <div class="feat-cover" style="background:${escapeHtml(b.cover.cloth)}; color:${escapeHtml(b.cover.text)};">
+    <div class="feat-orn">${escapeHtml(b.cover.ornament || '✦')}</div>
+    <div class="feat-title">${escapeHtml(b.title)}</div>
+    <div class="feat-author">${escapeHtml(b.author)}</div>
+  </div>
+</a>`).join('');
+
+  const todaysPoemFirstStanza = (poem.english_text || '').split('\n\n')[0] || '';
+
+  return `
+<section class="hero">
+  <p class="hero-mark">✦</p>
+  <h1>The Reading Mansion</h1>
+  <p class="hero-tagline">A quiet place for readers.</p>
+  <p class="hero-blurb">Twenty classics newly bound at $0.99. Greek, Latin, Old English, Italian — line by line. A daily poem. A gallery from the Met. Public-domain silent films. Bring your own EPUBs and PDFs to read in the same calm reader. No algorithms, no ads, no recommendations.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/mansion/lodestar">Walk into the Bookshop</a>
+    <a class="btn" href="/mansion/wanderings">Or wander the East Wing</a>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="landing-grid">
+  <div class="landing-feature">
+    <p class="kicker">Today · The Poet's Corner</p>
+    <h2 style="font-family: var(--serif-display); font-size: 32px; font-weight: 400; margin: 0 0 4px;">${escapeHtml(poem.title)}</h2>
+    <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-2); margin: 0 0 18px;">${escapeHtml(poem.author)}</p>
+    <div style="font-family: var(--serif-text); white-space: pre-line; color: var(--ink); line-height: 1.7; font-size: 16px;">${escapeHtml(todaysPoemFirstStanza)}</div>
+    <a href="/mansion/wanderings/poets-corner/today" style="display: inline-block; margin-top: 18px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent);">Read the rest →</a>
+  </div>
+
+  <div class="landing-feature">
+    <p class="kicker">From the Bookshop · $0.99 each</p>
+    <div class="feat-shelf">${featTiles}</div>
+    <a href="/mansion/lodestar" style="display: inline-block; margin-top: 16px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent);">All twenty →</a>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="value">
+  <div class="value-row">
+    <div class="value-block">
+      <h3>Plain prices, plainly stated.</h3>
+      <p>$0.99 for a Lodestar book — you keep it forever. $9.99 for a Stoa work, line by line in the original language. $12.99 a month for the Stoa Pass that opens every classical work, present and future. <a href="/mansion/about/pricing">Full pricing</a>.</p>
+    </div>
+    <div class="value-block">
+      <h3>Free, when free is the right answer.</h3>
+      <p><i>Odyssey, Book 1</i> is free. Every first chapter is free. Every East Wing room is free. Sign in is optional — the whole Mansion is browsable without an account.</p>
+    </div>
+    <div class="value-block">
+      <h3>Bring your own books.</h3>
+      <p>The <a href="/mansion/personal">Personal Library</a> takes your EPUBs and PDFs and puts them in the same calm reader as everything else. Free for any signed-in user. Your files stay private.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="rooms-preview">
+  <h3 class="section-title">The seven rooms of the East Wing</h3>
+  <div class="rooms-grid">
+    <div class="room-card">
+      <div class="room-tag">A poem each day</div>
+      <h2 class="room-name">The Poet's Corner</h2>
+      <p class="room-desc">A new poem every morning, paired with a public-domain image. Free.</p>
+    </div>
+    <div class="room-card">
+      <div class="room-tag">The classics in their own languages</div>
+      <h2 class="room-name">The Stoa</h2>
+      <p class="room-desc">Homer, Virgil, Sappho, Beowulf. Original on the left, English on the right.</p>
+    </div>
+    <div class="room-card">
+      <div class="room-tag">An hour with beautiful things</div>
+      <h2 class="room-name">The Oasis</h2>
+      <p class="room-desc">Painting, woodblock, illuminated manuscript, photograph. Mood-curated.</p>
+    </div>
+    <div class="room-card">
+      <div class="room-tag">Plates &amp; engravings</div>
+      <h2 class="room-name">The Folio</h2>
+      <p class="room-desc">A scholarly gallery from the Met Open Access archive.</p>
+    </div>
+    <div class="room-card">
+      <div class="room-tag">Public domain films</div>
+      <h2 class="room-name">Kinema</h2>
+      <p class="room-desc">Five quiet silents — Frankenstein 1910, Nosferatu, Sherlock Holmes 1916.</p>
+    </div>
+    <div class="room-card">
+      <div class="room-tag">Music for reading</div>
+      <h2 class="room-name">Airs</h2>
+      <p class="room-desc">Six classical recordings paired to authors. Chopin for Austen, Satie for Brontë.</p>
+    </div>
+    <div class="room-card">
+      <div class="room-tag">A short break</div>
+      <h2 class="room-name">Diversions</h2>
+      <p class="room-desc">Klondike for now. A chess set is being polished.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="section-rule">
+
+<section class="closer">
+  <p style="font-family: var(--serif-old); font-style: italic; font-size: 22px; color: var(--ink-2); max-width: 540px; margin: 0 auto;">“If you want the books, buy the books. If you want all the classical works, subscribe. If you don’t want anything, the East Wing is open.”</p>
+  <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); margin-top: 20px;">— The Editors</p>
+  <div style="margin-top: 32px;">
+    <a class="btn btn-primary" href="/mansion/login">Sign in</a>
+    <a class="btn" href="/mansion/lodestar" style="margin-left: 8px;">Browse the Bookshop</a>
+  </div>
+</section>
+
+<style>
+.hero { text-align: center; padding: 80px 0 60px; max-width: 720px; margin: 0 auto; }
+.hero-mark { color: var(--gold); font-size: 22px; margin: 0 0 14px; }
+.hero h1 { font-family: var(--serif-display); font-weight: 300; font-size: 84px; line-height: 1; letter-spacing: -1.5px; margin: 0 0 14px; }
+.hero-tagline { font-family: var(--serif-old); font-style: italic; font-size: 24px; color: var(--ink-2); margin: 0 0 28px; }
+.hero-blurb { font-family: var(--serif-text); font-size: 17px; line-height: 1.7; color: var(--ink-2); margin: 0 0 32px; }
+.hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+@media (max-width: 600px) { .hero h1 { font-size: 56px; } .hero-tagline { font-size: 20px; } }
+
+.landing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 32px 0; }
+@media (max-width: 760px) { .landing-grid { grid-template-columns: 1fr; gap: 40px; } }
+.landing-feature .kicker { margin-bottom: 16px; }
+
+.feat-shelf { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 8px; }
+.feat-cover {
+  aspect-ratio: 2 / 3; padding: 10px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; position: relative;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 8px 18px -10px rgba(0,0,0,0.18);
+  transition: transform 0.15s;
+}
+.feat-tile:hover .feat-cover { transform: translateY(-2px); }
+.feat-cover::before, .feat-cover::after { content: ''; position: absolute; left: 10px; right: 10px; height: 1px; background: currentColor; opacity: 0.35; }
+.feat-cover::before { top: 10px; } .feat-cover::after { bottom: 10px; }
+.feat-orn { font-size: 16px; margin-bottom: 6px; opacity: 0.85; }
+.feat-title { font-family: var(--serif-display); font-size: 12px; line-height: 1.15; letter-spacing: 0.3px; }
+.feat-author { font-family: var(--serif-old); font-style: italic; font-size: 10px; margin-top: auto; opacity: 0.85; }
+
+.value { padding: 32px 0; }
+.value-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+@media (max-width: 760px) { .value-row { grid-template-columns: 1fr; gap: 28px; } }
+.value-block h3 { font-family: var(--serif-display); font-weight: 400; font-size: 22px; margin: 0 0 8px; }
+.value-block p { font-family: var(--serif-text); font-size: 15px; line-height: 1.7; color: var(--ink-2); margin: 0; }
+.value-block p a { color: var(--accent); }
+
+.rooms-preview { padding: 24px 0 16px; }
+.closer { text-align: center; padding: 64px 0; }
+</style>
+`;
+}
 
 export default router;

@@ -1,10 +1,22 @@
 // routes/holdings.js — what the user owns
 import { Router } from 'express';
 import { layout, escapeHtml } from '../views/layout.js';
-import { listHoldings } from '../lib/db.js';
+import db, { listHoldings } from '../lib/db.js';
 import { lodestarById, stoaById } from '../lib/catalog.js';
 
 const router = Router();
+
+function relTime(iso) {
+  if (!iso) return '';
+  const t = new Date(iso + 'Z').getTime();
+  if (!Number.isFinite(t)) return '';
+  const diff = (Date.now() - t) / 1000;
+  if (diff < 60)     return 'just now';
+  if (diff < 3600)   return Math.floor(diff/60) + ' min ago';
+  if (diff < 86400)  return Math.floor(diff/3600) + ' hr ago';
+  if (diff < 604800) return Math.floor(diff/86400) + ' day' + (Math.floor(diff/86400)===1?'':'s') + ' ago';
+  return new Date(iso + 'Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
 
 router.get('/holdings', (req, res) => {
   const user = req.user || null;
@@ -74,17 +86,38 @@ router.get('/holdings', (req, res) => {
   </ul>
 </section>` : '';
 
-  const empty = !lodestar.length && !stoa.length
-    ? `<p class="empty">No books yet. <a href="/mansion/lodestar" style="color:var(--accent)">Visit Lodestar.</a></p>`
+  // Personal Library files
+  const personal = db.prepare(
+    `SELECT id, title, author, format, size_bytes, last_opened_at, added_at
+       FROM personal_files WHERE user_id = ? ORDER BY COALESCE(last_opened_at, added_at) DESC`
+  ).all(user.id);
+
+  const personalHtml = personal.length ? `
+<section style="margin-bottom: 56px;">
+  <h2 class="section-title" style="display: flex; justify-content: space-between; align-items: baseline;"><span>Personal Library</span><a class="btn-quiet" href="/mansion/personal" style="font-family: var(--sans); font-size: 11px; letter-spacing: 0.5px; color: var(--ink-2); text-transform: uppercase; border: var(--hairline); padding: 4px 10px;">Manage</a></h2>
+  <ul class="work-list">
+    ${personal.map(p => `
+<li class="work-row">
+  <span class="work-title"><a href="/mansion/personal/${escapeHtml(p.id)}/read">${escapeHtml(p.title)}</a></span>
+  <span class="work-meta">${escapeHtml(p.author || '')}${p.author ? ' · ' : ''}${escapeHtml(p.format.toUpperCase())}</span>
+  <span class="work-price" style="color: var(--ink-3);">${p.last_opened_at ? 'opened ' + relTime(p.last_opened_at) : 'added ' + relTime(p.added_at)}</span>
+</li>`).join('')}
+  </ul>
+</section>` : '';
+
+  const empty = !lodestar.length && !stoa.length && !personal.length
+    ? `<p class="empty">No books yet. <a href="/mansion/lodestar" style="color:var(--accent)">Visit Lodestar</a> or <a href="/mansion/personal" style="color:var(--accent)">upload your own</a>.</p>`
     : '';
 
+  const totalCount = lodestar.length + stoa.length + personal.length;
   const body = `
 <p class="kicker">Holdings</p>
 <h1 class="page-title">Your shelves</h1>
-<p class="page-subtitle">${lodestar.length + stoa.length} ${lodestar.length + stoa.length === 1 ? 'volume' : 'volumes'}.</p>
+<p class="page-subtitle">${totalCount} ${totalCount === 1 ? 'volume' : 'volumes'}.</p>
 
 ${lodestarHtml}
 ${stoaHtml}
+${personalHtml}
 ${empty}
 `;
   res.send(layout({ title: 'Holdings', body, user, surface: 'holdings' }));
