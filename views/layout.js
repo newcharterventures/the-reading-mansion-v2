@@ -64,8 +64,10 @@ ${body}
     <span class="copy">© New Charter Ventures · ${SITE_TAGLINE}</span>
     <nav class="footer-nav">
       <a href="/mansion/about">About</a>
-      <a href="/mansion/terms">Terms</a>
-      <a href="/mansion/contact">Contact</a>
+      <a href="/mansion/about/pricing">Pricing</a>
+      <a href="/mansion/about/billing">Billing</a>
+      <a href="/mansion/about/terms">Terms</a>
+      <a href="https://newcharterventures.com/paideia/">Kalopaideia ↗</a>
     </nav>
   </div>
 </footer>
