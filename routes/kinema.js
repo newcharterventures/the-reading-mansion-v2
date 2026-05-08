@@ -56,8 +56,13 @@ router.get('/', (req, res) => {
 @media (max-width: 700px) { .kinema-card { grid-template-columns: 1fr; } }
 
 .kinema-still {
-  position: relative; aspect-ratio: 4 / 3;
+  position: relative;
+  width: 320px; height: 240px;
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .kinema-still { width: 100%; height: auto; aspect-ratio: 4 / 3; }
 }
 .kinema-play {
   font-size: 36px; color: rgba(232,220,196,.85);
