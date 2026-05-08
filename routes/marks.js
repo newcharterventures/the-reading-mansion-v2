@@ -10,7 +10,8 @@ import { lodestarById } from '../lib/catalog.js';
 import { randomBytes } from 'node:crypto';
 
 const router = Router();
-router.use((req, res, next) => { res.setHeader('content-type', 'application/json'); next(); });
+// Apply JSON content-type ONLY to /api/marks/* routes (not every request).
+router.use('/api/marks', (req, res, next) => { res.setHeader('content-type', 'application/json'); next(); });
 
 function newId() { return randomBytes(12).toString('hex'); }
 function require401(req, res) {
