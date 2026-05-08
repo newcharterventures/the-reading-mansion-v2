@@ -572,6 +572,100 @@ a:hover { color: var(--accent); }
 }
 .stoa-line.expanded .gloss { display: block; }
 
+/* Listen-to-line button */
+.line-audio-btn {
+  grid-column: 2 / -1;
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 3px 10px;
+  margin-top: 6px;
+  cursor: pointer;
+  justify-self: start;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.line-audio-btn:hover { color: var(--accent); border-color: var(--accent); }
+.line-audio-btn.playing { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+/* Word-click pronunciation */
+.stoa-word {
+  cursor: pointer;
+  border-bottom: 1px dotted transparent;
+  transition: border-color 0.15s, color 0.15s;
+}
+.stoa-word:hover { border-bottom-color: var(--gold); color: var(--accent); }
+.stoa-word.word-playing {
+  background: rgba(176, 147, 90, 0.20);
+  border-bottom-color: var(--gold);
+}
+
+/* Scholarly notes panel above the lines */
+.stoa-notes {
+  border: var(--hairline);
+  background: var(--paper-warm);
+  padding: 24px 28px;
+  margin: 16px 0 36px;
+  font-family: var(--serif-text);
+}
+.stoa-notes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.stoa-notes-cell { display: flex; flex-direction: column; gap: 4px; }
+.stoa-notes-label {
+  font-family: var(--sans);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.stoa-notes-val {
+  font-family: var(--serif-old);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--ink);
+}
+.stoa-notes-body { margin-bottom: 16px; }
+.stoa-notes-body:last-child { margin-bottom: 0; }
+.stoa-notes-body p {
+  margin: 6px 0 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.stoa-notes-howto {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule-soft);
+}
+.stoa-notes-howto p {
+  margin: 6px 0 0;
+  font-family: var(--serif-old);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+.stoa-notes-howto b {
+  font-style: normal;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  background: var(--paper);
+  padding: 1px 6px;
+  border: 1px solid var(--rule);
+}
+
 .paywall-fade {
   position: relative;
   height: 180px;

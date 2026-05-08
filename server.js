@@ -29,6 +29,7 @@ import personalRouter   from './routes/personal.js';
 import seoRouter        from './routes/seo.js';
 import adminRouter      from './routes/admin.js';
 import searchRouter     from './routes/search.js';
+import stoaAudioRouter  from './routes/stoa-audio.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3032;
@@ -100,6 +101,7 @@ app.use('/',           personalRouter);
 app.use('/',           seoRouter);
 app.use('/',           adminRouter);
 app.use('/',           searchRouter);
+app.use('/',           stoaAudioRouter);
 app.use('/',           holdingsRouter);
 app.use('/',           accountRouter);
 app.use('/',           authRouter);

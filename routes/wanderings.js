@@ -229,11 +229,12 @@ router.get('/stoa/:id', (req, res) => {
   }
 
   const lineHtml = visibleLines.map(ln => `
-<div class="stoa-line" data-line="${ln.n}">
+<div class="stoa-line" data-line="${ln.n}" id="line-${ln.n}">
   <div class="n">${ln.n}</div>
-  <div class="original">${escapeHtml(ln.original)}</div>
+  <div class="original" data-lang="${escapeHtml((w.language||'').toLowerCase())}">${wordifyOriginal(ln.original, (w.language||'').toLowerCase())}</div>
   <div class="english">${escapeHtml(ln.english)}</div>
-  ${ln.gloss ? `<button class="gloss-toggle" onclick="this.closest('.stoa-line').classList.toggle('expanded')">show the gloss</button>
+  <button class="line-audio-btn" data-line="${ln.n}" aria-label="Play line ${ln.n}" title="Hear this line">▶ listen</button>
+  ${ln.gloss ? `<button class="gloss-toggle" onclick="this.closest('.stoa-line').classList.toggle('expanded')">Notes</button>
   <div class="gloss">${formatGloss(ln.gloss)}</div>` : ''}
 </div>`).join('');
 
@@ -314,18 +315,36 @@ router.get('/stoa/:id', (req, res) => {
   Also at <a href="https://newcharterventures.com/paideia/store/${escapeHtml(w.id)}" style="color: var(--accent);">Kalopaideia</a> — same work, same wallet.
 </p>`;
 
+  // Scholarly notes panel: the work's intro / source notes / meter info.
+  // Always shown for everyone (it's a 'preview the value' moat element).
+  const notesPanel = `
+<aside class="stoa-notes">
+  <div class="stoa-notes-row">
+    ${w.meter ? `<div class="stoa-notes-cell"><span class="stoa-notes-label">Meter</span><span class="stoa-notes-val">${escapeHtml(w.meter)}</span></div>` : ''}
+    ${w.translator ? `<div class="stoa-notes-cell"><span class="stoa-notes-label">Translation</span><span class="stoa-notes-val">${escapeHtml(w.translator)}, ${escapeHtml(w.translator_date || '')}</span></div>` : ''}
+    <div class="stoa-notes-cell"><span class="stoa-notes-label">License</span><span class="stoa-notes-val">Public domain</span></div>
+  </div>
+  ${w.reading_notes ? `<div class="stoa-notes-body"><span class="stoa-notes-label">Editor's note</span><p>${escapeHtml(w.reading_notes)}</p></div>` : ''}
+  ${w.source_notes ? `<div class="stoa-notes-body"><span class="stoa-notes-label">Source</span><p>${escapeHtml(w.source_notes)}</p></div>` : ''}
+  <div class="stoa-notes-howto">
+    <span class="stoa-notes-label">How to use this reader</span>
+    <p>Click <b>▶ listen</b> on any line to hear it read in ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}. Tap any word in the original to hear the word alone. Click <b>Notes</b> for the line-by-line scholarly gloss — morphology, syntax, lexical choices.</p>
+  </div>
+</aside>`;
+
   const body = `
 <p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
 <article class="stoa-reader">
   <h1>${escapeHtml(w.title)}</h1>
   <p class="by">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</p>
-  <p class="by" style="font-size: 14px; color: var(--ink-3); font-style: normal;">Translation: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}</p>
   ${sisterLink}
 
+  ${notesPanel}
   ${resumeHtml}
   ${lineHtml}
   ${paywallHtml}
 </article>
+${audioJs(w)}
 ${progressJs}
 `;
   res.send(layout({ title: w.title, body, user, surface: 'wanderings' }));
@@ -336,6 +355,75 @@ function formatGloss(s) {
   return escapeHtml(s)
     .replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
     .replace(/(^|\W)\*([^*]+)\*(\W|$)/g, '$1<i>$2</i>$3');
+}
+
+// Wrap each whitespace-separated word in the original line in a <span data-word>
+// so we can attach click-to-pronounce. Strips outer punctuation per click.
+function wordifyOriginal(line, lang) {
+  return escapeHtml(String(line || '')).split(/(\s+)/).map(tok => {
+    if (/^\s+$/.test(tok)) return tok;
+    return `<span class="stoa-word" data-word="${tok.replace(/["&<>]/g, '')}" data-lang="${escapeHtml(lang)}">${tok}</span>`;
+  }).join('');
+}
+
+// Client-side audio script: line-listen + word-click pronunciation.
+function audioJs(w) {
+  const id = (w.id || '').replace(/[^a-z0-9-]/g, '');
+  const lang = (w.language || '').toLowerCase().replace(/[^a-z]/g, '');
+  return `
+<script>
+(function(){
+  const TEXT_ID = ${JSON.stringify(id)};
+  const LANG = ${JSON.stringify(lang)};
+  let current = null;        // currently playing <audio>
+  let currentBtn = null;
+
+  function stopCurrent(){
+    if (current) { try { current.pause(); } catch {} current = null; }
+    if (currentBtn) { currentBtn.classList.remove('playing'); currentBtn.textContent = '▶ listen'; currentBtn = null; }
+  }
+
+  // Line audio
+  document.querySelectorAll('.line-audio-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const line = btn.dataset.line;
+      if (currentBtn === btn) { stopCurrent(); return; }
+      stopCurrent();
+      const a = new Audio('/mansion/wanderings/stoa-audio/' + encodeURIComponent(TEXT_ID) + '/' + encodeURIComponent(line) + '.mp3');
+      a.addEventListener('ended', stopCurrent);
+      a.addEventListener('error', () => {
+        btn.classList.remove('playing');
+        btn.textContent = 'audio unavailable';
+        setTimeout(() => { btn.textContent = '▶ listen'; }, 1800);
+        current = null; currentBtn = null;
+      });
+      a.play().catch(() => {});
+      btn.classList.add('playing');
+      btn.textContent = '■ stop';
+      current = a; currentBtn = btn;
+    });
+  });
+
+  // Word audio (click any word in the original-language column)
+  document.querySelectorAll('.stoa-word').forEach(span => {
+    span.addEventListener('click', (e) => {
+      e.stopPropagation();
+      // strip leading/trailing punctuation for the API call
+      const raw = span.dataset.word || '';
+      const word = raw.replace(/^[\\p{P}\\s]+|[\\p{P}\\s]+$/gu, '');
+      if (!word) return;
+      stopCurrent();
+      const a = new Audio('/mansion/api/stoa-word-audio/' + encodeURIComponent(LANG) + '/' + encodeURIComponent(word) + '.mp3');
+      a.addEventListener('ended', () => { span.classList.remove('word-playing'); current = null; });
+      a.addEventListener('error', () => { span.classList.remove('word-playing'); current = null; });
+      a.play().catch(() => {});
+      span.classList.add('word-playing');
+      current = a;
+    });
+  });
+})();
+</script>`;
 }
 
 // ────────── The Folio ──────────
