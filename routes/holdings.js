@@ -41,6 +41,23 @@ router.get('/holdings', (req, res) => {
     .map(r => ({ row: r, book: stoaById(r.product_id) }))
     .filter(x => x.book);
 
+  // 'Currently reading' = anything with progress > 0 and < 99, sorted by recency
+  const reading = rows
+    .filter(r => (r.progress_pct || 0) > 0 && (r.progress_pct || 0) < 99 && r.last_read_at)
+    .map(r => {
+      if (r.product_kind === 'lodestar_book') {
+        const book = lodestarById(r.product_id);
+        return book ? { row: r, book, kind: 'lodestar' } : null;
+      }
+      if (r.product_kind === 'stoa_book') {
+        const book = stoaById(r.product_id);
+        return book ? { row: r, book, kind: 'stoa' } : null;
+      }
+      return null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => (b.row.last_read_at || '').localeCompare(a.row.last_read_at || ''));
+
   const lodestarHtml = lodestar.length ? `
 <section style="margin-bottom: 56px;">
   <h2 class="section-title">Lodestar — books you keep</h2>
@@ -109,12 +126,64 @@ router.get('/holdings', (req, res) => {
     ? `<p class="empty">No books yet. <a href="/mansion/lodestar" style="color:var(--accent)">Visit Lodestar</a> or <a href="/mansion/personal" style="color:var(--accent)">upload your own</a>.</p>`
     : '';
 
+  // 'Currently reading' rail (only show if there are 1+ in-progress works)
+  const readingHtml = reading.length ? `
+<section style="margin-bottom: 56px;">
+  <h2 class="section-title">Currently reading</h2>
+  <div class="current-grid">
+    ${reading.slice(0, 6).map(({ row, book, kind }) => {
+      const pct = Math.round(row.progress_pct || 0);
+      const url = kind === 'lodestar'
+        ? `/mansion/page/lodestar/${escapeHtml(book.id)}`
+        : `/mansion/wanderings/stoa/${escapeHtml(book.id)}`;
+      const cover = kind === 'lodestar'
+        ? `<div class="current-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
+             <div class="current-orn">${escapeHtml(book.cover.ornament || '✦')}</div>
+             <div class="current-title">${escapeHtml(book.title)}</div>
+             <div class="current-author">${escapeHtml(book.author)}</div>
+           </div>`
+        : `<div class="current-cover current-stoa">
+             <div class="current-orn">α</div>
+             <div class="current-title">${escapeHtml(book.title)}</div>
+             <div class="current-author">${escapeHtml(book.author)}</div>
+           </div>`;
+      return `
+<a class="current-tile" href="${url}">
+  ${cover}
+  <div class="current-meta">
+    <div class="current-bar"><div class="current-fill" style="width:${pct}%"></div></div>
+    <div class="current-label">${pct}% · Resume →</div>
+    <div class="current-when">${escapeHtml(relTime(row.last_read_at))}</div>
+  </div>
+</a>`;
+    }).join('')}
+  </div>
+  <style>
+    .current-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; }
+    .current-tile { display: flex; gap: 14px; align-items: flex-start; padding: 14px; border: var(--hairline); background: var(--paper); transition: border-color 0.15s; }
+    .current-tile:hover { border-color: var(--ink); }
+    .current-cover { width: 70px; flex-shrink: 0; aspect-ratio: 2/3; padding: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .current-cover::before, .current-cover::after { content: ''; position: absolute; left: 6px; right: 6px; height: 1px; background: currentColor; opacity: 0.35; }
+    .current-cover::before { top: 6px; } .current-cover::after { bottom: 6px; }
+    .current-orn { font-size: 12px; margin-bottom: 4px; opacity: 0.85; }
+    .current-title { font-family: var(--serif-display); font-size: 9px; line-height: 1.1; letter-spacing: 0.2px; }
+    .current-author { font-family: var(--serif-old); font-style: italic; font-size: 8px; margin-top: auto; opacity: 0.85; }
+    .current-stoa { background: linear-gradient(135deg, #6b5d4a 0%, #3a2f25 100%); color: #d4c89a; }
+    .current-meta { flex: 1; min-width: 0; padding: 4px 0; }
+    .current-bar { height: 2px; background: var(--rule-soft); margin-bottom: 6px; }
+    .current-fill { height: 100%; background: var(--gold); }
+    .current-label { font-family: var(--sans); font-size: 11px; letter-spacing: 0.4px; color: var(--accent); margin-bottom: 4px; }
+    .current-when { font-family: var(--serif-old); font-style: italic; font-size: 12px; color: var(--ink-3); }
+  </style>
+</section>` : '';
+
   const totalCount = lodestar.length + stoa.length + personal.length;
   const body = `
 <p class="kicker">Holdings</p>
 <h1 class="page-title">Your shelves</h1>
 <p class="page-subtitle">${totalCount} ${totalCount === 1 ? 'volume' : 'volumes'}.</p>
 
+${readingHtml}
 ${lodestarHtml}
 ${stoaHtml}
 ${personalHtml}

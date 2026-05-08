@@ -162,7 +162,17 @@ router.get('/personal', (req, res) => {
 </div>`).join('');
 
   const empty = rows.length === 0
-    ? `<p class="empty">Your shelf is empty. Drop a file above to begin.</p>`
+    ? `<div class="pl-empty">
+         <p class="pl-empty-headline">Your shelf is empty.</p>
+         <p class="pl-empty-sub">Drop an EPUB or PDF above to begin. Free, private, yours alone. Up to 30 MB per file.</p>
+         <p class="pl-empty-hint">No DRM. No tracking. No cloud sync to any service that isn't ours. The file lives on our server, encrypted in transit, visible only to you when you're signed in.</p>
+       </div>
+       <style>
+         .pl-empty { max-width: 540px; margin: 32px auto; text-align: center; padding: 48px 24px; border: var(--hairline); background: var(--paper-warm); }
+         .pl-empty-headline { font-family: var(--serif-display); font-size: 22px; color: var(--ink); margin: 0 0 10px; }
+         .pl-empty-sub { font-family: var(--serif-old); font-style: italic; color: var(--ink-2); font-size: 16px; line-height: 1.5; margin: 0 0 14px; }
+         .pl-empty-hint { font-family: var(--sans); font-size: 12px; color: var(--ink-3); line-height: 1.5; margin: 0; }
+       </style>`
     : '';
 
   const body = `
@@ -642,6 +652,39 @@ body.surface-personal { background: #2a2520; }
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs" type="module"></script>
+<style>
+  /* PDF text layer for selection + highlights */
+  .pdf-page-wrap { position: relative; display: inline-block; }
+  .pdf-text-layer {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    line-height: 1; opacity: 0.2;  /* invisible-ish — we just want selection */
+    overflow: hidden; pointer-events: auto;
+  }
+  .pdf-text-layer span, .pdf-text-layer br {
+    color: transparent; position: absolute; white-space: pre;
+    cursor: text; transform-origin: 0% 0%;
+  }
+  .pdf-text-layer ::selection { background: rgba(176, 147, 90, 0.35); }
+  .pdf-hl-layer {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0;
+    pointer-events: none;
+  }
+  .pdf-hl-rect {
+    position: absolute;
+    background: rgba(176, 147, 90, 0.30);
+    border-bottom: 1.5px solid rgba(176, 147, 90, 0.7);
+    pointer-events: auto; cursor: pointer;
+  }
+  .pdf-hl-btn {
+    position: absolute; z-index: 50;
+    background: #1a1510; color: #d4c89a;
+    font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.5px;
+    text-transform: uppercase; padding: 7px 14px;
+    border: 1px solid rgba(212,200,154,0.4); cursor: pointer; user-select: none;
+    box-shadow: 0 4px 14px -4px rgba(0,0,0,0.5);
+  }
+  .pdf-hl-btn:hover { background: #d4c89a; color: #1a1510; }
+</style>
 <script type="module">
   import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.min.mjs';
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.0.379/build/pdf.worker.min.mjs';
@@ -656,27 +699,188 @@ body.surface-personal { background: #2a2520; }
   let currentPage = ${startPage};
   let scale = parseFloat(localStorage.getItem('mansion.personal.pdfscale') || '1.3');
 
+  // Highlights cache: { [pageNum]: [{id, page, rects: [{x,y,w,h}], text}, ...] }
+  let allHighlights = [];
+
+  async function loadHighlights() {
+    try {
+      const r = await fetch('/mansion/api/marks/highlights/personal_file/' + encodeURIComponent(fileId));
+      if (!r.ok) return;
+      const data = await r.json();
+      allHighlights = (data.highlights || []).map(h => {
+        // CFI format: 'pdf:page:[{x,y,w,h},...]'
+        const m = String(h.cfi).match(/^pdf:(\\d+):(.+)$/);
+        if (!m) return null;
+        try {
+          return { id: h.id, page: parseInt(m[1], 10), rects: JSON.parse(m[2]), text: h.text };
+        } catch { return null; }
+      }).filter(Boolean);
+    } catch (e) { console.warn('hl load', e); }
+  }
+
   async function load() {
     pdf = await pdfjsLib.getDocument({ url: fileUrl }).promise;
     if (currentPage > pdf.numPages) currentPage = 1;
+    await loadHighlights();
     await render();
   }
 
   async function render() {
     const page = await pdf.getPage(currentPage);
     const viewport = page.getViewport({ scale });
+
+    const wrap = document.createElement('div');
+    wrap.className = 'pdf-page-wrap';
+
     const canvas = document.createElement('canvas');
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
+    canvas.width = Math.floor(viewport.width);
+    canvas.height = Math.floor(viewport.height);
+    canvas.style.display = 'block';
+    wrap.appendChild(canvas);
+
+    // text layer for selection
+    const textLayerDiv = document.createElement('div');
+    textLayerDiv.className = 'pdf-text-layer';
+    textLayerDiv.style.width = canvas.width + 'px';
+    textLayerDiv.style.height = canvas.height + 'px';
+    wrap.appendChild(textLayerDiv);
+
+    // highlight overlay layer
+    const hlLayer = document.createElement('div');
+    hlLayer.className = 'pdf-hl-layer';
+    hlLayer.style.width = canvas.width + 'px';
+    hlLayer.style.height = canvas.height + 'px';
+    wrap.appendChild(hlLayer);
+
     viewer.innerHTML = '';
-    viewer.appendChild(canvas);
+    viewer.appendChild(wrap);
+
     await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+    // Render the text layer (pdf.js >= 4 ships TextLayer class)
+    const textContent = await page.getTextContent();
+    const TextLayerCls = pdfjsLib.TextLayer;
+    if (TextLayerCls) {
+      const tl = new TextLayerCls({ textContentSource: textContent, container: textLayerDiv, viewport });
+      await tl.render();
+    } else {
+      // fallback: simple span placement
+      textContent.items.forEach(it => {
+        const span = document.createElement('span');
+        span.textContent = it.str;
+        const tx = pdfjsLib.Util.transform(viewport.transform, it.transform);
+        span.style.left = tx[4] + 'px';
+        span.style.top = (tx[5] - it.height * scale) + 'px';
+        span.style.fontSize = (it.height * scale) + 'px';
+        textLayerDiv.appendChild(span);
+      });
+    }
+
+    paintHighlightsOnPage(hlLayer);
+
     pageLbl.textContent = currentPage + ' / ' + pdf.numPages;
     locEl.textContent = 'Page ' + currentPage + ' of ' + pdf.numPages;
     fetch('/mansion/personal/' + encodeURIComponent(fileId) + '/position', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ position: String(currentPage) }),
+    });
+
+    setupSelectionToHighlight(textLayerDiv, hlLayer);
+  }
+
+  function paintHighlightsOnPage(hlLayer) {
+    const onThisPage = allHighlights.filter(h => h.page === currentPage);
+    for (const h of onThisPage) {
+      for (const r of h.rects) {
+        const div = document.createElement('div');
+        div.className = 'pdf-hl-rect';
+        div.style.left = r.x + 'px';
+        div.style.top = r.y + 'px';
+        div.style.width = r.w + 'px';
+        div.style.height = r.h + 'px';
+        div.title = h.text.slice(0, 80) + (h.text.length > 80 ? '…' : '');
+        div.dataset.hid = h.id;
+        div.addEventListener('click', async () => {
+          if (!confirm('Remove this highlight?')) return;
+          await fetch('/mansion/api/marks/highlights/' + encodeURIComponent(h.id), { method: 'DELETE' });
+          allHighlights = allHighlights.filter(x => x.id !== h.id);
+          render();
+        });
+        hlLayer.appendChild(div);
+      }
+    }
+  }
+
+  function setupSelectionToHighlight(textLayerDiv, hlLayer) {
+    let pending = null;
+
+    function clearBtn() {
+      const b = document.getElementById('pdf-hl-btn');
+      if (b) b.remove();
+      pending = null;
+    }
+
+    document.addEventListener('mousedown', (e) => {
+      if (e.target.id !== 'pdf-hl-btn') clearBtn();
+    });
+
+    textLayerDiv.addEventListener('mouseup', () => {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || !sel.rangeCount) { clearBtn(); return; }
+      const text = sel.toString().trim();
+      if (text.length < 2 || text.length > 4000) { clearBtn(); return; }
+      const range = sel.getRangeAt(0);
+      // Make sure the range is INSIDE the text layer
+      if (!textLayerDiv.contains(range.startContainer) || !textLayerDiv.contains(range.endContainer)) { clearBtn(); return; }
+
+      // Compute rects relative to the page wrapper
+      const wrapRect = textLayerDiv.getBoundingClientRect();
+      const rects = Array.from(range.getClientRects())
+        .filter(r => r.width > 0 && r.height > 0)
+        .map(r => ({
+          x: Math.round(r.left - wrapRect.left),
+          y: Math.round(r.top - wrapRect.top),
+          w: Math.round(r.width),
+          h: Math.round(r.height),
+        }));
+      if (!rects.length) { clearBtn(); return; }
+
+      pending = { text, rects };
+
+      // Show 'Highlight' button just above the selection
+      const last = rects[0];
+      const btn = document.createElement('button');
+      btn.id = 'pdf-hl-btn';
+      btn.className = 'pdf-hl-btn';
+      btn.textContent = '✎ Highlight';
+      btn.style.left = (last.x) + 'px';
+      btn.style.top = (last.y - 36) + 'px';
+      btn.addEventListener('click', async () => {
+        if (!pending) return;
+        const cfi = 'pdf:' + currentPage + ':' + JSON.stringify(pending.rects);
+        try {
+          const r = await fetch('/mansion/api/marks/highlights/personal_file/' + encodeURIComponent(fileId), {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ cfi, text: pending.text }),
+          });
+          if (!r.ok) {
+            if (r.status === 401) alert('Sign in to highlight.');
+            else alert('Could not save the highlight.');
+            return;
+          }
+          const { id } = await r.json();
+          allHighlights.push({ id, page: currentPage, rects: pending.rects, text: pending.text });
+          window.getSelection().removeAllRanges();
+          clearBtn();
+          // re-render the highlight overlay
+          hlLayer.innerHTML = '';
+          paintHighlightsOnPage(hlLayer);
+        } catch (e) { console.error(e); alert('Network error'); }
+      });
+      // Append to wrapper so coords are relative to it
+      textLayerDiv.parentElement.appendChild(btn);
     });
   }
 

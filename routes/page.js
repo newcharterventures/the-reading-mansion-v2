@@ -186,6 +186,10 @@ router.get('/page/lodestar/:id/:chapter?', (req, res) => {
     </div>
   </aside>
 
+  <div class="page-progress-rail" aria-label="${userIdx1} of ${total} chapters">
+    <div class="page-progress-fill" style="width: ${Math.round((userIdx1 / total) * 100)}%"></div>
+  </div>
+
   <nav class="page-nav">
     ${prevBtn}
     <a class="page-nav-toc" href="/mansion/page/lodestar/${encodeURIComponent(b.id)}/toc${isSample ? '?sample=1' : ''}">Contents</a>
@@ -234,6 +238,17 @@ body.surface-page { background: var(--paper); }
   line-height: 1.15; margin: 0 0 48px; text-align: center;
   letter-spacing: -0.3px;
 }
+
+.page-progress-rail {
+  height: 2px; background: var(--rule-soft);
+  position: sticky; bottom: 0; z-index: 5;
+}
+.page-progress-fill {
+  height: 100%; background: var(--gold);
+  transition: width 0.3s ease;
+}
+body.reader-sepia .page-progress-rail { background: rgba(58, 46, 32, 0.15); }
+body.reader-lamp  .page-progress-rail { background: rgba(216, 201, 168, 0.2); }
 
 .page-nav {
   border-top: var(--hairline);

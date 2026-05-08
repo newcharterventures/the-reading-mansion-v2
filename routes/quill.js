@@ -51,7 +51,17 @@ router.get('/quill', (req, res) => {
   </a>
 </li>`).join('');
 
-  const empty = !rows.length ? `<p class="empty">No drafts yet. Begin a new one — the page is patient.</p>` : '';
+  const empty = !rows.length ? `
+<div class="quill-empty">
+  <p class="quill-empty-headline">No drafts yet.</p>
+  <p class="quill-empty-sub">A clean page, autosaved, exportable to Markdown. The Quill is a small writing room, not a word processor. Distractions hidden by default.</p>
+  <form method="POST" action="/mansion/quill" style="margin-top: 24px;"><button class="btn btn-primary" type="submit">Begin a new draft</button></form>
+</div>
+<style>
+  .quill-empty { max-width: 540px; margin: 40px auto; text-align: center; padding: 48px 24px; border: var(--hairline); background: var(--paper-warm); }
+  .quill-empty-headline { font-family: var(--serif-display); font-size: 28px; color: var(--ink); margin: 0 0 12px; }
+  .quill-empty-sub { font-family: var(--serif-old); font-style: italic; color: var(--ink-2); font-size: 16px; line-height: 1.5; margin: 0; }
+</style>` : '';
 
   const body = `
 <p class="kicker">In your hand</p>
