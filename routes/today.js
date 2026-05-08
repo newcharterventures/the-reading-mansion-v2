@@ -31,15 +31,7 @@ router.get('/', (req, res) => {
   <p class="tagline">A quiet place for readers.</p>
 </section>
 
-<section class="today-grid">
-  <div class="resume-card">
-    <div class="kicker">The Poet's Corner</div>
-    <h2 class="poem-card-title" style="font-family: var(--serif-display); font-size: 28px; font-weight: 400; margin: 0 0 4px;">${escapeHtml(poem.title)}</h2>
-    <p class="poem-author">${escapeHtml(poem.author)} · ${escapeHtml(poem.author_dates || '')}</p>
-    <div class="poem-body">${escapeHtml(poem.english_text || poem.body || '').split('\n\n').slice(0, 1).join('\n\n')}</div>
-    <a class="poem-link" href="/mansion/wanderings/poets-corner/today">Read the rest →</a>
-  </div>
-
+<section class="today-grid today-grid--single">
   <div class="resume-card">
     <div class="kicker">A book to begin with</div>
     <h2 style="font-family: var(--serif-display); font-size: 28px; font-weight: 400; margin: 0 0 4px;">${escapeHtml(featured[0].title)}</h2>
@@ -131,15 +123,7 @@ function marketingLanding(poem, featured) {
 
 <hr class="section-rule">
 
-<section class="landing-grid">
-  <div class="landing-feature">
-    <p class="kicker">Today · The Poet's Corner</p>
-    <h2 style="font-family: var(--serif-display); font-size: 32px; font-weight: 400; margin: 0 0 4px;">${escapeHtml(poem.title)}</h2>
-    <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-2); margin: 0 0 18px;">${escapeHtml(poem.author)}</p>
-    <div style="font-family: var(--serif-text); white-space: pre-line; color: var(--ink); line-height: 1.7; font-size: 16px;">${escapeHtml(todaysPoemFirstStanza)}</div>
-    <a href="/mansion/wanderings/poets-corner/today" style="display: inline-block; margin-top: 18px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent);">Read the rest →</a>
-  </div>
-
+<section class="landing-grid landing-grid--single">
   <div class="landing-feature">
     <p class="kicker">From the Bookshop · $0.99 each</p>
     <div class="feat-shelf">${featTiles}</div>
@@ -214,9 +198,9 @@ function marketingLanding(poem, featured) {
 <section class="closer">
   <p style="font-family: var(--serif-old); font-style: italic; font-size: 22px; color: var(--ink-2); max-width: 540px; margin: 0 auto;">“If you want the books, buy the books. If you want all the classical works, subscribe. If you don’t want anything, the East Wing is open.”</p>
   <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); margin-top: 20px;">— The Editors</p>
-  <div style="margin-top: 32px;">
+  <div class="closer-actions">
     <a class="btn btn-primary" href="/mansion/login">Sign in</a>
-    <a class="btn" href="/mansion/lodestar" style="margin-left: 8px;">Browse the Bookshop</a>
+    <a class="btn" href="/mansion/lodestar">Browse the Bookshop</a>
   </div>
 </section>
 
@@ -230,6 +214,8 @@ function marketingLanding(poem, featured) {
 @media (max-width: 600px) { .hero h1 { font-size: 56px; } .hero-tagline { font-size: 20px; } }
 
 .landing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; padding: 32px 0; }
+.landing-grid--single { grid-template-columns: 1fr; max-width: 720px; margin: 0 auto; padding: 40px 0; }
+.landing-grid--single .feat-shelf { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 760px) { .landing-grid { grid-template-columns: 1fr; gap: 40px; } }
 .landing-feature .kicker { margin-bottom: 16px; }
 
@@ -255,7 +241,9 @@ function marketingLanding(poem, featured) {
 .value-block p a { color: var(--accent); }
 
 .rooms-preview { padding: 24px 0 16px; }
-.closer { text-align: center; padding: 64px 0; }
+.closer { text-align: center; padding: 56px 0 72px; }
+.closer-actions { margin-top: 32px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.closer-actions .btn { margin: 0; }
 </style>
 `;
 }

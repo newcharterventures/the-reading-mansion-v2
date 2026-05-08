@@ -231,6 +231,12 @@ a:hover { color: var(--accent); }
   gap: 56px;
   margin-bottom: 56px;
 }
+.today-grid--single {
+  grid-template-columns: 1fr;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
 @media (max-width: 760px) { .today-grid { grid-template-columns: 1fr; gap: 32px; } }
 
 .resume-card, .poem-card {
