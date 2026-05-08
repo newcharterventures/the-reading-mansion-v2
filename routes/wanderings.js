@@ -228,14 +228,16 @@ router.get('/stoa/:id', (req, res) => {
     }
   }
 
+  // Match Kalopaideia's session-view layout EXACTLY (per Jae 2026-05-08).
+  // 3-column grid: line-num | original-and-english | round audio button.
+  // Notes are a <details> below; same class names Paideia uses.
   const lineHtml = visibleLines.map(ln => `
-<div class="stoa-line" data-line="${ln.n}" id="line-${ln.n}">
-  <div class="n">${ln.n}</div>
-  <div class="original" data-lang="${escapeHtml((w.language||'').toLowerCase())}">${wordifyOriginal(ln.original, (w.language||'').toLowerCase())}</div>
-  <div class="english">${escapeHtml(ln.english)}</div>
-  <button class="line-audio-btn" data-line="${ln.n}" aria-label="Play line ${ln.n}" title="Hear this line">▶ listen</button>
-  ${ln.gloss ? `<button class="gloss-toggle" onclick="this.closest('.stoa-line').classList.toggle('expanded')">Notes</button>
-  <div class="gloss">${formatGloss(ln.gloss)}</div>` : ''}
+<div class="session-line" data-n="${ln.n}" id="line-${ln.n}" data-line="${ln.n}">
+  <div class="session-line-num">${ln.n}</div>
+  <div class="session-original" data-original="${escapeHtml(ln.original)}" data-english="${escapeHtml(ln.english)}">${wordifyOriginal(ln.original, (w.language||'').toLowerCase())}</div>
+  ${ln.english ? `<div class="session-english">${escapeHtml(ln.english)}</div>` : ''}
+  <button class="session-audio-btn" data-line="${ln.n}" aria-label="Play line ${ln.n}">▶</button>
+  ${ln.gloss ? `<details class="session-gloss"><summary>Notes</summary><div class="gloss-body">${formatGloss(ln.gloss)}</div></details>` : ''}
 </div>`).join('');
 
   const paywallHtml = !access && lines.length > 5 ? `
@@ -308,15 +310,9 @@ router.get('/stoa/:id', (req, res) => {
 })();
 </script>` : '';
 
-  // Sister-site link: this work also lives at Kalopaideia (different palette,
-  // same database). Quiet link in the byline.
-  const sisterLink = `
-<p class="by" style="font-size: 13px; color: var(--ink-3); font-style: italic; margin-bottom: 28px;">
-  Also at <a href="https://newcharterventures.com/paideia/store/${escapeHtml(w.id)}" style="color: var(--accent);">Kalopaideia</a> — same work, same wallet.
-</p>`;
 
-  // Scholarly notes panel: the work's intro / source notes / meter info.
-  // Always shown for everyone (it's a 'preview the value' moat element).
+
+  // Scholarly notes panel — metadata + intro + source + how-to.
   const notesPanel = `
 <aside class="stoa-notes">
   <div class="stoa-notes-row">
@@ -328,16 +324,17 @@ router.get('/stoa/:id', (req, res) => {
   ${w.source_notes ? `<div class="stoa-notes-body"><span class="stoa-notes-label">Source</span><p>${escapeHtml(w.source_notes)}</p></div>` : ''}
   <div class="stoa-notes-howto">
     <span class="stoa-notes-label">How to use this reader</span>
-    <p>Click <b>▶ listen</b> on any line to hear it read in ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}. Tap any word in the original to hear the word alone. Click <b>Notes</b> for the line-by-line scholarly gloss — morphology, syntax, lexical choices.</p>
+    <p>Click the round <b>▶</b> button on any line to hear it read in ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}. Tap any word in the original to hear the word alone. Click <b>Notes</b> for the line-by-line scholarly gloss — morphology, syntax, lexical choices.</p>
   </div>
 </aside>`;
 
   const body = `
 <p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
-<article class="stoa-reader">
+<article class="stoa-reader stoa-paideia-skin">
   <h1>${escapeHtml(w.title)}</h1>
-  <p class="by">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</p>
-  ${sisterLink}
+  <div class="reader-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</div>
+  <div class="reader-trans">Translation: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}</div>
+  <p class="sister-line">Also at <a href="https://newcharterventures.com/paideia/store/${escapeHtml(w.id)}">Kalopaideia</a> — same work, same wallet.</p>
 
   ${notesPanel}
   ${resumeHtml}
@@ -347,7 +344,10 @@ router.get('/stoa/:id', (req, res) => {
 ${audioJs(w)}
 ${progressJs}
 `;
-  res.send(layout({ title: w.title, body, user, surface: 'wanderings' }));
+
+  // Per-page: load the Paideia-styled reader CSS so the moat looks right.
+  const extraHead = '<link rel="stylesheet" href="/mansion/css/stoa-reader.css">';
+  res.send(layout({ title: w.title, body, user, surface: 'wanderings', extraHead }));
 });
 
 function formatGloss(s) {
@@ -360,9 +360,10 @@ function formatGloss(s) {
 // Wrap each whitespace-separated word in the original line in a <span data-word>
 // so we can attach click-to-pronounce. Strips outer punctuation per click.
 function wordifyOriginal(line, lang) {
+  // Same wordifying pattern Paideia uses: every token becomes <span class="word">.
   return escapeHtml(String(line || '')).split(/(\s+)/).map(tok => {
     if (/^\s+$/.test(tok)) return tok;
-    return `<span class="stoa-word" data-word="${tok.replace(/["&<>]/g, '')}" data-lang="${escapeHtml(lang)}">${tok}</span>`;
+    return `<span class="word" data-word="${tok.replace(/["&<>]/g, '')}" data-lang="${escapeHtml(lang)}">${tok}</span>`;
   }).join('');
 }
 
@@ -375,16 +376,16 @@ function audioJs(w) {
 (function(){
   const TEXT_ID = ${JSON.stringify(id)};
   const LANG = ${JSON.stringify(lang)};
-  let current = null;        // currently playing <audio>
+  let current = null;
   let currentBtn = null;
 
   function stopCurrent(){
     if (current) { try { current.pause(); } catch {} current = null; }
-    if (currentBtn) { currentBtn.classList.remove('playing'); currentBtn.textContent = '▶ listen'; currentBtn = null; }
+    if (currentBtn) { currentBtn.classList.remove('playing'); currentBtn.textContent = '▶'; currentBtn = null; }
   }
 
-  // Line audio
-  document.querySelectorAll('.line-audio-btn').forEach(btn => {
+  // Line audio (matches Paideia's session-audio-btn behavior)
+  document.querySelectorAll('.session-audio-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.stopPropagation();
       const line = btn.dataset.line;
@@ -394,22 +395,21 @@ function audioJs(w) {
       a.addEventListener('ended', stopCurrent);
       a.addEventListener('error', () => {
         btn.classList.remove('playing');
-        btn.textContent = 'audio unavailable';
-        setTimeout(() => { btn.textContent = '▶ listen'; }, 1800);
+        btn.textContent = '—';
+        setTimeout(() => { btn.textContent = '▶'; }, 1500);
         current = null; currentBtn = null;
       });
       a.play().catch(() => {});
       btn.classList.add('playing');
-      btn.textContent = '■ stop';
+      btn.textContent = '■';
       current = a; currentBtn = btn;
     });
   });
 
-  // Word audio (click any word in the original-language column)
-  document.querySelectorAll('.stoa-word').forEach(span => {
+  // Word audio (Paideia uses class 'word')
+  document.querySelectorAll('.session-original .word').forEach(span => {
     span.addEventListener('click', (e) => {
       e.stopPropagation();
-      // strip leading/trailing punctuation for the API call
       const raw = span.dataset.word || '';
       const word = raw.replace(/^[\\p{P}\\s]+|[\\p{P}\\s]+$/gu, '');
       if (!word) return;
