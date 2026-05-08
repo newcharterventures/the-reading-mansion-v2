@@ -171,41 +171,41 @@ function marketingLanding(poem, featured) {
 <section class="rooms-preview">
   <h3 class="section-title">The seven rooms of the East Wing</h3>
   <div class="rooms-grid">
-    <div class="room-card">
+    <a class="room-card" href="/mansion/wanderings/poets-corner/today">
       <div class="room-tag">A poem each day</div>
       <h2 class="room-name">The Poet's Corner</h2>
       <p class="room-desc">A new poem every morning, paired with a public-domain image. Free.</p>
-    </div>
-    <div class="room-card">
+    </a>
+    <a class="room-card" href="/mansion/wanderings/stoa">
       <div class="room-tag">The classics in their own languages</div>
       <h2 class="room-name">The Stoa</h2>
       <p class="room-desc">Homer, Virgil, Sappho, Beowulf. Original on the left, English on the right.</p>
-    </div>
-    <div class="room-card">
+    </a>
+    <a class="room-card" href="/mansion/wanderings/oasis">
       <div class="room-tag">An hour with beautiful things</div>
       <h2 class="room-name">The Oasis</h2>
       <p class="room-desc">Painting, woodblock, illuminated manuscript, photograph. Mood-curated.</p>
-    </div>
-    <div class="room-card">
+    </a>
+    <a class="room-card" href="/mansion/wanderings/folio">
       <div class="room-tag">Plates &amp; engravings</div>
       <h2 class="room-name">The Folio</h2>
       <p class="room-desc">A scholarly gallery from the Met Open Access archive.</p>
-    </div>
-    <div class="room-card">
+    </a>
+    <a class="room-card" href="/mansion/wanderings/kinema">
       <div class="room-tag">Public domain films</div>
       <h2 class="room-name">Kinema</h2>
       <p class="room-desc">Five quiet silents — Frankenstein 1910, Nosferatu, Sherlock Holmes 1916.</p>
-    </div>
-    <div class="room-card">
+    </a>
+    <a class="room-card" href="/mansion/wanderings/airs">
       <div class="room-tag">Music for reading</div>
       <h2 class="room-name">Airs</h2>
       <p class="room-desc">Six classical recordings paired to authors. Chopin for Austen, Satie for Brontë.</p>
-    </div>
-    <div class="room-card">
+    </a>
+    <a class="room-card" href="/mansion/wanderings/diversions">
       <div class="room-tag">A short break</div>
       <h2 class="room-name">Diversions</h2>
       <p class="room-desc">Klondike for now. A chess set is being polished.</p>
-    </div>
+    </a>
   </div>
 </section>
 
