@@ -104,6 +104,12 @@ body{display:flex;flex-direction:column;min-height:0}
 }
 .card.draggable{cursor:grab}
 .card.draggable:active{cursor:grabbing}
+
+/* Drag-and-drop visual feedback */
+.drop-target { outline: 2px dashed rgba(176, 147, 90, 0.7); outline-offset: -4px; }
+.drop-target.col, .drop-target.cell { background: rgba(176, 147, 90, 0.10); }
+.dragging-clone { user-select: none; }
+.klondike-ghost { user-select: none; -webkit-user-select: none; }
 .card.face-down{
   background:
     repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 4px, transparent 4px 8px),
@@ -581,25 +587,23 @@ function render(){
   bindCardInteractions();
 }
 
-/* ───── interaction (click / tap) ───── */
+/* ───── interaction (click + drag) ───── */
 function bindCardInteractions(){
   // any card or slot — bind first, then override stock so its dedicated
   // handler is not clobbered by this generic pass.
   document.querySelectorAll('.cell, .col').forEach(zone => {
-    if (zone.matches('.cell[data-zone="stock"]')) return; // stock has its own handler below
+    if (zone.matches('.cell[data-zone="stock"]')) return;
     zone.onclick = (e) => handleZoneClick(zone, e);
   });
 
-  // stock click -> draw / recycle (must be set AFTER the generic pass)
   const stockEl = document.querySelector('.cell[data-zone="stock"]');
   stockEl.onclick = (e) => { e.stopPropagation(); drawFromStock(); };
-  // cards have their own click for selecting
+
   document.querySelectorAll('.card').forEach(cardEl => {
     cardEl.ondblclick = (e) => {
       e.stopPropagation();
       const src = locateFromEl(cardEl);
       if (!src) return;
-      // try foundation first
       if (src.zone === 'tableau'){
         const col = state.tableau[src.idx];
         const card = col[src.cardIdx ?? col.length-1];
@@ -620,6 +624,167 @@ function bindCardInteractions(){
       }
     };
   });
+
+  bindDragAndDrop();
+}
+
+/* ───── drag and drop (pointer events: mouse + touch) ───── */
+let drag = null;  // { src, ghost, originRect, cards: [...nodes], moving: [...cards] }
+
+function bindDragAndDrop(){
+  // Cards are draggable iff face-up + a real source (waste, tableau face-up,
+  // foundation top). Foundation top can be moved (e.g. to a tableau King).
+  document.querySelectorAll('.card:not(.face-down)').forEach(cardEl => {
+    cardEl.style.touchAction = 'none';     // we own the gesture
+    cardEl.addEventListener('pointerdown', onCardPointerDown, { passive: false });
+  });
+}
+
+function onCardPointerDown(e){
+  // ignore right-clicks
+  if (e.button !== undefined && e.button !== 0) return;
+  // ignore if a drag is already active (edge case: stuck pointerup)
+  if (drag) cancelDrag();
+
+  const cardEl = e.currentTarget;
+  const src = locateFromEl(cardEl);
+  if (!src) return;
+
+  // figure out which cards move (stack from cardIdx down for tableau)
+  let movingCards = [];
+  let stackIdx = null;
+  if (src.zone === 'tableau'){
+    const col = state.tableau[src.idx];
+    stackIdx = src.cardIdx == null ? col.length - 1 : src.cardIdx;
+    movingCards = col.slice(stackIdx);
+    if (!movingCards.length || !movingCards.every(c => c.faceUp)) return;
+  } else if (src.zone === 'waste'){
+    if (!state.waste.length) return;
+    movingCards = [topOf(state.waste)];
+  } else if (src.zone === 'foundation'){
+    if (!state.foundations[src.idx].length) return;
+    movingCards = [topOf(state.foundations[src.idx])];
+  } else {
+    return;
+  }
+
+  // Build a floating ghost: clone the card (and its tableau followers) so the
+  // user sees what they're carrying. Position absolutely under the cursor.
+  const ghost = document.createElement('div');
+  ghost.className = 'klondike-ghost';
+  ghost.style.cssText = `
+    position: fixed; z-index: 999; pointer-events: none;
+    transform: translate(-1000px, -1000px);
+    width: ${cardEl.offsetWidth}px;
+  `;
+
+  // For tableau stacks, clone every visible card after stackIdx in the column.
+  // For single-card sources, just the one card.
+  const columnCards = (src.zone === 'tableau')
+    ? Array.from(document.querySelector('.col[data-idx="' + src.idx + '"]').querySelectorAll('.card')).slice(stackIdx)
+    : [cardEl];
+
+  let stackTop = 0;
+  for (const node of columnCards){
+    const clone = node.cloneNode(true);
+    clone.classList.add('dragging-clone');
+    clone.style.cssText += `
+      position: absolute; left: 0; top: ${stackTop}px;
+      width: ${cardEl.offsetWidth}px; height: ${cardEl.offsetHeight}px;
+      box-shadow: 0 12px 30px -6px rgba(0,0,0,0.45);
+      transform: rotate(-1deg);
+    `;
+    ghost.appendChild(clone);
+    stackTop += 28; // matches column overlap roughly
+  }
+  document.body.appendChild(ghost);
+
+  // Hide the original cards while dragging
+  columnCards.forEach(n => n.style.opacity = '0.25');
+
+  drag = {
+    src: { ...src, cardIdx: stackIdx },
+    ghost,
+    originals: columnCards,
+    movingCount: movingCards.length,
+    pointerId: e.pointerId,
+    offsetX: e.clientX,
+    offsetY: e.clientY,
+    width: cardEl.offsetWidth,
+  };
+
+  cardEl.setPointerCapture && cardEl.setPointerCapture(e.pointerId);
+  document.addEventListener('pointermove', onPointerMove);
+  document.addEventListener('pointerup', onPointerUp, { once: false });
+  document.addEventListener('pointercancel', onPointerCancel);
+  positionGhost(e.clientX, e.clientY);
+  e.preventDefault();
+  e.stopPropagation();
+}
+
+function positionGhost(x, y){
+  if (!drag) return;
+  drag.ghost.style.transform = `translate(${x - drag.width / 2}px, ${y - 30}px)`;
+}
+
+function onPointerMove(e){
+  if (!drag) return;
+  positionGhost(e.clientX, e.clientY);
+  // visual feedback: highlight the drop target under the cursor
+  drag.ghost.style.display = 'none';                 // peek-through
+  const elBelow = document.elementFromPoint(e.clientX, e.clientY);
+  drag.ghost.style.display = '';
+
+  document.querySelectorAll('.drop-target').forEach(n => n.classList.remove('drop-target'));
+  const dropZone = elBelow?.closest('.col, .cell[data-zone="foundation"], .cell[data-zone="waste"]');
+  if (dropZone && !dropZone.matches('.cell[data-zone="stock"]')) {
+    dropZone.classList.add('drop-target');
+  }
+}
+
+function onPointerUp(e){
+  if (!drag) return;
+  // figure out which zone the cursor is over
+  drag.ghost.style.display = 'none';
+  const elBelow = document.elementFromPoint(e.clientX, e.clientY);
+  drag.ghost.style.display = '';
+
+  const dropZone = elBelow?.closest('.col, .cell[data-zone="foundation"]');
+  let moved = false;
+  if (dropZone) {
+    let dst;
+    if (dropZone.matches('.col')) {
+      dst = { zone: 'tableau', idx: parseInt(dropZone.dataset.idx, 10) };
+    } else if (dropZone.matches('.cell[data-zone="foundation"]')) {
+      dst = { zone: 'foundation', idx: parseInt(dropZone.dataset.idx, 10) };
+    }
+    if (dst) {
+      moved = tryMove(drag.src, dst);
+    }
+  }
+
+  cleanupDrag();
+  if (!moved) {
+    // snap-back: just re-render so the originals reappear at full opacity
+    render();
+  }
+}
+
+function onPointerCancel(){ cancelDrag(); }
+function cancelDrag(){
+  if (!drag) return;
+  cleanupDrag();
+  render();
+}
+function cleanupDrag(){
+  if (!drag) return;
+  drag.originals.forEach(n => n.style.opacity = '');
+  drag.ghost.remove();
+  document.querySelectorAll('.drop-target').forEach(n => n.classList.remove('drop-target'));
+  document.removeEventListener('pointermove', onPointerMove);
+  document.removeEventListener('pointerup', onPointerUp);
+  document.removeEventListener('pointercancel', onPointerCancel);
+  drag = null;
 }
 
 function locateFromEl(el){
