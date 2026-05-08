@@ -54,6 +54,11 @@ router.get('/', (req, res) => {
     <h2 class="room-name">Holdings</h2>
     <p class="room-desc">Your books, your bookmarks, your highlights. The page where you left off.</p>
   </a>
+  <a class="room-card" href="/mansion/personal">
+    <div class="room-tag">Bring your own · free</div>
+    <h2 class="room-name">Personal Library</h2>
+    <p class="room-desc">Upload your EPUBs and PDFs. Read them in the same calm reader. Your files are private — only you ever see them.</p>
+  </a>
   <a class="room-card" href="/mansion/quill">
     <div class="room-tag">In your hand</div>
     <h2 class="room-name">Quill</h2>

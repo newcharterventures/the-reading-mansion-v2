@@ -42,6 +42,7 @@ export function layout({ title, body, user, surface = '', extraHead = '', extraB
       <a href="/mansion/" class="nav-item ${isHere('today')}">Today</a>
       <a href="/mansion/lodestar" class="nav-item ${isHere('lodestar')}">Lodestar</a>
       <a href="/mansion/holdings" class="nav-item ${isHere('holdings')}">Holdings</a>
+      <a href="/mansion/personal" class="nav-item ${isHere('personal')}">Personal</a>
       <a href="/mansion/quill" class="nav-item ${isHere('quill')}">Quill</a>
       <span class="nav-sep">·</span>
       <a href="/mansion/wanderings" class="nav-item ${isHere('wanderings')}">Wanderings</a>
