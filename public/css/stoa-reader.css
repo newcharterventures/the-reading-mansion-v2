@@ -149,6 +149,79 @@
 }
 .stoa-paideia-skin .stoa-resume-link:hover { color: var(--ink); }
 
+/* Session header + nav (Paideia's pattern, verbatim styling) */
+.stoa-paideia-skin .session-header {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 14px 0 10px;
+  border-bottom: 1px solid var(--rule-soft);
+  margin: 0 0 14px;
+  text-align: center;
+}
+.stoa-paideia-skin .reader-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+  flex-wrap: wrap;
+}
+.stoa-paideia-skin .reader-controls-bottom { margin: 24px 0 0; }
+.stoa-paideia-skin .session-of {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  flex-basis: 100%;
+  text-align: center;
+  margin-bottom: 4px;
+}
+.stoa-paideia-skin .reader-nav-btn {
+  flex: 1;
+  max-width: 240px;
+  padding: 11px 18px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+}
+.stoa-paideia-skin .reader-nav-btn:hover:not(:disabled),
+.stoa-paideia-skin a.reader-nav-btn:hover {
+  background: var(--accent);
+  color: var(--paper);
+  border-color: var(--accent);
+}
+.stoa-paideia-skin .reader-nav-btn.primary {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.stoa-paideia-skin .reader-nav-btn.primary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.stoa-paideia-skin .reader-nav-btn:disabled,
+.stoa-paideia-skin button.reader-nav-btn:disabled {
+  opacity: 0.3; cursor: not-allowed;
+}
+@media (max-width: 700px) {
+  .stoa-paideia-skin .reader-controls { gap: 8px; }
+  .stoa-paideia-skin .reader-nav-btn { font-size: 12px; padding: 10px 12px; }
+}
+
 /* ───── PAIDEIA SESSION-LINE LAYOUT (verbatim) ───── */
 .stoa-paideia-skin .session-line {
   display: grid;

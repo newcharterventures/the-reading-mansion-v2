@@ -216,15 +216,40 @@ router.get('/stoa/:id', (req, res) => {
   const access = hasStoaAccess(user, w);
 
   const lines = w.lines || [];
-  const visibleLines = access ? lines : lines.slice(0, 5);
 
-  // Resume: if owner has read this work before, jump to the last line read.
+  // Paideia-style session pagination: 10 lines per page (verbatim from
+  // paideia/public/reader.js's SESSION_SIZE constant).
+  // Free preview: a single session of the first 5 lines (no pagination).
+  // Owner / paid: ?session=N (1-indexed) navigates through 10-line pages.
+  const SESSION_SIZE = 10;
+  const PREVIEW_SIZE = 5;
+  let sessionN, sessionStart, sessionEnd, totalSessions, visibleLines;
+  if (access) {
+    totalSessions = Math.max(1, Math.ceil(lines.length / SESSION_SIZE));
+    sessionN = parseInt(req.query.session, 10) || 1;
+    if (sessionN < 1) sessionN = 1;
+    if (sessionN > totalSessions) sessionN = totalSessions;
+    sessionStart = (sessionN - 1) * SESSION_SIZE;
+    sessionEnd = Math.min(sessionStart + SESSION_SIZE, lines.length);
+    visibleLines = lines.slice(sessionStart, sessionEnd);
+  } else {
+    sessionN = 1; totalSessions = 1;
+    sessionStart = 0; sessionEnd = Math.min(PREVIEW_SIZE, lines.length);
+    visibleLines = lines.slice(0, PREVIEW_SIZE);
+  }
+
+  // Resume: if owner has read this work before, link to the right session.
   let resumeLineN = null;
+  let resumeSessionN = null;
   if (user && access) {
     const h = getHolding(user.id, 'stoa_book', w.id);
     if (h && h.last_cfi && /^stoa:\d+/.test(h.last_cfi)) {
       const m = h.last_cfi.match(/^stoa:(\d+)/);
-      if (m) resumeLineN = parseInt(m[1], 10);
+      if (m) {
+        resumeLineN = parseInt(m[1], 10);
+        const idx = lines.findIndex(L => L.n === resumeLineN);
+        if (idx >= 0) resumeSessionN = Math.floor(idx / SESSION_SIZE) + 1;
+      }
     }
   }
 
@@ -240,11 +265,11 @@ router.get('/stoa/:id', (req, res) => {
   ${ln.gloss ? `<details class="session-gloss"><summary>Notes</summary><div class="gloss-body">${formatGloss(ln.gloss)}</div></details>` : ''}
 </div>`).join('');
 
-  const paywallHtml = !access && lines.length > 5 ? `
+  const paywallHtml = !access && lines.length > PREVIEW_SIZE ? `
 <div class="paywall-fade"></div>
 <div class="paywall-card">
   <h3>Continue reading</h3>
-  <p>${lines.length - 5} more lines. $9.99 once, or $12.99/month for the whole Stoa.</p>
+  <p>${lines.length - PREVIEW_SIZE} more lines, ten per page. $9.99 once, or $12.99/month for the whole Stoa.</p>
   <div class="actions" style="justify-content:center;">
     <form method="POST" action="/mansion/checkout/stoa-book/${escapeHtml(w.id)}" style="display:inline">
       <button class="btn btn-primary" type="submit">Buy this work — $9.99</button>
@@ -255,17 +280,19 @@ router.get('/stoa/:id', (req, res) => {
   </div>
 </div>` : '';
 
-  // Resume banner for owners with prior progress
-  const resumeHtml = (resumeLineN && resumeLineN > 1) ? `
+  // Session header + nav (Paideia's pattern). Owners only — non-owners get
+  // the 5-line preview as a single block with no nav.
+  const sessionHeader = access && lines.length > 0 ? `
+<div class="session-header">Lines ${visibleLines[0]?.n || sessionStart + 1}–${visibleLines[visibleLines.length-1]?.n || sessionEnd} of ${lines[0]?.n || 1}–${lines[lines.length-1]?.n || lines.length}</div>` : '';
+  const sessionNavTop = access && totalSessions > 1 ? sessionNavHtml(w.id, sessionN, totalSessions, 'top') : '';
+  const sessionNavBot = access && totalSessions > 1 ? sessionNavHtml(w.id, sessionN, totalSessions, 'bottom') : '';
+
+  // Resume banner: only when the saved line lives on a DIFFERENT session.
+  const resumeHtml = (resumeSessionN && resumeSessionN !== sessionN) ? `
 <div class="stoa-resume">
   <span>You left off at line ${resumeLineN}.</span>
-  <a href="#line-${resumeLineN}" class="stoa-resume-link">Resume →</a>
-</div>
-<style>
-.stoa-resume { background: var(--paper-warm); border-left: 3px solid var(--gold); padding: 14px 22px; margin: 16px 0 28px; display: flex; justify-content: space-between; align-items: center; font-family: var(--serif-old); font-style: italic; color: var(--ink-2); }
-.stoa-resume-link { font-family: var(--sans); font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); font-style: normal; }
-.stoa-resume-link:hover { color: var(--ink); }
-</style>` : '';
+  <a href="/mansion/wanderings/stoa/${escapeHtml(w.id)}?session=${resumeSessionN}#line-${resumeLineN}" class="stoa-resume-link">Resume →</a>
+</div>` : '';
 
   const progressJs = (user && access) ? `
 <script>
@@ -338,7 +365,10 @@ router.get('/stoa/:id', (req, res) => {
 
   ${notesPanel}
   ${resumeHtml}
+  ${sessionHeader}
+  ${sessionNavTop}
   ${lineHtml}
+  ${sessionNavBot}
   ${paywallHtml}
 </article>
 ${audioJs(w)}
@@ -349,6 +379,25 @@ ${progressJs}
   const extraHead = '<link rel="stylesheet" href="/mansion/css/stoa-reader.css">';
   res.send(layout({ title: w.title, body, user, surface: 'wanderings', extraHead }));
 });
+
+// Session navigation buttons: same labels as Paideia ('← Previous session' / 'Continue →').
+function sessionNavHtml(workId, sessionN, totalSessions, position) {
+  const hasPrev = sessionN > 1;
+  const hasNext = sessionN < totalSessions;
+  const prevHref = hasPrev ? `/mansion/wanderings/stoa/${encodeURIComponent(workId)}?session=${sessionN - 1}` : null;
+  const nextHref = hasNext ? `/mansion/wanderings/stoa/${encodeURIComponent(workId)}?session=${sessionN + 1}` : null;
+  const prevBtn = hasPrev
+    ? `<a class="reader-nav-btn" href="${prevHref}">← Previous session</a>`
+    : `<button class="reader-nav-btn" disabled>← Previous session</button>`;
+  const nextBtn = hasNext
+    ? `<a class="reader-nav-btn primary" href="${nextHref}">Continue →</a>`
+    : `<button class="reader-nav-btn" disabled>End</button>`;
+  return `<div class="reader-controls reader-controls-${position}">
+  <span class="session-of">Session ${sessionN} of ${totalSessions}</span>
+  ${prevBtn}
+  ${nextBtn}
+</div>`;
+}
 
 function formatGloss(s) {
   // Bold **markdown** and italicize *markdown*
