@@ -41,7 +41,7 @@ router.get('/', (req, res) => {
 
 <div class="lodestar-banner">
   <span>The text is in the public domain. You're paying for the introduction and the cover.</span>
-  <span><b>$0.99 each</b> · 5 for $3.99 · 10 for $6.99 · the whole catalog for $9.99</span>
+  <span><b>$0.99 each</b> · <a href="/mansion/lodestar/bundles" style="color:var(--accent)">5 for $3.99 · 10 for $6.99 · all 20 for $9.99</a></span>
 </div>
 
 <div class="book-grid">
@@ -50,6 +50,125 @@ router.get('/', (req, res) => {
 `;
 
   res.send(layout({ title: 'Lodestar', body, user, surface: 'lodestar' }));
+});
+
+// ───── bundle picker ─────
+// IMPORTANT: must be registered before /:id so 'bundles' is not captured as a book slug.
+router.get('/bundles', (req, res) => {
+  const user = req.user || null;
+  const tiles = LODESTAR_BOOKS.map(b => `
+<label class="bundle-tile" data-id="${escapeHtml(b.id)}">
+  <input type="checkbox" name="book_ids" value="${escapeHtml(b.id)}">
+  ${coverHtml(b)}
+  <div class="book-meta">
+    <div class="book-title-line">${escapeHtml(b.title)}</div>
+    <div>${escapeHtml(b.author)}</div>
+  </div>
+</label>`).join('');
+
+  const body = `
+<p class="kicker"><a href="/mansion/lodestar" style="color:var(--ink-3)">← Lodestar</a></p>
+<h1 class="page-title">Bundles</h1>
+<p class="page-subtitle">Pick the books you want; we'll send them all in one charge.</p>
+
+<div class="bundle-bar" id="bundle-bar">
+  <div class="bundle-bar-inner">
+    <span class="bundle-count">Pick <b id="bundle-need">5</b> books</span>
+    <span class="bundle-status" id="bundle-status">0 selected</span>
+    <div class="bundle-options">
+      <button type="button" class="bundle-opt active" data-size="5">5 for $3.99</button>
+      <button type="button" class="bundle-opt" data-size="10">10 for $6.99</button>
+      <button type="button" class="bundle-opt" data-size="all">All 20 for $9.99</button>
+    </div>
+    <form id="bundle-form" method="POST" action="/mansion/checkout/lodestar-bundle/5">
+      <button class="btn btn-primary" type="submit" id="bundle-buy" disabled>Pick books to buy</button>
+    </form>
+  </div>
+</div>
+
+<div class="book-grid" id="bundle-grid">${tiles}</div>
+
+<style>
+  .bundle-bar { position: sticky; top: 70px; z-index: 20; background: var(--paper); border: var(--hairline); padding: 18px 22px; margin-bottom: 28px; }
+  .bundle-bar-inner { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .bundle-count { font-family: var(--serif-old); font-style: italic; font-size: 17px; color: var(--ink-2); }
+  .bundle-count b { color: var(--ink); font-style: normal; }
+  .bundle-status { font-family: var(--sans); font-size: 12px; letter-spacing: 0.5px; color: var(--ink-3); }
+  .bundle-options { display: flex; gap: 6px; }
+  .bundle-opt { background: transparent; border: var(--hairline); padding: 8px 14px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.4px; cursor: pointer; color: var(--ink-2); }
+  .bundle-opt:hover { color: var(--ink); border-color: var(--ink); }
+  .bundle-opt.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .bundle-tile { display: block; cursor: pointer; position: relative; }
+  .bundle-tile input { position: absolute; top: 8px; right: 8px; z-index: 2; width: 22px; height: 22px; cursor: pointer; }
+  .bundle-tile.selected .book-cover { box-shadow: 0 0 0 3px var(--gold), 0 8px 18px -10px rgba(0,0,0,0.18); }
+</style>
+
+<script>
+(function(){
+  const tiles = document.querySelectorAll('.bundle-tile');
+  const opts = document.querySelectorAll('.bundle-opt');
+  const need = document.getElementById('bundle-need');
+  const status = document.getElementById('bundle-status');
+  const buy = document.getElementById('bundle-buy');
+  const form = document.getElementById('bundle-form');
+  let size = 5;
+
+  function update() {
+    const checked = Array.from(tiles).filter(t => t.querySelector('input').checked);
+    tiles.forEach(t => t.classList.toggle('selected', t.querySelector('input').checked));
+    if (size === 'all') {
+      // 'all' bundle: ignore checkboxes, no picking required
+      status.textContent = 'All 20 books selected';
+      buy.disabled = false;
+      buy.textContent = 'Buy all 20 — $9.99';
+      form.action = '/mansion/checkout/lodestar-bundle/all';
+      need.textContent = 'all';
+      return;
+    }
+    const want = parseInt(size, 10);
+    status.textContent = checked.length + ' selected';
+    if (checked.length === want) {
+      buy.disabled = false;
+      buy.textContent = 'Buy ' + want + ' books — ' + (want === 5 ? '$3.99' : '$6.99');
+    } else if (checked.length > want) {
+      buy.disabled = true;
+      buy.textContent = 'Too many — deselect ' + (checked.length - want);
+    } else {
+      buy.disabled = true;
+      buy.textContent = 'Pick ' + (want - checked.length) + ' more';
+    }
+    form.action = '/mansion/checkout/lodestar-bundle/' + size;
+    need.textContent = want;
+  }
+
+  tiles.forEach(t => {
+    t.addEventListener('click', (e) => {
+      // toggle the input even when clicking the cover (not just the checkbox)
+      if (e.target.tagName !== 'INPUT') { e.preventDefault(); t.querySelector('input').checked = !t.querySelector('input').checked; }
+      update();
+    });
+  });
+  opts.forEach(b => {
+    b.addEventListener('click', () => {
+      opts.forEach(x => x.classList.toggle('active', x === b));
+      size = b.dataset.size;
+      update();
+    });
+  });
+
+  form.addEventListener('submit', (e) => {
+    if (size === 'all') return; // nothing to validate
+    const checked = Array.from(tiles).filter(t => t.querySelector('input').checked);
+    const want = parseInt(size, 10);
+    if (checked.length !== want) { e.preventDefault(); alert('Pick exactly ' + want + ' books.'); }
+    // For 5/10 bundles, the multiple book_ids inputs come along automatically.
+  });
+
+  update();
+})();
+</script>
+`;
+  res.send(layout({ title: 'Bundles', body, user, surface: 'lodestar' }));
 });
 
 // ───── book detail ─────

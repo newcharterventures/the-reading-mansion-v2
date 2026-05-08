@@ -33,7 +33,10 @@ router.get('/holdings', (req, res) => {
 <section style="margin-bottom: 56px;">
   <h2 class="section-title">Lodestar — books you keep</h2>
   <div class="book-grid">
-    ${lodestar.map(({ book }) => `
+    ${lodestar.map(({ row, book }) => {
+      const pct = Math.max(0, Math.min(100, Math.round(row.progress_pct || 0)));
+      const resumeLabel = pct === 0 ? 'Begin' : (pct >= 99 ? 'Re-read' : `${pct}% · Resume`);
+      return `
 <a class="book-tile" href="/mansion/page/lodestar/${escapeHtml(book.id)}">
   <div class="book-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
     <div class="ornament">${escapeHtml(book.cover.ornament || '✦')}</div>
@@ -42,9 +45,20 @@ router.get('/holdings', (req, res) => {
   </div>
   <div class="book-meta">
     <div class="book-title-line">${escapeHtml(book.title)}</div>
+    <div class="book-progress" aria-label="Reading progress: ${pct} percent">
+      <div class="book-progress-bar"><div class="book-progress-fill" style="width:${pct}%"></div></div>
+      <div class="book-progress-label">${resumeLabel}</div>
+    </div>
   </div>
-</a>`).join('')}
+</a>`;
+    }).join('')}
   </div>
+  <style>
+    .book-progress { margin-top: 8px; }
+    .book-progress-bar { height: 2px; background: var(--rule-soft); }
+    .book-progress-fill { height: 100%; background: var(--gold); transition: width 0.2s; }
+    .book-progress-label { font-family: var(--sans); font-size: 11px; letter-spacing: 0.4px; color: var(--ink-3); margin-top: 4px; }
+  </style>
 </section>` : '';
 
   const stoaHtml = stoa.length ? `

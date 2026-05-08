@@ -26,6 +26,8 @@ import marksRouter      from './routes/marks.js';
 import quillRouter      from './routes/quill.js';
 import aboutRouter      from './routes/about.js';
 import personalRouter   from './routes/personal.js';
+import seoRouter        from './routes/seo.js';
+import adminRouter      from './routes/admin.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT ? Number(process.env.PORT) : 3032;
@@ -94,6 +96,8 @@ app.use('/',           marksRouter);
 app.use('/',           quillRouter);
 app.use('/',           aboutRouter);
 app.use('/',           personalRouter);
+app.use('/',           seoRouter);
+app.use('/',           adminRouter);
 app.use('/',           holdingsRouter);
 app.use('/',           accountRouter);
 app.use('/',           authRouter);

@@ -10,7 +10,7 @@ import { Router } from 'express';
 import { layout, escapeHtml } from '../views/layout.js';
 import { lodestarById } from '../lib/catalog.js';
 import { loadBookContent, getChapter } from '../lib/books.js';
-import { userOwns } from '../lib/db.js';
+import { userOwns, saveReadingProgress, getHolding } from '../lib/db.js';
 
 const router = Router();
 
@@ -68,22 +68,37 @@ router.get('/page/lodestar/:id/:chapter?', (req, res) => {
   const isSample = !owns || req.query.sample === '1';
 
   const chapterParam = req.params.chapter;
-  // Default: chapter 1 (skip Front Matter at index 0 if present and chapter has a real title)
+  // Default: resume from where the owner last read; otherwise chapter 1
+  // (skipping Front Matter / Preface / Foreword if present).
   let chapterIdx;
   if (chapterParam == null || chapterParam === '') {
-    // pick first non-Front-Matter chapter when present
     chapterIdx = 0;
-    for (let i = 0; i < content.chapters.length; i++) {
-      const t = (content.chapters[i].title || '').toLowerCase();
-      if (!/front matter|preface|foreword|frontispiece/.test(t)) {
-        chapterIdx = i;
-        break;
+    if (owns) {
+      const h = getHolding(user.id, 'lodestar_book', b.id);
+      if (h && Number.isInteger(h.last_chapter_idx) && h.last_chapter_idx >= 0 && h.last_chapter_idx < content.chapters.length) {
+        chapterIdx = h.last_chapter_idx;
+      }
+    }
+    // If still 0 and the first chapter is Front Matter, advance to first real chapter.
+    if (chapterIdx === 0) {
+      for (let i = 0; i < content.chapters.length; i++) {
+        const t = (content.chapters[i].title || '').toLowerCase();
+        if (!/front matter|preface|foreword|frontispiece/.test(t)) {
+          chapterIdx = i;
+          break;
+        }
       }
     }
   } else {
     chapterIdx = parseInt(chapterParam, 10) - 1;  // user URLs are 1-indexed
     if (Number.isNaN(chapterIdx) || chapterIdx < 0) chapterIdx = 0;
     if (chapterIdx >= content.chapters.length) chapterIdx = content.chapters.length - 1;
+  }
+
+  // Save progress for owners (idempotent if unchanged)
+  if (owns && !isSample) {
+    const progressPct = Math.round(((chapterIdx + 1) / content.chapters.length) * 100);
+    saveReadingProgress(user.id, 'lodestar_book', b.id, { chapterIdx, progressPct });
   }
 
   const ch = content.chapters[chapterIdx];

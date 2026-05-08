@@ -142,12 +142,20 @@ router.get('/stoa', (req, res) => {
   const sections = langOrder
     .filter(k => byLang[k])
     .map(k => {
-      const rows = byLang[k].map(w => `
-<li class="work-row${w.is_gateway ? ' gateway' : ''}">
-  <span class="work-title"><a href="/mansion/wanderings/stoa/${escapeHtml(w.id)}">${escapeHtml(w.title)}</a></span>
-  <span class="work-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date_composed || '')} · ${w.line_count} lines</span>
-  <span class="work-price">${w.is_gateway ? 'Free — the gateway' : '$' + (w.price_cents / 100).toFixed(2)}</span>
-</li>`).join('');
+      const rows = byLang[k].map(w => {
+        const inTranslation = w.status === 'in_translation';
+        const cls = `work-row${w.is_gateway ? ' gateway' : ''}${inTranslation ? ' in-translation' : ''}`;
+        const titleHtml = inTranslation
+          ? `<span class="work-title in-translation-title">${escapeHtml(w.title)}</span>`
+          : `<span class="work-title"><a href="/mansion/wanderings/stoa/${escapeHtml(w.id)}">${escapeHtml(w.title)}</a></span>`;
+        const metaHtml = inTranslation
+          ? `<span class="work-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date_composed || '')}</span>`
+          : `<span class="work-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date_composed || '')} · ${w.line_count} lines</span>`;
+        const priceHtml = inTranslation
+          ? `<span class="work-price coming-soon">Coming soon</span>`
+          : (w.is_gateway ? `<span class="work-price">Free — the gateway</span>` : `<span class="work-price">$${(w.price_cents / 100).toFixed(2)}</span>`);
+        return `<li class="${cls}">${titleHtml}${metaHtml}${priceHtml}</li>`;
+      }).join('');
       return `
 <section class="lang-section">
   <h2>${escapeHtml(LANG_NAMES[k] || k)}</h2>
@@ -160,6 +168,12 @@ router.get('/stoa', (req, res) => {
 <p class="kicker">The East Wing</p>
 <h1 class="page-title">The Stoa</h1>
 <p class="page-subtitle">Where the classics live in their own languages.</p>
+
+<style>
+  .work-row.in-translation .in-translation-title { color: var(--ink-3); font-style: italic; }
+  .work-row.in-translation .work-meta { color: var(--ink-3); opacity: 0.85; }
+  .work-price.coming-soon { color: var(--gold); font-style: italic; font-size: 12px; letter-spacing: 0.4px; }
+</style>
 
 <div class="stoa-intro">
   <p>The Stoa is a colonnade — Zeno's, in Athens — and the place where Greek philosophers taught while walking. Here it is the room for slow, line-by-line reading: Greek, Latin, Old English, German, French, Italian, with English in the next column and a word-by-word gloss beneath.</p>
@@ -175,6 +189,30 @@ router.get('/stoa/:id', (req, res) => {
   const w = stoaById(req.params.id);
   if (!w) return res.status(404).send('Not found');
   const user = req.user || null;
+
+  // 'Coming soon' work — no lines yet, not purchasable.
+  if (w.status === 'in_translation') {
+    const langName = LANG_NAMES[(w.language||'').toLowerCase()] || w.language;
+    return res.send(layout({
+      title: w.title,
+      body: `
+<p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
+<article class="stoa-reader" style="text-align: center; padding-top: 32px;">
+  <p class="kicker" style="color: var(--gold)">Coming soon</p>
+  <h1>${escapeHtml(w.title)}</h1>
+  <p class="by">${escapeHtml(w.author)} · ${escapeHtml(w.date || '')} · ${escapeHtml(langName)}</p>
+  <p style="font-family: var(--serif-text); font-size: 17px; line-height: 1.7; color: var(--ink-2); max-width: var(--maxw-text); margin: 32px auto;">
+    ${escapeHtml(w.reading_notes || 'Translation in progress.')}
+  </p>
+  <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); margin-top: 28px;">
+    Translator: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}
+  </p>
+  <a class="btn btn-quiet" href="/mansion/wanderings/stoa" style="margin-top: 24px;">Back to The Stoa</a>
+</article>`,
+      user, surface: 'wanderings'
+    }));
+  }
+
   const access = hasStoaAccess(user, w);
 
   const lines = w.lines || [];
