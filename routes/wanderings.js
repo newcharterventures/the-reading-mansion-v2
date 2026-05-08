@@ -307,12 +307,20 @@ router.get('/stoa/:id', (req, res) => {
 })();
 </script>` : '';
 
+  // Sister-site link: this work also lives at Kalopaideia (different palette,
+  // same database). Quiet link in the byline.
+  const sisterLink = `
+<p class="by" style="font-size: 13px; color: var(--ink-3); font-style: italic; margin-bottom: 28px;">
+  Also at <a href="https://newcharterventures.com/paideia/store/${escapeHtml(w.id)}" style="color: var(--accent);">Kalopaideia</a> — same work, same wallet.
+</p>`;
+
   const body = `
 <p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
 <article class="stoa-reader">
   <h1>${escapeHtml(w.title)}</h1>
   <p class="by">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</p>
   <p class="by" style="font-size: 14px; color: var(--ink-3); font-style: normal;">Translation: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}</p>
+  ${sisterLink}
 
   ${resumeHtml}
   ${lineHtml}

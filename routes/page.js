@@ -124,6 +124,10 @@ router.get('/page/lodestar/:id/:chapter?', (req, res) => {
   // record selections as `chapterIdx:paraIdx:start:end` (a poor-man's CFI).
   const paragraphs = ch.paragraphs.map((p, i) => `<p data-p="${i}">${formatInline(p)}</p>`).join('\n');
 
+  // word count + estimated reading time for this chapter
+  const chapterWords = ch.word_count || ch.paragraphs.reduce((sum, p) => sum + p.split(/\s+/).filter(Boolean).length, 0);
+  const readMinutes = Math.max(1, Math.round(chapterWords / 230));
+
   // navigation
   const prevBtn = chapterIdx > 0
     ? `<a class="page-nav-btn" href="/mansion/page/lodestar/${encodeURIComponent(b.id)}/${userIdx1 - 1}${isSample ? '?sample=1' : ''}">← Previous</a>`
@@ -163,6 +167,10 @@ router.get('/page/lodestar/:id/:chapter?', (req, res) => {
     <p class="page-kicker">${escapeHtml(b.title)} · ${escapeHtml(b.author)}</p>
     <h1 class="page-chapter-title">${escapeHtml(ch.title)}</h1>
     ${paragraphs}
+    <div class="page-chapter-end">
+      <span class="page-chapter-end-mark">✦</span>
+      <span>${chapterWords.toLocaleString()} words · ${readMinutes} min</span>
+    </div>
     ${samplePaywall}
   </article>
 
@@ -264,6 +272,18 @@ body.reader-lamp  .page-progress-rail { background: rgba(216, 201, 168, 0.2); }
   font-family: var(--serif-old); font-style: italic; color: var(--ink-3);
 }
 .page-nav-toc:hover { color: var(--accent); }
+
+.page-chapter-end {
+  display: flex; align-items: center; justify-content: center;
+  gap: 14px; margin-top: 64px; padding-top: 32px;
+  border-top: 1px solid var(--rule-soft);
+  font-family: var(--serif-old); font-style: italic;
+  color: var(--ink-3); font-size: 13px;
+  letter-spacing: 0.4px;
+}
+.page-chapter-end-mark { color: var(--gold); font-style: normal; font-size: 16px; }
+body.reader-lamp .page-chapter-end { color: rgba(216, 201, 168, 0.5); border-top-color: rgba(216, 201, 168, 0.15); }
+body.reader-sepia .page-chapter-end { color: rgba(58, 46, 32, 0.55); border-top-color: rgba(58, 46, 32, 0.15); }
 
 /* Highlight rendering */
 .page-content .hl {

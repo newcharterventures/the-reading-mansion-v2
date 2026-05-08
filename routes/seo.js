@@ -16,6 +16,56 @@ function escapeXml(s) {
   return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
 }
 
+// ─── /feed.xml — RSS for The Poet's Corner ───
+router.get('/feed.xml', (req, res) => {
+  const poems = getAllPoems();
+  // Pick the most recent N poems (by deterministic day-of-year rotation,
+  // walking backwards from today). v1: send the full archive in pub-date
+  // order; deterministic dates are computed from poem.id rotation.
+  const today = new Date();
+  const items = [];
+  for (let i = 0; i < Math.min(30, poems.length); i++) {
+    const date = new Date(today);
+    date.setUTCDate(today.getUTCDate() - i);
+    const start = new Date(Date.UTC(date.getUTCFullYear(), 0, 0));
+    const dayOfYear = Math.floor((date - start) / 86400000);
+    const poem = poems[((dayOfYear - 1) % poems.length + poems.length) % poems.length];
+    items.push({ poem, date });
+  }
+
+  function escXml(s) {
+    return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
+  }
+
+  const body = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>The Poet's Corner · The Reading Mansion</title>
+  <link>${BASE}/wanderings/poets-corner/today</link>
+  <atom:link href="${BASE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>A new public-domain poem each morning, with a quiet image and a few words on why.</description>
+  <language>en-US</language>
+  <copyright>Public domain texts. New Charter Ventures editorial.</copyright>
+  <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+  <ttl>720</ttl>
+${items.map(({ poem, date }) => {
+  const guid = `${BASE}/wanderings/poets-corner/${poem.id}#${date.toISOString().slice(0,10)}`;
+  return `  <item>
+    <title>${escXml(poem.title)} · ${escXml(poem.author)}</title>
+    <link>${BASE}/wanderings/poets-corner/${escXml(poem.id)}</link>
+    <guid isPermaLink="false">${escXml(guid)}</guid>
+    <pubDate>${date.toUTCString()}</pubDate>
+    <author>noreply@newcharterventures.com (${escXml(poem.author)})</author>
+    <description><![CDATA[<p><em>${escXml(poem.author_dates || '')}</em></p><pre style="font-family: Georgia, serif; white-space: pre-wrap;">${escXml(poem.english_text || '')}</pre><p style="font-family: Georgia, serif; font-style: italic; color: #666;">${escXml(poem.pd_status_note || 'Public domain.')}</p>]]></description>
+  </item>`;
+}).join('\n')}
+</channel>
+</rss>`;
+  res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(body);
+});
+
 router.get('/sitemap.xml', (req, res) => {
   const urls = [];
   const today = new Date().toISOString().slice(0, 10);
@@ -83,6 +133,8 @@ Disallow: /account
 Disallow: /admin
 
 Sitemap: ${BASE}/sitemap.xml
+
+# Public RSS feed (poets-corner): ${BASE}/feed.xml
 `);
 });
 

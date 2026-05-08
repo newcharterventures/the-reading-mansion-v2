@@ -29,6 +29,7 @@ export function layout({ title, body, user, surface = '', extraHead = '', extraB
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lora:ital,wght@0,400;0,500;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="/mansion/css/app.css">
   <link rel="manifest" href="/mansion/manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="The Poet's Corner" href="/mansion/feed.xml">
   <meta name="theme-color" content="#FAF7F2">
   <meta property="og:title" content="${escapeHtml(fullTitle)}">
   <meta property="og:description" content="${escapeHtml(SITE_TAGLINE)}">
