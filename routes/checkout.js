@@ -94,7 +94,7 @@ router.post('/checkout/stoa-book/:id', async (req, res, next) => {
 // ───── Stoa Pass (subscription) ─────
 router.post('/checkout/stoa-pass', async (req, res, next) => {
   try {
-    if (!isConfigured()) return notConfiguredPage(res, 'Stoa Pass — $12.99/month');
+    if (!isConfigured()) return notConfiguredPage(res, 'Stoa Pass — $11.99/month');
     const user = requireUser(req, res); if (!user) return;
     const session = await createStoaPassCheckout({ user, req });
     return res.redirect(303, session.url);

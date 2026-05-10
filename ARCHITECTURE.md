@@ -45,7 +45,7 @@
 
 - **One Supabase Auth project.** Email magic-link, Google OAuth, Apple OAuth all flow through it. Every user has exactly one `user_id` (UUID).
 - **One Stripe customer per user.** Created on first purchase. Stored in the shared DB next to the `user_id`.
-- **One subscription product.** Stripe product `subscription_classics_monthly` at $12.99/month. Marketed as **"Stoa Pass"** in the Mansion and as **"All-Access"** on Kalopaideia. One billing relationship; two labels.
+- **One subscription product.** Stripe product `subscription_classics_monthly` at $11.99/month. Marketed as **"Stoa Pass"** in the Mansion and as **"All-Access"** on Kalopaideia. One billing relationship; two labels.
 - **One per-work product family.** Stripe product `stoa_book` at $9.99 each, with `metadata.book_id` identifying which work. Sold at either site, granted to `user_id`.
 - **One holdings table.** A user owns the same things at both sites because the holdings table is keyed by `user_id`, not by site.
 - **Mansion-specific products** stay Mansion-side: Lodestar books at $0.99, bundles at $3.99/$6.99/$9.99. These don't appear on Kalopaideia.
@@ -110,7 +110,7 @@ What the user is told (renders on both sites' `/about/billing` page):
 >
 > Single works in the Stoa are $9.99 each. Same rule: yours forever. Owning a work is independent of any subscription.
 >
-> **Stoa Pass / All-Access.** $12.99 per month. While it's active, every work in the Stoa is open to you — present and future. Cancel any time, takes effect at the end of the current billing period. The works you bought separately stay yours; you only lose access to the works you didn't buy.
+> **Stoa Pass / All-Access.** $11.99 per month. While it's active, every work in the Stoa is open to you — present and future. Cancel any time, takes effect at the end of the current billing period. The works you bought separately stay yours; you only lose access to the works you didn't buy.
 >
 > **Refunds.** We don't offer refunds. We deliver instantly, the books are public-domain text we don't have to manufacture, and a refund policy creates more problems than it solves at this price point. If you're not sure, sample the first chapter free, or buy *Odyssey Book 1* (free) before paying for anything.
 >

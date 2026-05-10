@@ -18,7 +18,7 @@ router.get('/about', (req, res) => {
 
   <p>The <a href="/mansion/lodestar">Bookshop</a> sells classics under the Lodestar Editions imprint — twenty public-domain titles with newly-commissioned introductions and unified covers. The text is in the public domain. You're paying $0.99 for the introduction and the cover.</p>
 
-  <p>The <a href="/mansion/wanderings/stoa">Stoa</a> is the classical-languages room. Greek, Latin, Old English, German, French — line by line, with English in the next column and a word-by-word gloss on click. The Odyssey, Book 1 is free. Other works are $9.99 each, or $12.99 a month for the Stoa Pass which unlocks every work, present and future.</p>
+  <p>The <a href="/mansion/wanderings/stoa">Stoa</a> is the classical-languages room. Greek, Latin, Old English, German, French — line by line, with English in the next column and a word-by-word gloss on click. The Odyssey, Book 1 is free. Other works are $9.99 each, or $11.99 a month for the Stoa Pass which unlocks every work, present and future.</p>
 
   <p>The same Stoa Pass is sold at our sister site, <a href="https://newcharterventures.com/paideia/store">Kalopaideia</a>, where it's called <em>All-Access</em>. One subscription works at both places. A book bought at one is yours at the other.</p>
 
@@ -85,7 +85,7 @@ router.get('/about/pricing', (req, res) => {
       <p>Every classical work in the Stoa, present and future. Sold here as <em>Stoa Pass</em>; sold at <a href="https://newcharterventures.com/paideia/">Kalopaideia</a> as <em>All-Access</em>. Same subscription. One sign-in works at both sites.</p>
       <p>Cancel any time. Cancellation takes effect at the end of the billing period. The works you bought separately stay yours.</p>
     </div>
-    <div class="pricing-price">$12.99 <span>per month</span></div>
+    <div class="pricing-price">$11.99 <span>per month</span></div>
   </div>
 </div>
 
@@ -150,7 +150,7 @@ router.get('/about/billing', (req, res) => {
   <p>Single works in <a href="/mansion/wanderings/stoa">The Stoa</a> are <strong>$9.99 each</strong>. Same rule: yours forever. Owning a work is independent of any subscription.</p>
 
   <h2>The Stoa Pass</h2>
-  <p>The Stoa Pass is <strong>$12.99 per month</strong>. While it's active, every work in the Stoa is open to you — present and future.</p>
+  <p>The Stoa Pass is <strong>$11.99 per month</strong>. While it's active, every work in the Stoa is open to you — present and future.</p>
 
   <p>Cancel any time. Cancellation takes effect at the end of the current billing period. You don't lose access for the rest of the month you've paid for. The works you bought separately stay yours; you only lose access to the works you didn't buy outright.</p>
 

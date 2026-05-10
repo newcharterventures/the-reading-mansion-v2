@@ -177,7 +177,7 @@ router.get('/stoa', (req, res) => {
 
 <div class="stoa-intro">
   <p>The Stoa is a colonnade — Zeno's, in Athens — and the place where Greek philosophers taught while walking. Here it is the room for slow, line-by-line reading: Greek, Latin, Old English, German, French, Italian, with English in the next column and a word-by-word gloss beneath.</p>
-  <p><em>The Odyssey, Book 1</em> is open to everyone. The rest are <b>$9.99</b> each, or <b>$12.99 a month</b> for the Stoa Pass — every work, present and future.</p>
+  <p><em>The Odyssey, Book 1</em> is open to everyone. The rest are <b>$9.99</b> each, or <b>$11.99 a month</b> for the Stoa Pass — every work, present and future.</p>
 </div>
 
 ${sections}
@@ -269,13 +269,13 @@ router.get('/stoa/:id', (req, res) => {
 <div class="paywall-fade"></div>
 <div class="paywall-card">
   <h3>Continue reading</h3>
-  <p>${lines.length - PREVIEW_SIZE} more lines, ten per page. $9.99 once, or $12.99/month for the whole Stoa.</p>
+  <p>${lines.length - PREVIEW_SIZE} more lines, ten per page. $9.99 once, or $11.99/month for the whole Stoa.</p>
   <div class="actions" style="justify-content:center;">
     <form method="POST" action="/mansion/checkout/stoa-book/${escapeHtml(w.id)}" style="display:inline">
       <button class="btn btn-primary" type="submit">Buy this work — $9.99</button>
     </form>
     <form method="POST" action="/mansion/checkout/stoa-pass" style="display:inline">
-      <button class="btn btn-quiet" type="submit">Stoa Pass — $12.99/mo</button>
+      <button class="btn btn-quiet" type="submit">Stoa Pass — $11.99/mo</button>
     </form>
   </div>
 </div>` : '';

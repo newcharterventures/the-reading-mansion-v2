@@ -153,7 +153,7 @@ function marketingLanding(poem, featured) {
   <div class="value-row">
     <div class="value-block">
       <h3>Plain prices, plainly stated.</h3>
-      <p>$0.99 for a Lodestar book — you keep it forever. $9.99 for a Stoa work, line by line in the original language. $12.99 a month for the Stoa Pass that opens every classical work, present and future. <a href="/mansion/about/pricing">Full pricing</a>.</p>
+      <p>$0.99 for a Lodestar book — you keep it forever. $9.99 for a Stoa work, line by line in the original language. $11.99 a month for the Stoa Pass that opens every classical work, present and future. <a href="/mansion/about/pricing">Full pricing</a>.</p>
     </div>
     <div class="value-block">
       <h3>Free, when free is the right answer.</h3>
