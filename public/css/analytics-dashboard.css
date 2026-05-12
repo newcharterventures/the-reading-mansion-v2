@@ -1,0 +1,327 @@
+/* analytics-dashboard.css — Mansion variant. Inherits from
+ * /paideia/analytics-dashboard.css's structure but maps to Mansion's
+ * palette + typography. The selectors below match the JS-rendered DOM
+ * exactly. Per Jae 2026-05-12. */
+
+.analytics-page { padding: 32px 0 80px; max-width: var(--maxw, 1140px); margin: 0 auto; }
+.analytics-page .page-head { text-align: center; margin-bottom: 28px; padding: 0 18px; }
+.analytics-page .page-head h1 {
+  font-family: var(--serif-display, Fraunces, serif);
+  font-weight: 500;
+  font-size: 38px;
+  letter-spacing: 0.005em;
+  margin: 0 0 6px;
+  color: var(--ink, #1F1B16);
+}
+.analytics-page .page-sub {
+  font-family: var(--serif-old, "Cormorant Garamond", serif);
+  font-style: italic;
+  font-size: 17px;
+  color: var(--ink-3, #8A8070);
+  margin: 0;
+}
+
+.dash-root { display: flex; flex-direction: column; gap: 18px; padding: 0 18px; }
+.dash-loading {
+  text-align: center;
+  padding: 40px 0;
+  font-family: var(--serif-old, "Cormorant Garamond", serif);
+  font-style: italic;
+  color: var(--ink-3, #8A8070);
+}
+.dash-empty {
+  text-align: center;
+  padding: 56px 24px;
+  background: var(--paper-warm, #F4F0EA);
+  border: 1px solid var(--rule-soft, #E6DFD0);
+  border-radius: 4px;
+}
+.dash-empty h3 {
+  font-family: var(--serif-display, Fraunces, serif);
+  margin: 0 0 14px;
+  font-weight: 500;
+}
+
+/* ---------- Card chrome ---------- */
+.card {
+  background: var(--paper, #FAF7F2);
+  border: 1px solid var(--rule, #D8CFBE);
+  border-radius: 3px;
+  padding: 22px 24px;
+  box-shadow: 0 1px 3px rgba(31, 27, 22, 0.04);
+}
+.card h3 {
+  font-family: var(--serif-display, Fraunces, serif);
+  font-weight: 500;
+  font-size: 20px;
+  margin: 0 0 14px;
+  letter-spacing: 0.005em;
+  color: var(--ink, #1F1B16);
+  border-bottom: 1px solid var(--rule-soft, #E6DFD0);
+  padding-bottom: 10px;
+}
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; border-bottom: 1px solid var(--rule-soft, #E6DFD0); padding-bottom: 10px; }
+.card-head h3 { border: 0; padding-bottom: 0; margin: 0; }
+
+.dash-row-top, .dash-row-quad, .dash-row-half { display: grid; gap: 16px; }
+.dash-row-top  { grid-template-columns: repeat(2, 1fr); }
+.dash-row-quad { grid-template-columns: repeat(4, 1fr); }
+.dash-row-half { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 720px) {
+  .dash-row-top  { grid-template-columns: 1fr; }
+  .dash-row-quad { grid-template-columns: repeat(2, 1fr); }
+  .dash-row-half { grid-template-columns: 1fr; }
+}
+
+/* ---------- Streak / Goal top cards ---------- */
+.streak-card, .goal-card { text-align: center; padding: 22px 16px 16px; }
+.card-icon {
+  font-size: 24px;
+  margin-bottom: 4px;
+  color: var(--accent, #8C2A1E);
+  font-family: var(--serif-display, Fraunces, serif);
+}
+.card-label {
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8A8070);
+  margin-bottom: 8px;
+}
+.card-big {
+  font-family: var(--serif-display, Fraunces, serif);
+  font-size: 60px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ink, #1F1B16);
+}
+.card-unit {
+  font-family: var(--serif-old, "Cormorant Garamond", serif);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--ink-3, #8A8070);
+  margin-top: 4px;
+}
+.card-foot {
+  margin-top: 14px;
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8A8070);
+}
+.progress-bar {
+  width: 100%;
+  height: 4px;
+  background: var(--paper-cream, #EFE9DC);
+  border-radius: 2px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent, #8C2A1E);
+  border-radius: 2px;
+  transition: width 240ms ease;
+}
+
+/* ---------- Quad stat tiles ---------- */
+.stat-card { text-align: center; padding: 16px 8px 12px; }
+.stat-icon { font-size: 16px; color: var(--accent, #8C2A1E); margin-bottom: 4px; }
+.stat-big {
+  font-family: var(--serif-display, Fraunces, serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink, #1F1B16);
+}
+.stat-label {
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8A8070);
+  margin-top: 4px;
+}
+
+/* ---------- Bar chart ---------- */
+.bar-chart {
+  width: 100%;
+  height: 220px;
+  display: block;
+  font-family: var(--sans, Inter, sans-serif);
+}
+.bar-chart .bar { fill: var(--accent-soft, #C8554A); transition: fill 160ms; }
+.bar-chart .bar:hover { fill: var(--accent, #8C2A1E); }
+.bar-chart .bar-today { fill: var(--accent, #8C2A1E); }
+.bar-chart .bar-label { font-size: 9px; fill: var(--ink-3, #8A8070); letter-spacing: 0.06em; }
+.bar-chart .goal-line { stroke: var(--gold, #B0935A); stroke-width: 1; opacity: 0.7; }
+.bar-chart .goal-text { font-size: 9px; fill: var(--gold, #B0935A); font-style: italic; }
+
+/* ---------- Range tabs ---------- */
+.range-tabs {
+  display: inline-flex;
+  background: var(--paper-warm, #F4F0EA);
+  border-radius: 2px;
+  padding: 2px;
+  gap: 2px;
+}
+.range-tab {
+  border: 0;
+  background: transparent;
+  padding: 5px 12px;
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8A8070);
+  cursor: pointer;
+  border-radius: 2px;
+}
+.range-tab:hover { color: var(--accent, #8C2A1E); }
+.range-tab.active {
+  background: var(--paper, #FAF7F2);
+  color: var(--ink, #1F1B16);
+  box-shadow: 0 1px 2px rgba(31, 27, 22, 0.06);
+}
+
+/* ---------- Words card ---------- */
+.words-card { text-align: center; padding: 28px 16px; }
+.words-big {
+  font-family: var(--serif-display, Fraunces, serif);
+  font-size: 60px;
+  font-weight: 400;
+  color: var(--accent, #8C2A1E);
+  margin: 8px 0 6px;
+  line-height: 1;
+}
+.words-foot {
+  font-family: var(--serif-old, "Cormorant Garamond", serif);
+  font-style: italic;
+  color: var(--ink-3, #8A8070);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ---------- Top lists ---------- */
+.top-list { list-style: none; padding: 0; margin: 0; }
+.top-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--rule-soft, #E6DFD0);
+  gap: 16px;
+}
+.top-list li:last-child { border-bottom: 0; }
+.top-label {
+  font-family: var(--serif-text, Lora, serif);
+  font-size: 15px;
+  color: var(--ink, #1F1B16);
+}
+.top-value {
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-3, #8A8070);
+  white-space: nowrap;
+}
+
+/* ---------- Device split ---------- */
+.device-row { display: grid; grid-template-columns: 80px 1fr auto; align-items: center; gap: 10px; padding: 6px 0; }
+.device-name {
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8A8070);
+}
+.device-bar { height: 6px; background: var(--paper-cream, #EFE9DC); border-radius: 2px; overflow: hidden; }
+.device-fill { height: 100%; background: var(--accent-soft, #C8554A); }
+.device-count { font-family: var(--sans, Inter, sans-serif); font-size: 11px; color: var(--ink-3, #8A8070); white-space: nowrap; }
+
+/* ---------- Hour heatmap ---------- */
+.hour-grid { display: grid; grid-template-columns: repeat(24, 1fr); gap: 2px; margin-top: 4px; }
+.hour-cell {
+  aspect-ratio: 1 / 1.4;
+  background: var(--accent, #8C2A1E);
+  opacity: var(--intensity, 0.1);
+  border-radius: 1px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+.hour-label {
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 8px;
+  color: var(--paper, #FAF7F2);
+  letter-spacing: 0;
+  mix-blend-mode: difference;
+  opacity: 0.6;
+}
+@media (max-width: 640px) { .hour-grid { grid-template-columns: repeat(12, 1fr); } }
+
+.dash-small { font-size: 12px; margin-top: 8px; }
+.dash-muted { color: var(--ink-3, #8A8070); font-style: italic; }
+
+/* ---------- Privacy details ---------- */
+.dash-privacy {
+  margin-top: 8px;
+  background: var(--paper-warm, #F4F0EA);
+  border: 1px solid var(--rule-soft, #E6DFD0);
+  border-radius: 3px;
+  padding: 14px 18px;
+}
+.dash-privacy summary {
+  cursor: pointer;
+  font-family: var(--serif-display, Fraunces, serif);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--ink, #1F1B16);
+}
+.privacy-body { margin-top: 14px; display: flex; flex-direction: column; gap: 14px; }
+.pref-row { padding: 4px 0; }
+.pref-label {
+  font-family: var(--serif-text, Lora, serif);
+  font-size: 15px;
+  color: var(--ink, #1F1B16);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pref-label input[type="number"] {
+  width: 80px;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 14px;
+  border: 1px solid var(--rule, #D8CFBE);
+  border-radius: 2px;
+}
+.pref-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.dash-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink, #1F1B16);
+  background: var(--paper, #FAF7F2);
+  border: 1px solid var(--rule, #D8CFBE);
+  border-radius: 2px;
+  cursor: pointer;
+  text-decoration: none;
+}
+.dash-btn:hover { border-color: var(--accent, #8C2A1E); color: var(--accent, #8C2A1E); }
+.dash-btn-danger { color: #8a2515; border-color: #8a2515; }
+.dash-btn-danger:hover { background: #8a2515; color: var(--paper, #FAF7F2); }
+.pref-status {
+  font-family: var(--serif-old, "Cormorant Garamond", serif);
+  font-style: italic;
+  font-size: 14px;
+  color: var(--ink-3, #8A8070);
+  margin: 0;
+}

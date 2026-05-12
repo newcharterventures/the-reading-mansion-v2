@@ -16,7 +16,9 @@ import {
   insertAnalyticsEvents,
   purgeAnalyticsForUser,
   exportAnalyticsForUser,
+  getAnalyticsSummary,
 } from '../lib/db.js';
+import { layout, escapeHtml } from '../views/layout.js';
 
 const SITE = 'mansion';
 const router = express.Router();
@@ -103,6 +105,17 @@ router.post('/api/analytics/events-beacon', requireUser, (req, res) => {
   handleEventsUpload(req, res);
 });
 
+// GET /api/analytics/summary — dashboard data in one call.
+// Query params: days (1..365, default 30), site ('paideia' | 'mansion').
+router.get('/api/analytics/summary', requireUser, (req, res) => {
+  const days = Number(req.query.days);
+  const site = req.query.site;
+  res.json(getAnalyticsSummary(req.user.id, {
+    days: Number.isFinite(days) ? days : 30,
+    site,
+  }));
+});
+
 // GET /api/analytics/export — caller's own data, JSON download.
 router.get('/api/analytics/export', requireUser, (req, res) => {
   const data = exportAnalyticsForUser(req.user.id);
@@ -114,6 +127,31 @@ router.get('/api/analytics/export', requireUser, (req, res) => {
 router.delete('/api/analytics/data', requireUser, (req, res) => {
   purgeAnalyticsForUser(req.user.id);
   res.status(204).end();
+});
+
+// GET /analytics — user-facing dashboard page. Renders the Mansion layout
+// shell with a placeholder body that analytics-dashboard.js fills in.
+router.get('/analytics', (req, res) => {
+  if (!req.user) return res.redirect('/mansion/login?next=/mansion/analytics');
+  const body = `
+    <section class="analytics-page">
+      <div class="page-head">
+        <h1>Reading Analytics</h1>
+        <p class="page-sub">A small mirror of how you've been reading.</p>
+      </div>
+      <div id="dash-root" class="dash-root" data-site="mansion">
+        <div class="dash-loading">Loading…</div>
+      </div>
+    </section>
+    <link rel="stylesheet" href="/mansion/css/analytics-dashboard.css?v=1778700000">
+    <script src="/mansion/analytics-dashboard.js?v=1778700000" defer></script>
+  `;
+  res.send(layout({
+    title: 'Reading Analytics',
+    body,
+    user: req.user,
+    surface: 'analytics',
+  }));
 });
 
 export default router;
