@@ -325,3 +325,54 @@
   color: var(--ink-3, #8A8070);
   margin: 0;
 }
+
+/* ---------- Admin-only additions ---------- */
+.admin-toolbar { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.admin-chart .users-line { stroke: var(--accent, #8C2A1E); stroke-linecap: round; stroke-linejoin: round; }
+.admin-chart .admin-bar { fill: var(--gold, #B0935A); opacity: 0.5; }
+.admin-chart .admin-bar:hover { opacity: 0.9; }
+
+.cohort-table { width: 100%; border-collapse: collapse; font-family: var(--serif-text, Lora, serif); }
+.cohort-table th, .cohort-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px dotted var(--rule-soft, #E6DFD0);
+  font-size: 14px;
+}
+.cohort-table th {
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3, #8A8070);
+  font-weight: 500;
+  border-bottom: 1px solid var(--rule, #D8CFBE);
+}
+.cohort-table .num { text-align: right; font-variant-numeric: tabular-nums; }
+.retention-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-family: var(--sans, Inter, sans-serif);
+  background: hsl(calc(var(--pct) * 1.2), 50%, 90%);
+  color: hsl(calc(var(--pct) * 1.2), 40%, 30%);
+}
+.site-tab {
+  padding: 5px 12px;
+  font-family: var(--sans, Inter, sans-serif);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid var(--rule, #D8CFBE);
+  background: transparent;
+  color: var(--ink-3, #8A8070);
+  cursor: pointer;
+  border-radius: 2px;
+}
+.site-tab.active {
+  background: var(--paper, #FAF7F2);
+  color: var(--ink, #1F1B16);
+  border-color: var(--accent, #8C2A1E);
+}
+.site-tab:hover { color: var(--accent, #8C2A1E); }

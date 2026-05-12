@@ -17,8 +17,27 @@ import {
   purgeAnalyticsForUser,
   exportAnalyticsForUser,
   getAnalyticsSummary,
+  getAdminAnalyticsSummary,
 } from '../lib/db.js';
 import { layout, escapeHtml } from '../views/layout.js';
+
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'jae@newcharterventures.com';
+function isAdmin(user) { return !!user && user.email === ADMIN_EMAIL; }
+function requireAdmin(req, res, next) {
+  const isApi = req.path.includes('/api/');
+  if (!req.user) {
+    if (isApi) return res.status(401).json({ error: 'sign in required' });
+    return res.redirect('/mansion/login?next=' + encodeURIComponent(req.originalUrl));
+  }
+  if (!isAdmin(req.user)) {
+    if (isApi) return res.status(403).json({ error: 'forbidden' });
+    return res.status(403).send(layout({
+      title: 'Admin', body: '<h1 class="page-title">Forbidden</h1><p class="page-subtitle">This page is for the proprietor.</p>',
+      user: req.user, surface: 'admin',
+    }));
+  }
+  next();
+}
 
 const SITE = 'mansion';
 const router = express.Router();
@@ -127,6 +146,37 @@ router.get('/api/analytics/export', requireUser, (req, res) => {
 router.delete('/api/analytics/data', requireUser, (req, res) => {
   purgeAnalyticsForUser(req.user.id);
   res.status(204).end();
+});
+
+// GET /api/admin/analytics/summary — sitewide aggregate, admin only.
+router.get('/api/admin/analytics/summary', requireAdmin, (req, res) => {
+  const days = Number(req.query.days);
+  const site = req.query.site;
+  res.json(getAdminAnalyticsSummary({
+    days: Number.isFinite(days) ? days : 30,
+    site,
+  }));
+});
+
+// GET /admin/analytics — sitewide dashboard page, admin only.
+router.get('/admin/analytics', requireAdmin, (req, res) => {
+  const body = `
+    <section class="analytics-page">
+      <div class="page-head">
+        <h1>Sitewide Analytics</h1>
+        <p class="page-sub">All readers, anonymized. For the proprietor.</p>
+      </div>
+      <div id="admin-dash-root" class="dash-root" data-site="mansion">
+        <div class="dash-loading">Loading…</div>
+      </div>
+    </section>
+    <link rel="stylesheet" href="/mansion/css/analytics-dashboard.css?v=1778700000">
+    <script src="/mansion/admin-analytics.js?v=1778800000" defer></script>
+  `;
+  res.send(layout({
+    title: 'Sitewide Analytics', body,
+    user: req.user, surface: 'admin',
+  }));
 });
 
 // GET /analytics — user-facing dashboard page. Renders the Mansion layout

@@ -91,7 +91,7 @@ ${extraBody}
     });
   }
 </script>
-<script src="/mansion/analytics.js?v=1778600000" defer></script>
+<script src="/mansion/analytics.js?v=1778800000" defer></script>
 </body>
 </html>`;
 }

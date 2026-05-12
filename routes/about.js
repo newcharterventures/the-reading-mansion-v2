@@ -208,6 +208,10 @@ router.get('/about/terms', (req, res) => {
   <h2>What we can't do</h2>
   <p>We can't read your highlights, your bookmarks, or your drafts. They're stored on our server, encrypted in transit, and visible only to you when you're signed in. If we ever get a legal demand for them, we'd push back hard before complying. We won't sell or share what you read with advertisers.</p>
 
+  <h2>Reading analytics</h2>
+  <p>For signed-in readers we record a small summary of your reading: when sessions start and end, which book or room you spent time in, how many pages you turned, your device class (desktop, tablet, mobile), and your user-agent. This is the data that powers your personal <a href="/mansion/analytics">Reading Analytics</a> page — streaks, daily goal, total time, top books, time-of-day patterns — and, in anonymized aggregate, helps us decide which books and rooms to invest in next.</p>
+  <p>We do not record keystrokes, cursor movements, page screenshots, or anything you read outside the Mansion. The collection is on by default; you can turn it off any time from the Reading Analytics page (the toggle reads &ldquo;Track my reading on The Reading Mansion&rdquo;), or by sending a <code>DNT: 1</code> request header. Once you've opted out, no new events are accepted from your account. You can also download or delete your reading-analytics data from that page. Raw events are retained for up to 365 days; anonymized daily roll-ups may be kept longer.</p>
+
   <h2>Termination</h2>
   <p>You can cancel any subscription, delete your account, or just walk away. Your library remains as long as your account exists. If you delete your account, your library, marks, and drafts are deleted too — we don't preserve a copy.</p>
   <p>We can suspend an account that violates these terms (chargebacks, abuse, automated scraping). We'll tell you why before we do.</p>
