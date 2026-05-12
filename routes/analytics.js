@@ -27,6 +27,23 @@ function requireUser(req, res, next) {
   next();
 }
 
+// Lightweight identity probe used by client-side analytics.js. Returns the
+// minimum the client needs to decide whether to track. Unauthenticated
+// callers get { user: null } and 200 OK — we don't want a noisy console
+// error on every page load for anonymous browsers.
+router.get('/api/whoami', (req, res) => {
+  if (!req.user) return res.json({ user: null });
+  const prefs = getAnalyticsPrefs(req.user.id);
+  res.json({
+    user: { id: req.user.id, display_name: req.user.display_name || null },
+    analytics: {
+      tracking_enabled: prefs.tracking_enabled,
+      daily_goal_minutes: prefs.daily_goal_minutes,
+      banner_dismissed_at: prefs.banner_dismissed_at,
+    },
+  });
+});
+
 // GET /api/analytics/prefs — return the caller's prefs row.
 router.get('/api/analytics/prefs', requireUser, (req, res) => {
   res.json(getAnalyticsPrefs(req.user.id));
@@ -51,12 +68,10 @@ router.put('/api/analytics/prefs', requireUser, (req, res) => {
 // PUT /api/analytics/session — upsert a session row.
 // Body: { id, site, surface, context_id, started_at, ended_at, duration_ms,
 //         pages_turned, words_read, device }
-router.put('/api/analytics/session', requireUser, (req, res) => {
+function handleSessionUpsert(req, res) {
   const dnt = req.get('DNT') || req.get('dnt');
   if (!isAnalyticsAllowed(req.user.id, dnt)) return res.status(204).end();
   const body = req.body || {};
-  // Site comes from the client to support cross-site reuse, but we
-  // refuse anything that isn't paideia/mansion.
   const site = body.site === 'paideia' ? 'paideia' : SITE;
   upsertAnalyticsSession(req.user.id, {
     ...body,
@@ -64,21 +79,28 @@ router.put('/api/analytics/session', requireUser, (req, res) => {
     user_agent: req.get('user-agent')?.slice(0, 256) || null,
   });
   res.status(204).end();
-});
+}
+router.put('/api/analytics/session', requireUser, handleSessionUpsert);
+// POST alias for sendBeacon (which only supports POST). Same handler.
+router.post('/api/analytics/session-beacon', requireUser, handleSessionUpsert);
 
 // POST /api/analytics/events — batched event upload.
 // Body: { events: [{ session_id?, site, event_type, payload?, occurred_at? }, ...] }
-router.post('/api/analytics/events', requireUser, (req, res) => {
+function handleEventsUpload(req, res) {
   const dnt = req.get('DNT') || req.get('dnt');
   if (!isAnalyticsAllowed(req.user.id, dnt)) return res.status(204).end();
   const events = Array.isArray(req.body?.events) ? req.body.events.slice(0, 200) : [];
-  // Coerce each event's site to mansion if the client lies; we still
-  // accept the explicit paideia site for cross-site clients.
   for (const e of events) {
     if (e && e.site !== 'paideia') e.site = SITE;
   }
   const n = insertAnalyticsEvents(req.user.id, events);
   res.json({ accepted: n });
+}
+router.post('/api/analytics/events', requireUser, handleEventsUpload);
+// sendBeacon-friendly alias. Returns 204 instead of JSON (beacons ignore
+// response bodies anyway and most browsers warn about non-204 beacons).
+router.post('/api/analytics/events-beacon', requireUser, (req, res) => {
+  handleEventsUpload(req, res);
 });
 
 // GET /api/analytics/export — caller's own data, JSON download.
