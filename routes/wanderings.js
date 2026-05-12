@@ -4,6 +4,7 @@ import { layout, escapeHtml } from '../views/layout.js';
 import { STOA_BOOKS, stoaById, stoaCatalogView, PRICING } from '../lib/catalog.js';
 import { getTodaysPoem, getAllPoems, getPoemById } from '../lib/poems.js';
 import { hasStoaAccess, userOwns, saveReadingProgress, getHolding } from '../lib/db.js';
+import { isConfigured as stripeConfigured } from '../lib/stripe.js';
 import folioRouter from './folio.js';
 import oasisRouter from './oasis.js';
 import kinemaRouter from './kinema.js';
@@ -36,9 +37,9 @@ router.get('/', (req, res) => {
     <h2 class="room-name">The Poet's Corner</h2>
     <p class="room-desc">${escapeHtml(poem.title)} · ${escapeHtml(poem.author)}</p>
   </a>
-  <a class="room-card" href="/mansion/wanderings/stoa">
+  <a class="room-card" href="/mansion/wanderings/akousma">
     <div class="room-tag">The classics, line by line</div>
-    <h2 class="room-name">The Stoa</h2>
+    <h2 class="room-name">The Akousma</h2>
     <p class="room-desc">Homer, Virgil, Sappho, Beowulf — original and English on facing columns.</p>
   </a>
   <a class="room-card" href="/mansion/wanderings/oasis">
@@ -126,8 +127,17 @@ ${escapeHtml(poem.english_text || '')}
 `;
 }
 
-// ────────── The Stoa ──────────
-router.get('/stoa', (req, res) => {
+// ────────── The Akousma (formerly The Stoa) ──────────
+// Per Jae 2026-05-12: rebranded from "The Stoa" to "The Akousma". The URL
+// moved from /wanderings/stoa to /wanderings/akousma; the old paths 301-
+// redirect (see bottom of this file). Backend identifiers (DB tables,
+// catalog functions, lib filenames) stay as 'stoa' — user-visible only.
+// Pricing went from per-work $9.99 + Pass to subscription-only at $11.99/mo.
+router.get(['/akousma', '/stoa'], (req, res) => {
+  // /stoa hits this same handler so links from older pages still work;
+  // the dedicated 301 redirect at the bottom of the file catches the URL
+  // path itself for canonical SEO. For internal links we use /akousma.
+  if (req.path === '/stoa') return res.redirect(301, '/mansion/wanderings/akousma');
   const user = req.user || null;
   const works = stoaCatalogView();
 
@@ -147,13 +157,13 @@ router.get('/stoa', (req, res) => {
         const cls = `work-row${w.is_gateway ? ' gateway' : ''}${inTranslation ? ' in-translation' : ''}`;
         const titleHtml = inTranslation
           ? `<span class="work-title in-translation-title">${escapeHtml(w.title)}</span>`
-          : `<span class="work-title"><a href="/mansion/wanderings/stoa/${escapeHtml(w.id)}">${escapeHtml(w.title)}</a></span>`;
+          : `<span class="work-title"><a href="/mansion/wanderings/akousma/${escapeHtml(w.id)}">${escapeHtml(w.title)}</a></span>`;
         const metaHtml = inTranslation
           ? `<span class="work-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date_composed || '')}</span>`
           : `<span class="work-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date_composed || '')} · ${w.line_count} lines</span>`;
         const priceHtml = inTranslation
           ? `<span class="work-price coming-soon">Coming soon</span>`
-          : (w.is_gateway ? `<span class="work-price">Free — the gateway</span>` : `<span class="work-price">$${(w.price_cents / 100).toFixed(2)}</span>`);
+          : (w.is_gateway ? `<span class="work-price">Free — the gateway</span>` : `<span class="work-price">Subscriber</span>`);
         return `<li class="${cls}">${titleHtml}${metaHtml}${priceHtml}</li>`;
       }).join('');
       return `
@@ -164,9 +174,17 @@ router.get('/stoa', (req, res) => {
 </section>`;
     }).join('');
 
+  const stripeReady = stripeConfigured();
+  const subscribeBtn = stripeReady
+    ? `<form method="POST" action="/mansion/checkout/stoa-pass" style="display:inline"><button class="btn btn-primary" type="submit">Subscribe to The Akousma — $11.99/month</button></form>`
+    : `<button class="btn btn-primary" type="button" disabled style="opacity:0.55; cursor:not-allowed;">Subscribe — coming soon</button>`;
+  const subBlock = (user && hasStoaAccess(user, { id: '__any__' }))
+    ? `<p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); margin-top: 10px;">Your subscription is active. Every work below is open to you.</p>`
+    : `<div style="margin: 18px 0;">${subscribeBtn}</div>`;
+
   const body = `
 <p class="kicker">The East Wing</p>
-<h1 class="page-title">The Stoa</h1>
+<h1 class="page-title">The Akousma</h1>
 <p class="page-subtitle">Where the classics live in their own languages.</p>
 
 <style>
@@ -176,16 +194,21 @@ router.get('/stoa', (req, res) => {
 </style>
 
 <div class="stoa-intro">
-  <p>The Stoa is a colonnade — Zeno's, in Athens — and the place where Greek philosophers taught while walking. Here it is the room for slow, line-by-line reading: Greek, Latin, Old English, German, French, Italian, with English in the next column and a word-by-word gloss beneath.</p>
-  <p><em>The Odyssey, Book 1</em> is open to everyone. The rest are <b>$9.99</b> each, or <b>$11.99 a month</b> for the Stoa Pass — every work, present and future.</p>
+  <p>The Akousma — from <em>ἀκούσματα</em>, the things heard, the Pythagorean lessons passed by ear — is the room for slow, line-by-line reading: Greek, Latin, Old English, German, French, Italian, with English in the next column and a word-by-word gloss beneath.</p>
+  <p><em>The Odyssey, Book 1</em> is open to everyone. Every other work opens with an Akousma subscription, <b>$11.99 a month</b>. One subscription unlocks every work, present and future, here and at <a href="https://newcharterventures.com/paideia/akousma">Kalopaideia</a>.</p>
+  ${subBlock}
 </div>
 
 ${sections}
 `;
-  res.send(layout({ title: 'The Stoa', body, user, surface: 'wanderings' }));
+  res.send(layout({ title: 'The Akousma', body, user, surface: 'wanderings' }));
 });
 
-router.get('/stoa/:id', (req, res) => {
+router.get(['/akousma/:id', '/stoa/:id'], (req, res) => {
+  // Old /stoa/:id URL paths 301-redirect to /akousma/:id (per Jae 2026-05-12).
+  if (req.path.startsWith('/stoa/')) {
+    return res.redirect(301, '/mansion/wanderings/akousma/' + encodeURIComponent(req.params.id));
+  }
   const w = stoaById(req.params.id);
   if (!w) return res.status(404).send('Not found');
   const user = req.user || null;
@@ -196,7 +219,7 @@ router.get('/stoa/:id', (req, res) => {
     return res.send(layout({
       title: w.title,
       body: `
-<p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
+<p class="kicker"><a href="/mansion/wanderings/akousma" style="color:var(--ink-3)">← The Akousma</a></p>
 <article class="stoa-reader" style="text-align: center; padding-top: 32px;">
   <p class="kicker" style="color: var(--gold)">Coming soon</p>
   <h1>${escapeHtml(w.title)}</h1>
@@ -207,7 +230,7 @@ router.get('/stoa/:id', (req, res) => {
   <p style="font-family: var(--serif-old); font-style: italic; color: var(--ink-3); margin-top: 28px;">
     Translator: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}
   </p>
-  <a class="btn btn-quiet" href="/mansion/wanderings/stoa" style="margin-top: 24px;">Back to The Stoa</a>
+  <a class="btn btn-quiet" href="/mansion/wanderings/akousma" style="margin-top: 24px;">Back to The Akousma</a>
 </article>`,
       user, surface: 'wanderings'
     }));
@@ -265,18 +288,19 @@ router.get('/stoa/:id', (req, res) => {
   ${ln.gloss ? `<details class="session-gloss"><summary>Notes</summary><div class="gloss-body">${formatGloss(ln.gloss)}</div></details>` : ''}
 </div>`).join('');
 
+  const stripeReady = stripeConfigured();
+  const paywallSubscribeBtn = stripeReady
+    ? `<form method="POST" action="/mansion/checkout/stoa-pass" style="display:inline">
+         <button class="btn btn-primary" type="submit">Subscribe to The Akousma — $11.99/month</button>
+       </form>`
+    : `<button class="btn btn-primary" type="button" disabled style="opacity:0.55; cursor:not-allowed;">Subscribe — coming soon</button>`;
   const paywallHtml = !access && lines.length > PREVIEW_SIZE ? `
 <div class="paywall-fade"></div>
 <div class="paywall-card">
   <h3>Continue reading</h3>
-  <p>${lines.length - PREVIEW_SIZE} more lines, ten per page. $9.99 once, or $11.99/month for the whole Stoa.</p>
+  <p>${lines.length - PREVIEW_SIZE} more lines open with an Akousma subscription. $11.99 a month, every classical work present and future, here and at <a href="https://newcharterventures.com/paideia/akousma">Kalopaideia</a>.</p>
   <div class="actions" style="justify-content:center;">
-    <form method="POST" action="/mansion/checkout/stoa-book/${escapeHtml(w.id)}" style="display:inline">
-      <button class="btn btn-primary" type="submit">Buy this work — $9.99</button>
-    </form>
-    <form method="POST" action="/mansion/checkout/stoa-pass" style="display:inline">
-      <button class="btn btn-quiet" type="submit">Stoa Pass — $11.99/mo</button>
-    </form>
+    ${paywallSubscribeBtn}
   </div>
 </div>` : '';
 
@@ -291,7 +315,7 @@ router.get('/stoa/:id', (req, res) => {
   const resumeHtml = (resumeSessionN && resumeSessionN !== sessionN) ? `
 <div class="stoa-resume">
   <span>You left off at line ${resumeLineN}.</span>
-  <a href="/mansion/wanderings/stoa/${escapeHtml(w.id)}?session=${resumeSessionN}#line-${resumeLineN}" class="stoa-resume-link">Resume →</a>
+  <a href="/mansion/wanderings/akousma/${escapeHtml(w.id)}?session=${resumeSessionN}#line-${resumeLineN}" class="stoa-resume-link">Resume →</a>
 </div>` : '';
 
   const progressJs = (user && access) ? `
@@ -356,12 +380,12 @@ router.get('/stoa/:id', (req, res) => {
 </aside>`;
 
   const body = `
-<p class="kicker"><a href="/mansion/wanderings/stoa" style="color:var(--ink-3)">← The Stoa</a></p>
+<p class="kicker"><a href="/mansion/wanderings/akousma" style="color:var(--ink-3)">← The Akousma</a></p>
 <article class="stoa-reader stoa-paideia-skin">
   <h1>${escapeHtml(w.title)}</h1>
   <div class="reader-meta">${escapeHtml(w.author)} · ${escapeHtml(w.date || w.date_composed || '')} · ${escapeHtml(LANG_NAMES[(w.language||'').toLowerCase()] || w.language)}</div>
   <div class="reader-trans">Translation: ${escapeHtml(w.translator || 'public domain')}, ${escapeHtml(w.translator_date || '')}</div>
-  <p class="sister-line">Also at <a href="https://newcharterventures.com/paideia/store/${escapeHtml(w.id)}">Kalopaideia</a> — same work, same wallet.</p>
+  <p class="sister-line">Also at <a href="https://newcharterventures.com/paideia/akousma/${escapeHtml(w.id)}">Kalopaideia</a> — same work, same subscription.</p>
 
   ${notesPanel}
   ${resumeHtml}
@@ -384,8 +408,8 @@ ${progressJs}
 function sessionNavHtml(workId, sessionN, totalSessions, position) {
   const hasPrev = sessionN > 1;
   const hasNext = sessionN < totalSessions;
-  const prevHref = hasPrev ? `/mansion/wanderings/stoa/${encodeURIComponent(workId)}?session=${sessionN - 1}` : null;
-  const nextHref = hasNext ? `/mansion/wanderings/stoa/${encodeURIComponent(workId)}?session=${sessionN + 1}` : null;
+  const prevHref = hasPrev ? `/mansion/wanderings/akousma/${encodeURIComponent(workId)}?session=${sessionN - 1}` : null;
+  const nextHref = hasNext ? `/mansion/wanderings/akousma/${encodeURIComponent(workId)}?session=${sessionN + 1}` : null;
   const prevBtn = hasPrev
     ? `<a class="reader-nav-btn" href="${prevHref}">← Previous session</a>`
     : `<button class="reader-nav-btn" disabled>← Previous session</button>`;

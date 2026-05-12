@@ -73,7 +73,7 @@ function searchStoa(q) {
       year: w.date,
       lang: LANG_NAMES[w.language] || w.language,
       status: w.status,
-      url: w.status === 'in_translation' ? `/mansion/wanderings/stoa/${encodeURIComponent(w.id)}` : `/mansion/wanderings/stoa/${encodeURIComponent(w.id)}`,
+      url: w.status === 'in_translation' ? `/mansion/wanderings/akousma/${encodeURIComponent(w.id)}` : `/mansion/wanderings/akousma/${encodeURIComponent(w.id)}`,
       blurb: w.is_gateway ? 'Free gateway · Odyssey Book 1' : (w.status === 'in_translation' ? 'Coming soon · translation in progress' : `Line by line · ${(w.lines || []).length} lines`),
     });
   }
@@ -240,7 +240,7 @@ router.get('/search', (req, res) => {
   all.sort((a, b) => b.score - a.score);
 
   const KIND_LABELS = {
-    lodestar: 'Lodestar', stoa: 'The Stoa', folio: 'The Folio',
+    lodestar: 'Lodestar', stoa: 'The Akousma', folio: 'The Folio',
     oasis: 'The Oasis', poem: "The Poet's Corner", kinema: 'Kinema',
     airs: 'Airs', personal: 'Personal Library',
   };

@@ -74,7 +74,7 @@ router.get('/sitemap.xml', (req, res) => {
   for (const u of [
     '/', '/lodestar', '/lodestar/bundles',
     '/wanderings',
-    '/wanderings/stoa',
+    '/wanderings/akousma',
     '/wanderings/poets-corner/today',
     '/wanderings/poets-corner/archive',
     '/wanderings/folio',
@@ -96,7 +96,7 @@ router.get('/sitemap.xml', (req, res) => {
   // Stoa works (skip in_translation)
   for (const w of STOA_BOOKS) {
     if (w.status === 'in_translation') continue;
-    urls.push({ loc: `${BASE}/wanderings/stoa/${w.id}`, lastmod: today, changefreq: 'monthly', priority: '0.7' });
+    urls.push({ loc: `${BASE}/wanderings/akousma/${w.id}`, lastmod: today, changefreq: 'monthly', priority: '0.7' });
   }
 
   // Poet's Corner archive

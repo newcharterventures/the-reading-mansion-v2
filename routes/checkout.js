@@ -91,10 +91,12 @@ router.post('/checkout/stoa-book/:id', async (req, res, next) => {
   } catch (e) { next(e); }
 });
 
-// ───── Stoa Pass (subscription) ─────
+// ───── The Akousma (subscription) ─────
+// Per Jae 2026-05-12: rebranded from "Stoa Pass" to "The Akousma".
+// Backend route /checkout/stoa-pass kept to avoid breaking deployed buttons.
 router.post('/checkout/stoa-pass', async (req, res, next) => {
   try {
-    if (!isConfigured()) return notConfiguredPage(res, 'Stoa Pass — $11.99/month');
+    if (!isConfigured()) return notConfiguredPage(res, 'The Akousma — $11.99/month');
     const user = requireUser(req, res); if (!user) return;
     const session = await createStoaPassCheckout({ user, req });
     return res.redirect(303, session.url);

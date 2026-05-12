@@ -92,11 +92,11 @@ router.get('/holdings', (req, res) => {
 
   const stoaHtml = stoa.length ? `
 <section>
-  <h2 class="section-title">The Stoa — line by line</h2>
+  <h2 class="section-title">The Akousma — line by line</h2>
   <ul class="work-list">
     ${stoa.map(({ book }) => `
 <li class="work-row">
-  <span class="work-title"><a href="/mansion/wanderings/stoa/${escapeHtml(book.id)}">${escapeHtml(book.title)}</a></span>
+  <span class="work-title"><a href="/mansion/wanderings/akousma/${escapeHtml(book.id)}">${escapeHtml(book.title)}</a></span>
   <span class="work-meta">${escapeHtml(book.author)} · ${escapeHtml(book.language || '')}</span>
   <span class="work-price">${book.is_gateway ? 'Gateway' : 'Owned'}</span>
 </li>`).join('')}
@@ -135,7 +135,7 @@ router.get('/holdings', (req, res) => {
       const pct = Math.round(row.progress_pct || 0);
       const url = kind === 'lodestar'
         ? `/mansion/page/lodestar/${escapeHtml(book.id)}`
-        : `/mansion/wanderings/stoa/${escapeHtml(book.id)}`;
+        : `/mansion/wanderings/akousma/${escapeHtml(book.id)}`;
       const cover = kind === 'lodestar'
         ? `<div class="current-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
              <div class="current-orn">${escapeHtml(book.cover.ornament || '✦')}</div>

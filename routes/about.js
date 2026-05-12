@@ -18,11 +18,11 @@ router.get('/about', (req, res) => {
 
   <p>The <a href="/mansion/lodestar">Bookshop</a> sells classics under the Lodestar Editions imprint — twenty public-domain titles with newly-commissioned introductions and unified covers. The text is in the public domain. You're paying $0.99 for the introduction and the cover.</p>
 
-  <p>The <a href="/mansion/wanderings/stoa">Stoa</a> is the classical-languages room. Greek, Latin, Old English, German, French — line by line, with English in the next column and a word-by-word gloss on click. The Odyssey, Book 1 is free. Other works are $9.99 each, or $11.99 a month for the Stoa Pass which unlocks every work, present and future.</p>
+  <p>The <a href="/mansion/wanderings/akousma">Akousma</a> is the classical-languages room. Greek, Latin, Old English, German, French — line by line, with English in the next column and a word-by-word gloss on click. The Odyssey, Book 1 is free. Every other work opens with an Akousma subscription, $11.99 a month, every work, present and future.</p>
 
-  <p>The same Stoa Pass is sold at our sister site, <a href="https://newcharterventures.com/paideia/store">Kalopaideia</a>, where it's called <em>All-Access</em>. One subscription works at both places. A book bought at one is yours at the other.</p>
+  <p>The same Akousma subscription is sold at our sister site, <a href="https://newcharterventures.com/paideia/akousma">Kalopaideia</a>. One subscription works at both places. A book bought at one is yours at the other.</p>
 
-  <p>The <a href="/mansion/wanderings">East Wing</a> is a corridor of seven rooms, all free, all small, all finishable: a daily Poet's Corner, a Folio of public-domain plates from the Met, an Oasis of mood-curated paintings, a Kinema of public-domain silent films, six Airs (classical recordings paired to authors), Diversions (Klondike for now, more games coming), and the Stoa.</p>
+  <p>The <a href="/mansion/wanderings">East Wing</a> is a corridor of seven rooms, all free, all small, all finishable: a daily Poet's Corner, a Folio of public-domain plates from the Met, an Oasis of mood-curated paintings, a Kinema of public-domain silent films, six Airs (classical recordings paired to authors), Diversions (Klondike for now, more games coming), and the Akousma.</p>
 
   <p>Sign in with a magic-link email or with Google or Apple. Your books, your highlights, your bookmarks, your drafts — all wait for you on whatever device you next open. We never share your reading with anyone. We never recommend things to you. We never push notifications. There are no algorithms here.</p>
 
@@ -70,20 +70,12 @@ router.get('/about/pricing', (req, res) => {
     </div>
   </div>
 
-  <div class="pricing-row">
-    <div class="pricing-name">
-      <h2>The Stoa &mdash; per work</h2>
-      <p>A single classical work in original + English + word-by-word gloss. Yours forever.</p>
-      <p style="color: var(--gold); font-style: italic; margin-top: 6px;">Odyssey, Book 1 is free. Sign in and it's yours.</p>
-    </div>
-    <div class="pricing-price">$9.99 <span>per work</span></div>
-  </div>
-
   <div class="pricing-row pricing-featured">
     <div class="pricing-name">
-      <h2>Stoa Pass</h2>
-      <p>Every classical work in the Stoa, present and future. Sold here as <em>Stoa Pass</em>; sold at <a href="https://newcharterventures.com/paideia/">Kalopaideia</a> as <em>All-Access</em>. Same subscription. One sign-in works at both sites.</p>
-      <p>Cancel any time. Cancellation takes effect at the end of the billing period. The works you bought separately stay yours.</p>
+      <h2>The Akousma</h2>
+      <p>Every classical work in the original language, present and future, with English on facing pages and a word-by-word gloss on click. Sold at this site and at <a href="https://newcharterventures.com/paideia/">Kalopaideia</a> — one subscription unlocks both.</p>
+      <p style="color: var(--gold); font-style: italic; margin-top: 6px;">Odyssey, Book 1 is free. Sign in and it's yours.</p>
+      <p>Cancel any time. Cancellation takes effect at the end of the billing period.</p>
     </div>
     <div class="pricing-price">$11.99 <span>per month</span></div>
   </div>
@@ -147,19 +139,19 @@ router.get('/about/billing', (req, res) => {
   <h2>What you pay for</h2>
   <p>Books at <a href="/mansion/lodestar">Lodestar</a> are <strong>$0.99 each</strong>. They're yours forever. Cancel any subscription, lose your laptop, switch to a new email — they remain in your <a href="/mansion/holdings">Holdings</a> whenever you sign back in.</p>
 
-  <p>Single works in <a href="/mansion/wanderings/stoa">The Stoa</a> are <strong>$9.99 each</strong>. Same rule: yours forever. Owning a work is independent of any subscription.</p>
+  <h2>The Akousma</h2>
+  <p>The Akousma is a subscription — <strong>$11.99 per month</strong>. While it's active, every classical work in <a href="/mansion/wanderings/akousma">The Akousma</a> room is open to you, present and future.</p>
 
-  <h2>The Stoa Pass</h2>
-  <p>The Stoa Pass is <strong>$11.99 per month</strong>. While it's active, every work in the Stoa is open to you — present and future.</p>
+  <p>Cancel any time. Cancellation takes effect at the end of the current billing period. You don't lose access for the rest of the month you've paid for.</p>
 
-  <p>Cancel any time. Cancellation takes effect at the end of the current billing period. You don't lose access for the rest of the month you've paid for. The works you bought separately stay yours; you only lose access to the works you didn't buy outright.</p>
-
-  <p>The same subscription works at our sister site <a href="https://newcharterventures.com/paideia/">Kalopaideia</a>, where it's called <em>All-Access</em>. One billing relationship. One sign-in works at both sites. Subscribe at either site; access at both.</p>
+  <p>The same subscription works at our sister site <a href="https://newcharterventures.com/paideia/">Kalopaideia</a>. One billing relationship. One sign-in works at both sites. Subscribe at either site; access at both.</p>
 
   <h2>Refunds</h2>
-  <p>We don't offer refunds. We deliver instantly. The books are public-domain text we don't have to manufacture. A refund policy at this price point creates more problems than it solves.</p>
+  <p>Lodestar books, sold individually for $0.99, are non-refundable — we deliver the file instantly, the text is public-domain, and a refund policy at that price point creates more problems than it solves.</p>
 
-  <p>If you're not sure, sample the first chapter free. Buy <em>Odyssey Book 1</em> (which is free anyway) before paying for anything. The Mansion is browsable without an account; you can see what you'd be buying before you sign up.</p>
+  <p>Akousma subscriptions: cancel any time to stop the next renewal. We don't refund past billing periods. Cancellation takes effect at the end of the current period; you keep access until then.</p>
+
+  <p>If you're not sure, sample the first chapter free. Read <em>Odyssey Book 1</em> free before subscribing. The Mansion is browsable without an account; you can see what you'd be paying for before you sign up.</p>
 
   <h2>If you were charged in error</h2>
   <p>Duplicate payment, accidental subscription, charge to a card you didn't authorize — that's a mistake, not a refund. Email <a href="mailto:billing@newcharterventures.com">billing@newcharterventures.com</a> and we'll fix it. Include the date of the charge and the last four digits of the card. We'll respond within two business days.</p>

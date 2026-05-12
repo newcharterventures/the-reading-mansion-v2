@@ -73,9 +73,9 @@ router.get('/', (req, res) => {
     <h2 class="room-name">Quill</h2>
     <p class="room-desc">A clean page. Drafts autosave. Export to DOCX, EPUB, PDF.</p>
   </a>
-  <a class="room-card" href="/mansion/wanderings/stoa">
+  <a class="room-card" href="/mansion/wanderings/akousma">
     <div class="room-tag">The classics, line by line</div>
-    <h2 class="room-name">The Stoa</h2>
+    <h2 class="room-name">The Akousma</h2>
     <p class="room-desc">Homer, Virgil, Sappho, Beowulf. Original on the left, English on the right.</p>
   </a>
   <a class="room-card" href="/mansion/wanderings/poets-corner">
@@ -153,7 +153,7 @@ function marketingLanding(poem, featured) {
   <div class="value-row">
     <div class="value-block">
       <h3>Plain prices, plainly stated.</h3>
-      <p>$0.99 for a Lodestar book — you keep it forever. $9.99 for a Stoa work, line by line in the original language. $11.99 a month for the Stoa Pass that opens every classical work, present and future. <a href="/mansion/about/pricing">Full pricing</a>.</p>
+      <p>$0.99 for a Lodestar book — you keep it forever. $11.99 a month for an Akousma subscription that opens every classical work in their original languages, present and future. <a href="/mansion/about/pricing">Full pricing</a>.</p>
     </div>
     <div class="value-block">
       <h3>Free, when free is the right answer.</h3>
@@ -176,9 +176,9 @@ function marketingLanding(poem, featured) {
       <h2 class="room-name">The Poet's Corner</h2>
       <p class="room-desc">A new poem every morning, paired with a public-domain image. Free.</p>
     </a>
-    <a class="room-card" href="/mansion/wanderings/stoa">
+    <a class="room-card" href="/mansion/wanderings/akousma">
       <div class="room-tag">The classics in their own languages</div>
-      <h2 class="room-name">The Stoa</h2>
+      <h2 class="room-name">The Akousma</h2>
       <p class="room-desc">Homer, Virgil, Sappho, Beowulf. Original on the left, English on the right.</p>
     </a>
     <a class="room-card" href="/mansion/wanderings/oasis">
