@@ -65,13 +65,22 @@ router.get('/holdings', (req, res) => {
     ${lodestar.map(({ row, book }) => {
       const pct = Math.max(0, Math.min(100, Math.round(row.progress_pct || 0)));
       const resumeLabel = pct === 0 ? 'Begin' : (pct >= 99 ? 'Re-read' : `${pct}% · Resume`);
-      return `
-<a class="book-tile" href="/mansion/page/lodestar/${escapeHtml(book.id)}">
-  <div class="book-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
+      const coverInner = book.painting
+        ? `<div class="book-cover book-cover-painting">
+    <div class="cover-img" style="background-image:url('${escapeHtml(book.painting.url)}'); background-position:${escapeHtml(book.painting.bg_position || 'center')};" aria-hidden="true"></div>
+    <div class="cover-band">
+      <div class="cover-author">${escapeHtml(book.author)}</div>
+      <div class="cover-title">${escapeHtml(book.title)}</div>
+    </div>
+  </div>`
+        : `<div class="book-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
     <div class="ornament">${escapeHtml(book.cover.ornament || '✦')}</div>
     <div class="cover-title">${escapeHtml(book.title)}</div>
     <div class="cover-author">${escapeHtml(book.author)}</div>
-  </div>
+  </div>`;
+      return `
+<a class="book-tile" href="/mansion/page/lodestar/${escapeHtml(book.id)}">
+  ${coverInner}
   <div class="book-meta">
     <div class="book-title-line">${escapeHtml(book.title)}</div>
     <div class="book-progress" aria-label="Reading progress: ${pct} percent">
@@ -137,11 +146,19 @@ router.get('/holdings', (req, res) => {
         ? `/mansion/page/lodestar/${escapeHtml(book.id)}`
         : `/mansion/wanderings/akousma/${escapeHtml(book.id)}`;
       const cover = kind === 'lodestar'
-        ? `<div class="current-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
-             <div class="current-orn">${escapeHtml(book.cover.ornament || '✦')}</div>
-             <div class="current-title">${escapeHtml(book.title)}</div>
-             <div class="current-author">${escapeHtml(book.author)}</div>
-           </div>`
+        ? (book.painting
+            ? `<div class="current-cover current-cover-painting">
+                 <div class="current-img" style="background-image:url('${escapeHtml(book.painting.url)}'); background-position:${escapeHtml(book.painting.bg_position || 'center')};" aria-hidden="true"></div>
+                 <div class="current-band">
+                   <div class="current-author">${escapeHtml(book.author)}</div>
+                   <div class="current-title">${escapeHtml(book.title)}</div>
+                 </div>
+               </div>`
+            : `<div class="current-cover" style="background:${escapeHtml(book.cover.cloth)}; color:${escapeHtml(book.cover.text)};">
+                 <div class="current-orn">${escapeHtml(book.cover.ornament || '✦')}</div>
+                 <div class="current-title">${escapeHtml(book.title)}</div>
+                 <div class="current-author">${escapeHtml(book.author)}</div>
+               </div>`)
         : `<div class="current-cover current-stoa">
              <div class="current-orn">α</div>
              <div class="current-title">${escapeHtml(book.title)}</div>

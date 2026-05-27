@@ -1,0 +1,224 @@
+/* support-epic.css — patron CTA component, vanilla.
+ *
+ * Reskinned from the SupportEpic.tsx reference (Claude Design 2026-05-20).
+ * Matches Paideia's existing palette: warm paper, deep oxblood accent,
+ * gold rule. Uses the existing CSS custom properties so it inherits
+ * automatically (--paper, --ink, --accent, --gold, --rule).
+ *
+ * For Mansion this same file is symlinked / copied to mansion/public/css.
+ */
+
+.support-epic {
+  position: relative;
+  background: var(--paper-warm, var(--paper-deep, #f6f0e2));
+  color: var(--ink, #231c14);
+  border-top: 1px solid var(--rule, #c8b892);
+  border-bottom: 1px solid var(--rule, #c8b892);
+  padding: 56px 0 64px;
+}
+
+.support-epic::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(to right,
+    transparent, var(--gold, #a07a2c) 30%, var(--gold, #a07a2c) 70%, transparent);
+}
+
+.support-epic-wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.support-epic-eyebrow {
+  font-family: "Cinzel", "Fraunces", "Cormorant Garamond", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent, #7a3322);
+  margin: 0 0 14px;
+}
+
+.support-epic-mission {
+  font-family: var(--serif-display, var(--font-display, "Cormorant Garamond", Georgia, serif));
+  font-size: 32px;
+  line-height: 1.18;
+  color: var(--ink, #231c14);
+  margin: 0 0 12px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.support-epic-blurb {
+  font-family: var(--serif-text, var(--font-body, "Source Serif 4", Georgia, serif));
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-2, var(--ink-soft, #4a3d2c));
+  margin: 0 0 24px;
+}
+
+/* campaign progress */
+.support-epic-progress {
+  margin-bottom: 28px;
+}
+.support-epic-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+  font-family: "Cinzel", "Fraunces", "Cormorant Garamond", Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.support-epic-progress-patrons {
+  color: var(--ink-3, var(--ink-muted, #7a6a54));
+}
+.support-epic-progress-goal {
+  color: var(--accent, #7a3322);
+}
+.support-epic-progress-bar {
+  height: 3px;
+  background: var(--paper-cream, var(--paper-shadow, #ece4d0));
+  overflow: hidden;
+}
+.support-epic-progress-fill {
+  height: 100%;
+  background: var(--gold, #a07a2c);
+  transition: width 700ms ease-out;
+}
+
+/* mode toggle */
+.support-epic-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--rule, #c8b892);
+  margin-bottom: 24px;
+}
+.support-epic-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 12px 20px;
+  font-family: "Cinzel", "Fraunces", "Cormorant Garamond", Georgia, serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-3, var(--ink-muted, #7a6a54));
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.support-epic-tab:hover { color: var(--ink-2, var(--ink-soft, #4a3d2c)); }
+.support-epic-tab.is-active {
+  color: var(--accent, #7a3322);
+  border-bottom-color: var(--accent, #7a3322);
+}
+
+/* tier grid (monthly) */
+.support-epic-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.support-epic-tier {
+  position: relative;
+  text-align: left;
+  padding: 22px 14px 18px;
+  background: var(--paper, #fdfaf3);
+  border: 1px solid var(--rule, #c8b892);
+  cursor: pointer;
+  transition: border-color 200ms ease, background 200ms ease, transform 80ms ease;
+  font: inherit;
+  color: inherit;
+}
+.support-epic-tier:hover {
+  border-color: var(--accent, #7a3322);
+  background: var(--paper, #fdfaf3);
+}
+.support-epic-tier:active { transform: translateY(1px); }
+
+.support-epic-tier.is-highlighted {
+  border-color: var(--accent, #7a3322);
+  background: #fff8ec;
+}
+
+.support-epic-tier-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent, #7a3322);
+  color: var(--paper, #fdfaf3);
+  padding: 2px 10px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.support-epic-tier-amount {
+  font-family: var(--serif-display, var(--font-display, "Cormorant Garamond", Georgia, serif));
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--ink, #231c14);
+  margin-bottom: 2px;
+  line-height: 1;
+}
+.support-epic-tier.is-highlighted .support-epic-tier-amount {
+  color: var(--accent, #7a3322);
+}
+.support-epic-tier-per {
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-3, var(--ink-muted, #7a6a54));
+}
+.support-epic-tier-label {
+  font-family: var(--serif-display, var(--font-display, "Cormorant Garamond", Georgia, serif));
+  font-size: 16px;
+  font-style: italic;
+  color: var(--ink-2, var(--ink-soft, #4a3d2c));
+  margin-top: 10px;
+}
+
+/* one-time button */
+.support-epic-onetime {
+  display: block;
+  width: 100%;
+  padding: 18px 0;
+  background: var(--accent, #7a3322);
+  color: var(--paper, #fdfaf3);
+  border: none;
+  font-family: "Cinzel", "Fraunces", "Cormorant Garamond", Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.support-epic-onetime:hover { background: var(--accent-soft, #a85242); }
+
+/* disclosure */
+.support-epic-disclosure {
+  font-family: var(--serif-text, var(--font-body, "Source Serif 4", Georgia, serif));
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-3, var(--ink-muted, #7a6a54));
+  margin-top: 26px;
+}
+.support-epic-disclosure a {
+  color: var(--accent, #7a3322);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* small-screen tuning */
+@media (max-width: 540px) {
+  .support-epic-mission { font-size: 26px; }
+  .support-epic-tiers { grid-template-columns: 1fr; }
+  .support-epic-tier { padding: 16px; }
+}

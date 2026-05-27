@@ -12,11 +12,22 @@
       "author": "Emily Brontë",
       "year": 1847,
       "gutenberg_id": 768,
-      "cover": { "cloth": "#4a2030", "text": "#d4b896", "ornament": "❧" },
+      "cover": {
+        "cloth": "#4a2030",
+        "text": "#d4b896",
+        "ornament": "❧"
+      },
       "blurb": "A tale of consuming passion on the Yorkshire moors, told through nested narrators and spanning two generations of intertwined families.",
-      "tags": ["19th-century", "english", "novel", "gothic", "romantic"],
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "gothic",
+        "romantic"
+      ],
       "introduction_md_path": "examples/wuthering-heights-introduction.md",
-      "featured_at_launch": true
+      "featured_at_launch": true,
+      "collection": "launch-20"
     },
     {
       "id": "pride-and-prejudice",
@@ -24,11 +35,21 @@
       "author": "Jane Austen",
       "year": 1813,
       "gutenberg_id": 1342,
-      "cover": { "cloth": "#1e4040", "text": "#c8b890", "ornament": "✦" },
+      "cover": {
+        "cloth": "#1e4040",
+        "text": "#c8b890",
+        "ornament": "✦"
+      },
       "blurb": "Austen's sharpest comedy of manners, tracing Elizabeth Bennet's journey from first impressions to self-knowledge.",
-      "tags": ["19th-century", "english", "novel", "comedy-of-manners"],
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "comedy-of-manners"
+      ],
       "introduction_md_path": "examples/pride-and-prejudice-introduction.md",
-      "featured_at_launch": true
+      "featured_at_launch": true,
+      "collection": "launch-20"
     },
     {
       "id": "jane-eyre",
@@ -36,10 +57,20 @@
       "author": "Charlotte Brontë",
       "year": 1847,
       "gutenberg_id": 1260,
-      "cover": { "cloth": "#5a2828", "text": "#d8c4a0", "ornament": "✣" },
+      "cover": {
+        "cloth": "#5a2828",
+        "text": "#d8c4a0",
+        "ornament": "✣"
+      },
       "blurb": "A governess's fierce declaration of independence and desire, set against the Gothic secrets of Thornfield Hall.",
-      "tags": ["19th-century", "english", "novel", "gothic"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "gothic"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "great-expectations",
@@ -47,10 +78,20 @@
       "author": "Charles Dickens",
       "year": 1861,
       "gutenberg_id": 1400,
-      "cover": { "cloth": "#2a4428", "text": "#c8bc94", "ornament": "❦" },
+      "cover": {
+        "cloth": "#2a4428",
+        "text": "#c8bc94",
+        "ornament": "❦"
+      },
       "blurb": "Pip's journey from the marshes to London and back. A searching meditation on ambition, loyalty, and the sources of true worth.",
-      "tags": ["19th-century", "english", "novel", "bildungsroman"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "bildungsroman"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "frankenstein",
@@ -58,10 +99,21 @@
       "author": "Mary Shelley",
       "year": 1818,
       "gutenberg_id": 84,
-      "cover": { "cloth": "#28284a", "text": "#a8c8b0", "ornament": "⚘" },
+      "cover": {
+        "cloth": "#28284a",
+        "text": "#a8c8b0",
+        "ornament": "⚘"
+      },
       "blurb": "The foundational science fiction novel. A creator's horror at his own ambition and the creature's anguished demand for recognition.",
-      "tags": ["19th-century", "english", "novel", "gothic", "sci-fi"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "gothic",
+        "sci-fi"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "dracula",
@@ -69,10 +121,21 @@
       "author": "Bram Stoker",
       "year": 1897,
       "gutenberg_id": 345,
-      "cover": { "cloth": "#3a1010", "text": "#c89898", "ornament": "✝" },
+      "cover": {
+        "cloth": "#3a1010",
+        "text": "#c89898",
+        "ornament": "✝"
+      },
       "blurb": "An epistolary masterpiece of Victorian anxiety. The ancient Count invades modern London through letters, diaries, and newspaper clippings.",
-      "tags": ["19th-century", "english", "novel", "gothic", "horror"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "gothic",
+        "horror"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "the-picture-of-dorian-gray",
@@ -80,10 +143,20 @@
       "author": "Oscar Wilde",
       "year": 1890,
       "gutenberg_id": 174,
-      "cover": { "cloth": "#38204a", "text": "#c8b478", "ornament": "❋" },
+      "cover": {
+        "cloth": "#38204a",
+        "text": "#c8b478",
+        "ornament": "❋"
+      },
       "blurb": "Wilde's only novel: a Faustian parable of beauty, corruption, and the cost of separating the self from its moral consequences.",
-      "tags": ["19th-century", "english", "novel", "decadence"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "decadence"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "heart-of-darkness",
@@ -91,10 +164,20 @@
       "author": "Joseph Conrad",
       "year": 1899,
       "gutenberg_id": 219,
-      "cover": { "cloth": "#1a2a18", "text": "#b8a870", "ornament": "☙" },
+      "cover": {
+        "cloth": "#1a2a18",
+        "text": "#b8a870",
+        "ornament": "☙"
+      },
       "blurb": "Marlow's journey upriver into the Congo becomes an inward voyage toward the limits of European civilization and moral comprehension.",
-      "tags": ["19th-century", "english", "novella", "modernist"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novella",
+        "modernist"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "dr-jekyll-and-mr-hyde",
@@ -102,10 +185,20 @@
       "author": "Robert Louis Stevenson",
       "year": 1886,
       "gutenberg_id": 43,
-      "cover": { "cloth": "#2a2a2a", "text": "#a8b8a0", "ornament": "☤" },
+      "cover": {
+        "cloth": "#2a2a2a",
+        "text": "#a8b8a0",
+        "ornament": "☤"
+      },
       "blurb": "The duality of human nature made literal. A respectable doctor's experiment unleashes the beast he has always contained.",
-      "tags": ["19th-century", "english", "novella", "gothic"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novella",
+        "gothic"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "moby-dick",
@@ -113,10 +206,19 @@
       "author": "Herman Melville",
       "year": 1851,
       "gutenberg_id": 2701,
-      "cover": { "cloth": "#1a2a40", "text": "#c8d0d4", "ornament": "⚓" },
+      "cover": {
+        "cloth": "#1a2a40",
+        "text": "#c8d0d4",
+        "ornament": "⚓"
+      },
       "blurb": "Ahab's monomaniacal pursuit of the white whale. An encyclopedic exploration of obsession, knowledge, and the unknowable.",
-      "tags": ["19th-century", "american", "novel"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "american",
+        "novel"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "the-adventures-of-sherlock-holmes",
@@ -124,10 +226,20 @@
       "author": "Arthur Conan Doyle",
       "year": 1892,
       "gutenberg_id": 1661,
-      "cover": { "cloth": "#3a3420", "text": "#d0c8a8", "ornament": "⚷" },
+      "cover": {
+        "cloth": "#3a3420",
+        "text": "#d0c8a8",
+        "ornament": "⚷"
+      },
       "blurb": "Twelve tales of deduction from 221B Baker Street. The cases that established Holmes as literature's supreme rational mind.",
-      "tags": ["19th-century", "english", "short-stories", "detective"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "short-stories",
+        "detective"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "a-tale-of-two-cities",
@@ -135,10 +247,20 @@
       "author": "Charles Dickens",
       "year": 1859,
       "gutenberg_id": 98,
-      "cover": { "cloth": "#28284a", "text": "#c8a8a8", "ornament": "⚜" },
+      "cover": {
+        "cloth": "#28284a",
+        "text": "#c8a8a8",
+        "ornament": "⚜"
+      },
       "blurb": "London and Paris during the French Revolution. Dickens weaves personal sacrifice into the machinery of historical catastrophe.",
-      "tags": ["19th-century", "english", "novel", "historical"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "historical"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "the-importance-of-being-earnest",
@@ -146,10 +268,20 @@
       "author": "Oscar Wilde",
       "year": 1895,
       "gutenberg_id": 844,
-      "cover": { "cloth": "#40401e", "text": "#c8b878", "ornament": "✾" },
+      "cover": {
+        "cloth": "#40401e",
+        "text": "#c8b878",
+        "ornament": "✾"
+      },
       "blurb": "Wilde's funniest play. A comedy of mistaken identities where the trivial is treated with absolute seriousness.",
-      "tags": ["19th-century", "english", "play", "comedy"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "play",
+        "comedy"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "sense-and-sensibility",
@@ -157,10 +289,20 @@
       "author": "Jane Austen",
       "year": 1811,
       "gutenberg_id": 161,
-      "cover": { "cloth": "#4a2a2a", "text": "#d4b0a8", "ornament": "❀" },
+      "cover": {
+        "cloth": "#4a2a2a",
+        "text": "#d4b0a8",
+        "ornament": "❀"
+      },
       "blurb": "Two sisters navigate love and loss. Austen's debut novel tests reason against feeling with characteristic wit.",
-      "tags": ["19th-century", "english", "novel", "comedy-of-manners"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "comedy-of-manners"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "tess-of-the-durbervilles",
@@ -168,10 +310,19 @@
       "author": "Thomas Hardy",
       "year": 1891,
       "gutenberg_id": 110,
-      "cover": { "cloth": "#2a3a28", "text": "#c0ac88", "ornament": "✿" },
+      "cover": {
+        "cloth": "#2a3a28",
+        "text": "#c0ac88",
+        "ornament": "✿"
+      },
       "blurb": "Hardy's most devastating novel traces a young woman's destruction by the men and social forces that claim to protect her.",
-      "tags": ["19th-century", "english", "novel"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "treasure-island",
@@ -179,10 +330,20 @@
       "author": "Robert Louis Stevenson",
       "year": 1883,
       "gutenberg_id": 120,
-      "cover": { "cloth": "#2e2e18", "text": "#c8b870", "ornament": "⚔" },
+      "cover": {
+        "cloth": "#2e2e18",
+        "text": "#c8b870",
+        "ornament": "⚔"
+      },
       "blurb": "The adventure novel perfected. Young Jim Hawkins, Long John Silver, and the most famous treasure map in literature.",
-      "tags": ["19th-century", "english", "novel", "adventure"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "adventure"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "the-war-of-the-worlds",
@@ -190,10 +351,20 @@
       "author": "H.G. Wells",
       "year": 1898,
       "gutenberg_id": 36,
-      "cover": { "cloth": "#181830", "text": "#b8a0a0", "ornament": "✧" },
+      "cover": {
+        "cloth": "#181830",
+        "text": "#b8a0a0",
+        "ornament": "✧"
+      },
       "blurb": "Wells's Martian invasion. The definitive first-contact narrative, and a searing critique of imperial complacency.",
-      "tags": ["19th-century", "english", "novel", "sci-fi"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "sci-fi"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "the-turn-of-the-screw",
@@ -201,10 +372,20 @@
       "author": "Henry James",
       "year": 1898,
       "gutenberg_id": 209,
-      "cover": { "cloth": "#301830", "text": "#b8a0b8", "ornament": "❡" },
+      "cover": {
+        "cloth": "#301830",
+        "text": "#b8a0b8",
+        "ornament": "❡"
+      },
       "blurb": "Are the ghosts real or imagined? James's ambiguous novella remains the most unsettling ghost story in the English language.",
-      "tags": ["19th-century", "english", "novella", "gothic"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novella",
+        "gothic"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "middlemarch",
@@ -212,10 +393,19 @@
       "author": "George Eliot",
       "year": 1871,
       "gutenberg_id": 145,
-      "cover": { "cloth": "#3a3434", "text": "#c0a8b0", "ornament": "✥" },
+      "cover": {
+        "cloth": "#3a3434",
+        "text": "#c0a8b0",
+        "ornament": "✥"
+      },
       "blurb": "Eliot's panoramic study of provincial life. Dorothea Brooke's idealism collides with the compromises of an imperfect world.",
-      "tags": ["19th-century", "english", "novel"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "english",
+        "novel"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
     },
     {
       "id": "the-scarlet-letter",
@@ -223,10 +413,592 @@
       "author": "Nathaniel Hawthorne",
       "year": 1850,
       "gutenberg_id": 25344,
-      "cover": { "cloth": "#481818", "text": "#c89890", "ornament": "✠" },
+      "cover": {
+        "cloth": "#481818",
+        "text": "#c89890",
+        "ornament": "✠"
+      },
       "blurb": "Hester Prynne bears her scarlet A through Puritan Boston. Hawthorne's meditation on sin, punishment, and the hidden self.",
-      "tags": ["19th-century", "american", "novel"],
-      "introduction_md_path": null
+      "tags": [
+        "19th-century",
+        "american",
+        "novel"
+      ],
+      "introduction_md_path": null,
+      "collection": "launch-20"
+    },
+    {
+      "id": "emma",
+      "title": "Emma",
+      "author": "Jane Austen",
+      "year": 1816,
+      "gutenberg_id": 158,
+      "cover": {
+        "cloth": "#2e3a1e",
+        "text": "#d8c894",
+        "ornament": "❀"
+      },
+      "blurb": "Austen's most artfully constructed comedy: a heroine who matchmakes everyone but herself, and the slow, brilliant unravelling of her own self-deception.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "comedy-of-manners"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "mansfield-park",
+      "title": "Mansfield Park",
+      "author": "Jane Austen",
+      "year": 1814,
+      "gutenberg_id": 141,
+      "cover": {
+        "cloth": "#2a3a2e",
+        "text": "#cebc8a",
+        "ornament": "❧"
+      },
+      "blurb": "Austen's most morally serious novel: the quietest of her heroines, a great estate, theatricals, and the slow erosion of a household's principles.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "comedy-of-manners"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "persuasion",
+      "title": "Persuasion",
+      "author": "Jane Austen",
+      "year": 1817,
+      "gutenberg_id": 105,
+      "cover": {
+        "cloth": "#1e3838",
+        "text": "#d4c498",
+        "ornament": "✿"
+      },
+      "blurb": "Austen's late, autumnal novel of a woman granted a second chance — eight years after first being persuaded to refuse the man she loved.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "romance"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "vanity-fair",
+      "title": "Vanity Fair",
+      "author": "William Makepeace Thackeray",
+      "year": 1848,
+      "gutenberg_id": 599,
+      "cover": {
+        "cloth": "#3a2014",
+        "text": "#d4b888",
+        "ornament": "❡"
+      },
+      "blurb": "A novel without a hero: Thackeray's panoramic, sardonic survey of English society, with Becky Sharp at its center — the most magnetic schemer in English fiction.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "satire"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "david-copperfield",
+      "title": "David Copperfield",
+      "author": "Charles Dickens",
+      "year": 1850,
+      "gutenberg_id": 766,
+      "cover": {
+        "cloth": "#1e2e4a",
+        "text": "#d0bc88",
+        "ornament": "✣"
+      },
+      "blurb": "Dickens called this his favourite child. A novelist's coming-of-age told with such warmth and acuity that it remains the template for the form.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "bildungsroman"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "bleak-house",
+      "title": "Bleak House",
+      "author": "Charles Dickens",
+      "year": 1853,
+      "gutenberg_id": 1023,
+      "cover": {
+        "cloth": "#1a1a2e",
+        "text": "#c8b888",
+        "ornament": "✠"
+      },
+      "blurb": "Dickens at his most ambitious: a London suffocating in fog and Chancery, two narrators in counterpoint, and a mystery that radiates outward through every class of society.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "social-realism"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "our-mutual-friend",
+      "title": "Our Mutual Friend",
+      "author": "Charles Dickens",
+      "year": 1865,
+      "gutenberg_id": 883,
+      "cover": {
+        "cloth": "#1e2828",
+        "text": "#cab488",
+        "ornament": "⚓"
+      },
+      "blurb": "Dickens's last completed novel: a Thames dredged for corpses, a fortune in dust, and a city's appetites laid bare with terrible exactness.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "social-realism"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "madame-bovary",
+      "title": "Madame Bovary",
+      "author": "Gustave Flaubert",
+      "year": 1856,
+      "gutenberg_id": 2413,
+      "cover": {
+        "cloth": "#3a1e2a",
+        "text": "#d8c098",
+        "ornament": "❦"
+      },
+      "blurb": "The novel that made the novel adult. Flaubert's pitiless portrait of a provincial woman who reads herself into ruin — and the prose that earned every word.",
+      "tags": [
+        "19th-century",
+        "french",
+        "novel",
+        "realism",
+        "translated"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "anna-karenina",
+      "title": "Anna Karenina",
+      "author": "Leo Tolstoy",
+      "year": 1878,
+      "gutenberg_id": 1399,
+      "cover": {
+        "cloth": "#2a1818",
+        "text": "#d4b888",
+        "ornament": "✦"
+      },
+      "blurb": "Tolstoy's great double novel: Anna's catastrophic love set against Levin's slow search for how to live. \"All happy families are alike.\" The opening line that became literature itself.",
+      "tags": [
+        "19th-century",
+        "russian",
+        "novel",
+        "realism",
+        "translated"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "war-and-peace",
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "year": 1869,
+      "gutenberg_id": 2600,
+      "cover": {
+        "cloth": "#1e2438",
+        "text": "#d4c898",
+        "ornament": "⚔"
+      },
+      "blurb": "The novel that contains the world. Three families, the Napoleonic Wars, and Tolstoy's argument that history is made not by great men but by everyone at once.",
+      "tags": [
+        "19th-century",
+        "russian",
+        "novel",
+        "epic",
+        "translated"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "crime-and-punishment",
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "year": 1866,
+      "gutenberg_id": 2554,
+      "cover": {
+        "cloth": "#2a1a1a",
+        "text": "#c8a878",
+        "ornament": "✥"
+      },
+      "blurb": "A student murders a pawnbroker to prove he is exceptional, and discovers he is not. Dostoevsky's tightest, fiercest novel — and the founding text of the psychological thriller.",
+      "tags": [
+        "19th-century",
+        "russian",
+        "novel",
+        "psychological",
+        "translated"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-brothers-karamazov",
+      "title": "The Brothers Karamazov",
+      "author": "Fyodor Dostoevsky",
+      "year": 1880,
+      "gutenberg_id": 28054,
+      "cover": {
+        "cloth": "#1e1e3a",
+        "text": "#d4b888",
+        "ornament": "✠"
+      },
+      "blurb": "Dostoevsky's final novel: a father murdered, three sons, the Grand Inquisitor. The book in which the modern novel asked God to come down and answer the questions.",
+      "tags": [
+        "19th-century",
+        "russian",
+        "novel",
+        "philosophical",
+        "translated"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "don-quixote",
+      "title": "Don Quixote",
+      "author": "Miguel de Cervantes",
+      "year": 1605,
+      "gutenberg_id": 996,
+      "cover": {
+        "cloth": "#3a2818",
+        "text": "#d8c08c",
+        "ornament": "✦"
+      },
+      "blurb": "The first modern novel. A country gentleman reads too many chivalric romances and rides out to right wrongs that exist only in his head. Translated by John Ormsby.",
+      "tags": [
+        "17th-century",
+        "spanish",
+        "novel",
+        "satire",
+        "translated"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-portrait-of-a-lady",
+      "title": "The Portrait of a Lady",
+      "author": "Henry James",
+      "year": 1881,
+      "gutenberg_id": 2833,
+      "cover": {
+        "cloth": "#1e2e2e",
+        "text": "#cab488",
+        "ornament": "❋"
+      },
+      "blurb": "Isabel Archer arrives in Europe with money, intelligence, and freedom — and chooses wrong. James's first masterpiece and the high-water mark of the late-century novel of consciousness.",
+      "tags": [
+        "19th-century",
+        "american",
+        "novel",
+        "psychological"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-golden-bowl",
+      "title": "The Golden Bowl",
+      "author": "Henry James",
+      "year": 1904,
+      "gutenberg_id": 4264,
+      "cover": {
+        "cloth": "#1e1e2e",
+        "text": "#d4b888",
+        "ornament": "✧"
+      },
+      "blurb": "James's last completed novel: a marriage, an affair, and a flawed gilded object. Four people who know everything, say almost nothing, and rearrange the world in syntax.",
+      "tags": [
+        "20th-century",
+        "american",
+        "novel",
+        "psychological"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "jude-the-obscure",
+      "title": "Jude the Obscure",
+      "author": "Thomas Hardy",
+      "year": 1895,
+      "gutenberg_id": 153,
+      "cover": {
+        "cloth": "#2a1818",
+        "text": "#cab488",
+        "ornament": "✝"
+      },
+      "blurb": "Hardy's last novel — so savaged by reviewers he never wrote another. A stonemason's hopeless ascent toward Christminster, and the most uncompromising tragedy in English fiction.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "tragedy"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-return-of-the-native",
+      "title": "The Return of the Native",
+      "author": "Thomas Hardy",
+      "year": 1878,
+      "gutenberg_id": 122,
+      "cover": {
+        "cloth": "#1e2818",
+        "text": "#cab488",
+        "ornament": "⚘"
+      },
+      "blurb": "Egdon Heath is the real protagonist — vast, indifferent, immemorial. Around it five lives entangle and break. Hardy's most theatrical, most pagan novel.",
+      "tags": [
+        "19th-century",
+        "english",
+        "novel",
+        "tragedy"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "howards-end",
+      "title": "Howards End",
+      "author": "E. M. Forster",
+      "year": 1910,
+      "gutenberg_id": 2946,
+      "cover": {
+        "cloth": "#1e3828",
+        "text": "#d4c898",
+        "ornament": "✿"
+      },
+      "blurb": "\"Only connect.\" Forster's great novel of Edwardian England — the Schlegels, the Wilcoxes, the Basts, and a country house that ought to belong to none of them.",
+      "tags": [
+        "20th-century",
+        "english",
+        "novel",
+        "social-realism"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-good-soldier",
+      "title": "The Good Soldier",
+      "author": "Ford Madox Ford",
+      "year": 1915,
+      "gutenberg_id": 2775,
+      "cover": {
+        "cloth": "#3a2820",
+        "text": "#d4b888",
+        "ornament": "❡"
+      },
+      "blurb": "\"This is the saddest story I have ever heard.\" Ford's unreliable narrator unspools four lives at a German spa and invents, line by line, the modern novel of betrayal.",
+      "tags": [
+        "20th-century",
+        "english",
+        "novel",
+        "modernist"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-rainbow",
+      "title": "The Rainbow",
+      "author": "D. H. Lawrence",
+      "year": 1915,
+      "gutenberg_id": 28948,
+      "cover": {
+        "cloth": "#2a1e3a",
+        "text": "#d4b888",
+        "ornament": "⚘"
+      },
+      "blurb": "Three generations of the Brangwen family, told in Lawrence's incantatory prose. Banned for obscenity on publication; now read as the founding novel of the body in English.",
+      "tags": [
+        "20th-century",
+        "english",
+        "novel",
+        "modernist"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "my-antonia",
+      "title": "My Ántonia",
+      "author": "Willa Cather",
+      "year": 1918,
+      "gutenberg_id": 242,
+      "cover": {
+        "cloth": "#3a3014",
+        "text": "#d8c084",
+        "ornament": "❀"
+      },
+      "blurb": "Cather's prairie elegy: a Nebraska childhood, an immigrant girl, and a grown man's attempt to put a vanished world into a book that won't condescend to it.",
+      "tags": [
+        "20th-century",
+        "american",
+        "novel",
+        "pastoral"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-age-of-innocence",
+      "title": "The Age of Innocence",
+      "author": "Edith Wharton",
+      "year": 1920,
+      "gutenberg_id": 541,
+      "cover": {
+        "cloth": "#3a1830",
+        "text": "#d8c098",
+        "ornament": "❦"
+      },
+      "blurb": "Wharton's Pulitzer novel: old New York at its most stifling, a man engaged to one woman who loves another, and a society that polices feeling with a velvet fist.",
+      "tags": [
+        "20th-century",
+        "american",
+        "novel",
+        "social-realism"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "jacobs-room",
+      "title": "Jacob's Room",
+      "author": "Virginia Woolf",
+      "year": 1922,
+      "gutenberg_id": 5670,
+      "cover": {
+        "cloth": "#1e2e3a",
+        "text": "#d4b888",
+        "ornament": "✧"
+      },
+      "blurb": "Woolf's first fully modernist novel: a young man assembled from glimpses, overheard remarks, and rooms he has left. The form she would master in Mrs Dalloway begins here.",
+      "tags": [
+        "20th-century",
+        "english",
+        "novel",
+        "modernist"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "ulysses",
+      "title": "Ulysses",
+      "author": "James Joyce",
+      "year": 1922,
+      "gutenberg_id": 4300,
+      "cover": {
+        "cloth": "#1e2e2a",
+        "text": "#d4b878",
+        "ornament": "✦"
+      },
+      "blurb": "A single day in Dublin — 16 June 1904 — at the length and density of the entire Odyssey. The novel after which every novel had to know it was a novel.",
+      "tags": [
+        "20th-century",
+        "irish",
+        "novel",
+        "modernist"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "mrs-dalloway",
+      "title": "Mrs Dalloway",
+      "author": "Virginia Woolf",
+      "year": 1925,
+      "gutenberg_id": 65755,
+      "cover": {
+        "cloth": "#2a1e3a",
+        "text": "#d4c498",
+        "ornament": "❋"
+      },
+      "blurb": "\"Mrs Dalloway said she would buy the flowers herself.\" A single June day in London, two minds in counterpoint, and prose that hears every clock in the city at once.",
+      "tags": [
+        "20th-century",
+        "english",
+        "novel",
+        "modernist"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "tristram-shandy",
+      "title": "The Life and Opinions of Tristram Shandy, Gentleman",
+      "author": "Laurence Sterne",
+      "year": 1759,
+      "gutenberg_id": 1079,
+      "cover": {
+        "cloth": "#3a2018",
+        "text": "#d8c088",
+        "ornament": "❀"
+      },
+      "blurb": "The most modern novel of the 18th century: a digression that becomes a book, a black page, a marbled page, and the funniest sustained joke in English prose.",
+      "tags": [
+        "18th-century",
+        "english",
+        "novel",
+        "experimental"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
+    },
+    {
+      "id": "the-great-gatsby",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "year": 1925,
+      "gutenberg_id": 64317,
+      "cover": {
+        "cloth": "#1e2e3a",
+        "text": "#d8c478",
+        "ornament": "✧"
+      },
+      "blurb": "Fitzgerald's perfect short novel: a green light, a rented mansion on Long Island, and the most exact prose ever written about American longing.",
+      "tags": [
+        "20th-century",
+        "american",
+        "novel",
+        "jazz-age"
+      ],
+      "introduction_md_path": null,
+      "collection": "guardian-100"
     }
   ]
 }

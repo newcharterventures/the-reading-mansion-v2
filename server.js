@@ -25,6 +25,8 @@ import pageRouter       from './routes/page.js';
 import marksRouter      from './routes/marks.js';
 import quillRouter      from './routes/quill.js';
 import aboutRouter      from './routes/about.js';
+import supportRouter    from './routes/support.js';
+import { getPatronSummary } from './lib/db.js';
 import personalRouter   from './routes/personal.js';
 import seoRouter        from './routes/seo.js';
 import adminRouter      from './routes/admin.js';
@@ -98,6 +100,21 @@ app.use('/',           pageRouter);
 app.use('/',           marksRouter);
 app.use('/',           quillRouter);
 app.use('/',           aboutRouter);
+app.use('/support',    supportRouter);
+
+// Patron summary endpoint (public, no PII) for the progress bar.
+app.get('/api/patrons/summary', (req, res) => {
+  const site = String(req.query.site || 'mansion').toLowerCase();
+  if (site !== 'kalopaideia' && site !== 'mansion') {
+    return res.status(400).json({ error: 'unknown site' });
+  }
+  try {
+    res.json(getPatronSummary(site));
+  } catch (e) {
+    console.error('[patrons/summary]', e);
+    res.status(500).json({ error: 'internal' });
+  }
+});
 app.use('/',           personalRouter);
 app.use('/',           seoRouter);
 app.use('/',           adminRouter);

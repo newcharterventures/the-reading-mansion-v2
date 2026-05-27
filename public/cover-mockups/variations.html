@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lodestar Cover Variations — 2026-05-17</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f8f5ee; color: #2b2620; font-family: 'EB Garamond', Georgia, serif; }
+  .page { max-width: 1320px; margin: 0 auto; padding: 48px 28px 80px; }
+  h1.page-title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; letter-spacing: -0.01em; margin: 0 0 6px; color: #1f1a14; }
+  .kicker { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a7e6c; margin: 0 0 8px; }
+  .lede { font-family: 'EB Garamond', serif; font-size: 17px; line-height: 1.5; color: #4d4435; max-width: 720px; margin: 0 0 30px; }
+  .lede a { color: #8a5234; }
+  hr.rule { border: 0; border-top: 1px solid #d8cdb8; margin: 36px 0 22px; }
+  .section-head { display: flex; align-items: baseline; gap: 16px; margin: 0 0 18px; flex-wrap: wrap; }
+  .section-head h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 26px; margin: 0; color: #1f1a14; }
+  .section-head .sub { font-family: 'EB Garamond', serif; font-style: italic; color: #6a6052; font-size: 15px; }
+  /* 5 narrow columns made type read thin; widen tiles by stepping to 4 columns. */
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; margin-bottom: 18px; }
+  @media (max-width: 1400px) { .row { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 1100px) { .row { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 760px)  { .row { grid-template-columns: repeat(2, 1fr); } }
+  .card { display: flex; flex-direction: column; gap: 8px; }
+  .card .cap { font-family: 'EB Garamond', serif; font-size: 12.5px; color: #6a6052; line-height: 1.3; }
+  .card .cap b { display: block; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; color: #1f1a14; font-size: 14px; }
+  .card .swatch { display: inline-flex; gap: 4px; margin-top: 4px; }
+  .card .swatch span { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.06); display: inline-block; }
+
+  /* ============================================================ */
+  /*   COVER FRAME                                                */
+  /* ============================================================ */
+  .cover {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6) inset,
+      0 0 0 1px rgba(0,0,0,0.04),
+      0 10px 24px -12px rgba(40,30,20,0.30),
+      0 3px 8px -5px rgba(40,30,20,0.18);
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* =========================================================== */
+  /* GROUP 1 — Ivory & Botanical family                          */
+  /* base structure: gradient ground + inner double-rule + ornament */
+  /* =========================================================== */
+  /* Typography scaled relative to container width via container queries so the
+     same markup reads correctly at thumbnail OR full size. */
+  .g1 { container-type: inline-size; padding: 8% 7% 7%; align-items: center; justify-content: space-between; border: 1px solid var(--edge); background: linear-gradient(180deg, var(--top) 0%, var(--bot) 100%); color: var(--ink); }
+  .g1::before { content: ""; position: absolute; inset: 4.5%; border: 1px solid var(--rule); pointer-events: none; }
+  .g1 .top-tag { font-family: 'Cinzel', serif; font-size: 4.2cqw; letter-spacing: 0.32em; color: var(--accent); margin-top: 2%; }
+  .g1 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 14cqw; line-height: 1.0; text-align: center; color: var(--title); margin: auto 0; }
+  .g1 .orn { font-size: 10cqw; color: var(--accent); margin: 3% 0; }
+  .g1 .a { font-family: 'Cinzel', serif; font-size: 5cqw; letter-spacing: 0.22em; color: var(--author); text-transform: uppercase; }
+
+  .g1.v1 { --top:#faf4e6; --bot:#f1e8d2; --edge:#e3d6b6; --rule:#d8c89c; --accent:#b8902c; --title:#4a2a0c; --ink:#5a3a1c; --author:#7a5a1c; }      /* Ivory & Gold */
+  .g1.v2 { --top:#fbe9e2; --bot:#f4d0c4; --edge:#e8b8a4; --rule:#d8987c; --accent:#a8543c; --title:#5a2818; --ink:#6a3424; --author:#7a3a26; }      /* Blush & Copper */
+  .g1.v3 { --top:#eef0e0; --bot:#dfe2cc; --edge:#c2c8a4; --rule:#aab48a; --accent:#5a7a3c; --title:#2c3a18; --ink:#3a4624; --author:#4a5a30; }      /* Sage & Olive */
+  .g1.v4 { --top:#e8f0f4; --bot:#cfe0e8; --edge:#a8c0cc; --rule:#88a8b8; --accent:#3c6a82; --title:#1a3242; --ink:#243a4a; --author:#345a72; }      /* Sky & Slate */
+  .g1.v5 { --top:#fdf6e6; --bot:#f4e4c4; --edge:#dcc488; --rule:#caa860; --accent:#a06a14; --title:#4a2c08; --ink:#5a3812; --author:#7a5418; }      /* Wheat & Amber */
+
+  /* =========================================================== */
+  /* GROUP 2 — Sage & Cream family                              */
+  /* hairline rules top/bottom of title block + small-caps headers */
+  /* =========================================================== */
+  .g2 { container-type: inline-size; background: var(--ground); color: var(--ink); padding: 9% 7%; align-items: center; text-align: center; justify-content: space-between; }
+  .g2 .header { font-family: 'Cinzel', serif; font-size: 4cqw; letter-spacing: 0.35em; color: var(--accent); padding-top: 2%; }
+  .g2 .frame { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5%; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 6% 0; padding: 6% 0; width: 100%; }
+  .g2 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 14cqw; line-height: 0.98; color: var(--title); }
+  .g2 .orn { font-size: 8cqw; color: var(--accent); }
+  .g2 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 6cqw; color: var(--author); }
+  .g2 .footer { font-family: 'Cinzel', serif; font-size: 3.6cqw; letter-spacing: 0.28em; color: var(--accent); padding-bottom: 2%; }
+
+  .g2.v1 { --ground:#e8e9d8; --rule:#aebb96; --accent:#6a7858; --title:#243018; --ink:#2c3a24; --author:#4c5a3a; }      /* Sage (original) */
+  .g2.v2 { --ground:#f4e2d8; --rule:#d4a89a; --accent:#a06658; --title:#5a2818; --ink:#3a2218; --author:#7a3a26; }      /* Dusty Rose */
+  .g2.v3 { --ground:#f6ecd2; --rule:#c8a868; --accent:#8a6a24; --title:#3a2812; --ink:#4a3418; --author:#6a4c1c; }      /* Wheat */
+  .g2.v4 { --ground:#dde6ec; --rule:#9abacb; --accent:#386a86; --title:#1a3242; --ink:#243a4a; --author:#385e76; }      /* Sky */
+  .g2.v5 { --ground:#f4e8da; --rule:#d4a868; --accent:#a06814; --title:#3a2008; --ink:#4a2c0c; --author:#6a4818; }      /* Cream & Honey */
+
+  /* =========================================================== */
+  /* GROUP 3 — Dusty Rose & Gold family                         */
+  /* gradient + double-rule top & bottom + centered serif        */
+  /* =========================================================== */
+  .g3 { container-type: inline-size; background: linear-gradient(160deg, var(--l) 0%, var(--m) 50%, var(--l) 100%); color: var(--ink); padding: 8% 6%; align-items: center; text-align: center; border-top: 4px double var(--rule); border-bottom: 4px double var(--rule); }
+  .g3 .mark { position: absolute; top: 7%; left: 0; right: 0; text-align: center; font-family: 'Cinzel', serif; font-size: 4cqw; letter-spacing: 0.4em; color: var(--mark); }
+  .g3 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 15cqw; line-height: 0.98; color: var(--title); margin-top: 22%; }
+  .g3 .orn { font-size: 12cqw; color: var(--rule); margin: 6% 0 7%; line-height: 1; }
+  .g3 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 7cqw; color: var(--author); }
+
+  .g3.v1 { --l:#f0d8d2; --m:#e8c8c0; --rule:#b88a5c; --mark:#8a4a3a; --title:#4a1a1a; --ink:#5a2828; --author:#6a3a30; }      /* Rose & Gold (original) */
+  .g3.v2 { --l:#fbe2d4; --m:#f4c8b4; --rule:#c8784a; --mark:#a04a2c; --title:#5a1c08; --ink:#6a2818; --author:#7a3422; }      /* Coral & Copper */
+  .g3.v3 { --l:#e8e4f0; --m:#d8d0e6; --rule:#9890b8; --mark:#5a528a; --title:#322856; --ink:#2c2848; --author:#4a4078; }      /* Lilac & Plum */
+  .g3.v4 { --l:#dceae0; --m:#c4dcc8; --rule:#6ea480; --mark:#3a6a4a; --title:#1c3a24; --ink:#243a28; --author:#3a5a40; }      /* Sea Glass */
+  .g3.v5 { --l:#f8eed2; --m:#f0e0a8; --rule:#b89844; --mark:#7a5818; --title:#3a2808; --ink:#4a3812; --author:#5a4818; }      /* Buttercream */
+
+  /* =========================================================== */
+  /* GROUP 4 — Sky & Slate family                               */
+  /* left-aligned modernist                                     */
+  /* =========================================================== */
+  .g4 { container-type: inline-size; background: var(--ground); color: var(--ink); padding: 9% 7%; justify-content: space-between; align-items: stretch; text-align: left; }
+  .g4::after { content: ""; position: absolute; left: 7%; right: 7%; top: 22%; height: 1px; background: var(--rule); }
+  .g4 .author-block { font-family: 'Cinzel', serif; font-size: 5.2cqw; line-height: 1.15; letter-spacing: 0.14em; color: var(--author); text-transform: uppercase; }
+  .g4 .title-block { flex: 1; display: flex; align-items: center; }
+  .g4 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 17cqw; line-height: 0.95; color: var(--title); }
+  .g4 .imprint { font-family: 'Inter', sans-serif; font-size: 3.8cqw; letter-spacing: 0.3em; color: var(--imp); text-transform: uppercase; }
+  .g4 .num { position: absolute; top: 7%; right: 8%; font-family: 'Cinzel', serif; font-size: 4.6cqw; letter-spacing: 0.2em; color: var(--num); }
+
+  .g4.v1 { --ground:#d6e2ea; --rule:#6a8aa2; --author:#335068; --title:#1a2a3a; --ink:#1a2a3a; --imp:#5a7a92; --num:#335068; }     /* Sky (original) */
+  .g4.v2 { --ground:#d8e8de; --rule:#6a9a82; --author:#2c5e48; --title:#1a3624; --ink:#1a3624; --imp:#5a8a70; --num:#2c5e48; }     /* Seafoam */
+  .g4.v3 { --ground:#e6e0e8; --rule:#9a8aae; --author:#5a4a72; --title:#2a1e3a; --ink:#2a1e3a; --imp:#7a6a90; --num:#5a4a72; }     /* Lavender */
+  .g4.v4 { --ground:#f4dccc; --rule:#c8884a; --author:#8a4818; --title:#4a2008; --ink:#4a2008; --imp:#a06834; --num:#8a4818; }     /* Peach */
+  .g4.v5 { --ground:#e4dccc; --rule:#9a8868; --author:#5a4a28; --title:#2a2008; --ink:#2a2008; --imp:#7a6a44; --num:#5a4a28; }     /* Stone */
+
+  /* =========================================================== */
+  /* GROUP 6 — Pale Gold & Black Serif family                   */
+  /* (LIGHTER per Jae feedback: drop the heavy gold band tones) */
+  /* =========================================================== */
+  .g6 { container-type: inline-size; background: var(--ground); color: var(--ink); padding: 8% 7%; align-items: center; text-align: center; justify-content: space-between; }
+  .g6 .pub { font-family: 'Cinzel', serif; font-size: 4cqw; letter-spacing: 0.32em; color: var(--accent); padding-top: 3%; }
+  .g6 .frame { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 5%; align-items: center; padding: 0 2%; }
+  .g6 .a { font-family: 'Cinzel', serif; font-size: 5cqw; letter-spacing: 0.22em; color: var(--author); }
+  .g6 .divider { width: 14%; height: 1px; background: var(--rule); margin: 1% 0; }
+  .g6 .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 14cqw; line-height: 0.96; color: var(--title); padding: 0 2%; }
+  .g6 .orn { color: var(--rule); font-size: 9cqw; margin-top: 2%; }
+  .g6 .year { font-family: 'Cinzel', serif; font-size: 4cqw; letter-spacing: 0.3em; color: var(--accent); padding-bottom: 3%; }
+
+  /* Lighter than the original. Accent goes champagne / muted-rose / pale-sage /
+     dove-grey / soft-amber — never the saturated #8a6a14 of v0. Title stays a deep
+     serif ink but the FRAMING tones (pub, year, divider) all read pale. */
+  .g6.v1 { --ground:#faf3df; --rule:#d8b860; --accent:#a48634; --author:#7a6418; --title:#1a1a14; --ink:#1a1a14; }    /* Champagne (lightened) */
+  .g6.v2 { --ground:#f8ece4; --rule:#cc9678; --accent:#a06850; --author:#7c4c34; --title:#2a1810; --ink:#2a1810; }    /* Muted Rose */
+  .g6.v3 { --ground:#eef2e2; --rule:#9ab06c; --accent:#6a8038; --author:#4e6620; --title:#1c2810; --ink:#1c2810; }    /* Pale Sage */
+  .g6.v4 { --ground:#ededea; --rule:#a8a094; --accent:#7a7268; --author:#5a5248; --title:#1a1a18; --ink:#1a1a18; }    /* Dove Grey */
+  .g6.v5 { --ground:#fbecd0; --rule:#e0a868; --accent:#a06c1c; --author:#7a4e18; --title:#2a1808; --ink:#2a1808; }    /* Soft Amber */
+
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="kicker">Lodestar Editions · color variations</p>
+  <h1 class="page-title">Five variations each, five families</h1>
+  <p class="lede">
+    Designs 1, 2, 3, 4, and 6 from the <a href="index.html">first set</a>, each spun into
+    five color variants. Design 6 has been lightened across the board — the original
+    gold band read too dark; these substitute champagne, muted rose, pale sage, dove
+    grey, and soft amber as accent palettes. Tell me which families and which numbers
+    you want to keep; I'll roll the winners across the full Lodestar catalog.
+  </p>
+
+  <!-- ============================================================ -->
+  <!-- GROUP 1 — Ivory & Botanical -->
+  <!-- ============================================================ -->
+  <hr class="rule">
+  <div class="section-head"><h2>1 · Ivory &amp; Botanical</h2><span class="sub">Inner double-rule frame, italic serif title, Cinzel small-caps.</span></div>
+  <div class="row">
+
+    <div class="card"><div class="cover g1 v1">
+      <div class="top-tag">LODESTAR EDITIONS</div>
+      <div class="t">Pride<br>and<br>Prejudice</div>
+      <div class="orn">✤</div>
+      <div class="a">Jane Austen</div>
+    </div><div class="cap"><b>1a · Ivory &amp; Gold</b>The original.<span class="swatch"><span style="background:#faf4e6"></span><span style="background:#f1e8d2"></span><span style="background:#b8902c"></span></span></div></div>
+
+    <div class="card"><div class="cover g1 v2">
+      <div class="top-tag">LODESTAR EDITIONS</div>
+      <div class="t">Tess<br>of the<br>d'Urbervilles</div>
+      <div class="orn">✤</div>
+      <div class="a">Thomas Hardy</div>
+    </div><div class="cap"><b>1b · Blush &amp; Copper</b>Warmer; English-rose tone.<span class="swatch"><span style="background:#fbe9e2"></span><span style="background:#f4d0c4"></span><span style="background:#a8543c"></span></span></div></div>
+
+    <div class="card"><div class="cover g1 v3">
+      <div class="top-tag">LODESTAR EDITIONS</div>
+      <div class="t">Howards<br>End</div>
+      <div class="orn">✤</div>
+      <div class="a">E. M. Forster</div>
+    </div><div class="cap"><b>1c · Sage &amp; Olive</b>Country-house green.<span class="swatch"><span style="background:#eef0e0"></span><span style="background:#dfe2cc"></span><span style="background:#5a7a3c"></span></span></div></div>
+
+    <div class="card"><div class="cover g1 v4">
+      <div class="top-tag">LODESTAR EDITIONS</div>
+      <div class="t">Mrs<br>Dalloway</div>
+      <div class="orn">✤</div>
+      <div class="a">Virginia Woolf</div>
+    </div><div class="cap"><b>1d · Sky &amp; Slate</b>Cool, modernist.<span class="swatch"><span style="background:#e8f0f4"></span><span style="background:#cfe0e8"></span><span style="background:#3c6a82"></span></span></div></div>
+
+    <div class="card"><div class="cover g1 v5">
+      <div class="top-tag">LODESTAR EDITIONS</div>
+      <div class="t">My<br>Ántonia</div>
+      <div class="orn">✤</div>
+      <div class="a">Willa Cather</div>
+    </div><div class="cap"><b>1e · Wheat &amp; Amber</b>Prairie warmth, deeper gold.<span class="swatch"><span style="background:#fdf6e6"></span><span style="background:#f4e4c4"></span><span style="background:#a06a14"></span></span></div></div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- GROUP 2 — Sage & Cream -->
+  <!-- ============================================================ -->
+  <hr class="rule">
+  <div class="section-head"><h2>2 · Sage &amp; Cream</h2><span class="sub">Hairline rules above and below the title block.</span></div>
+  <div class="row">
+
+    <div class="card"><div class="cover g2 v1">
+      <div class="header">LODESTAR · NO. 21</div>
+      <div class="frame">
+        <div class="orn">❦</div>
+        <div class="t">Howards<br>End</div>
+        <div class="a">E. M. Forster</div>
+      </div>
+      <div class="footer">A NEW EDITION · 1910</div>
+    </div><div class="cap"><b>2a · Sage</b>The original.<span class="swatch"><span style="background:#e8e9d8"></span><span style="background:#6a7858"></span></span></div></div>
+
+    <div class="card"><div class="cover g2 v2">
+      <div class="header">LODESTAR · NO. 22</div>
+      <div class="frame">
+        <div class="orn">❦</div>
+        <div class="t">Madame<br>Bovary</div>
+        <div class="a">Gustave Flaubert</div>
+      </div>
+      <div class="footer">A NEW EDITION · 1856</div>
+    </div><div class="cap"><b>2b · Dusty Rose</b>Continental, romantic.<span class="swatch"><span style="background:#f4e2d8"></span><span style="background:#a06658"></span></span></div></div>
+
+    <div class="card"><div class="cover g2 v3">
+      <div class="header">LODESTAR · NO. 23</div>
+      <div class="frame">
+        <div class="orn">❦</div>
+        <div class="t">My<br>Ántonia</div>
+        <div class="a">Willa Cather</div>
+      </div>
+      <div class="footer">A NEW EDITION · 1918</div>
+    </div><div class="cap"><b>2c · Wheat</b>Mellow honey, prairie.<span class="swatch"><span style="background:#f6ecd2"></span><span style="background:#8a6a24"></span></span></div></div>
+
+    <div class="card"><div class="cover g2 v4">
+      <div class="header">LODESTAR · NO. 24</div>
+      <div class="frame">
+        <div class="orn">❦</div>
+        <div class="t">Mrs<br>Dalloway</div>
+        <div class="a">Virginia Woolf</div>
+      </div>
+      <div class="footer">A NEW EDITION · 1925</div>
+    </div><div class="cap"><b>2d · Sky</b>Pale Bloomsbury.<span class="swatch"><span style="background:#dde6ec"></span><span style="background:#386a86"></span></span></div></div>
+
+    <div class="card"><div class="cover g2 v5">
+      <div class="header">LODESTAR · NO. 25</div>
+      <div class="frame">
+        <div class="orn">❦</div>
+        <div class="t">The Age<br>of Innocence</div>
+        <div class="a">Edith Wharton</div>
+      </div>
+      <div class="footer">A NEW EDITION · 1920</div>
+    </div><div class="cap"><b>2e · Cream &amp; Honey</b>Warm, gilt-edge.<span class="swatch"><span style="background:#f4e8da"></span><span style="background:#a06814"></span></span></div></div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- GROUP 3 — Dusty Rose & Gold -->
+  <!-- ============================================================ -->
+  <hr class="rule">
+  <div class="section-head"><h2>3 · Dusty Rose &amp; Gold</h2><span class="sub">Double-rule top &amp; bottom; centered italic serif.</span></div>
+  <div class="row">
+
+    <div class="card"><div class="cover g3 v1">
+      <div class="mark">LODESTAR EDITIONS</div>
+      <div class="t">Tess<br>of the<br>d'Urbervilles</div>
+      <div class="orn">✦</div>
+      <div class="a">Thomas Hardy</div>
+    </div><div class="cap"><b>3a · Rose &amp; Gold</b>The original.<span class="swatch"><span style="background:#f0d8d2"></span><span style="background:#e8c8c0"></span><span style="background:#b88a5c"></span></span></div></div>
+
+    <div class="card"><div class="cover g3 v2">
+      <div class="mark">LODESTAR EDITIONS</div>
+      <div class="t">Madame<br>Bovary</div>
+      <div class="orn">✦</div>
+      <div class="a">Gustave Flaubert</div>
+    </div><div class="cap"><b>3b · Coral &amp; Copper</b>Warmer, more dramatic.<span class="swatch"><span style="background:#fbe2d4"></span><span style="background:#f4c8b4"></span><span style="background:#c8784a"></span></span></div></div>
+
+    <div class="card"><div class="cover g3 v3">
+      <div class="mark">LODESTAR EDITIONS</div>
+      <div class="t">Mrs<br>Dalloway</div>
+      <div class="orn">✦</div>
+      <div class="a">Virginia Woolf</div>
+    </div><div class="cap"><b>3c · Lilac &amp; Plum</b>Bloomsbury / aesthetic.<span class="swatch"><span style="background:#e8e4f0"></span><span style="background:#d8d0e6"></span><span style="background:#9890b8"></span></span></div></div>
+
+    <div class="card"><div class="cover g3 v4">
+      <div class="mark">LODESTAR EDITIONS</div>
+      <div class="t">Howards<br>End</div>
+      <div class="orn">✦</div>
+      <div class="a">E. M. Forster</div>
+    </div><div class="cap"><b>3d · Sea Glass</b>Coastal, Edwardian.<span class="swatch"><span style="background:#dceae0"></span><span style="background:#c4dcc8"></span><span style="background:#6ea480"></span></span></div></div>
+
+    <div class="card"><div class="cover g3 v5">
+      <div class="mark">LODESTAR EDITIONS</div>
+      <div class="t">Emma</div>
+      <div class="orn">✦</div>
+      <div class="a">Jane Austen</div>
+    </div><div class="cap"><b>3e · Buttercream</b>Soft yellow, late Georgian.<span class="swatch"><span style="background:#f8eed2"></span><span style="background:#f0e0a8"></span><span style="background:#b89844"></span></span></div></div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- GROUP 4 — Sky & Slate -->
+  <!-- ============================================================ -->
+  <hr class="rule">
+  <div class="section-head"><h2>4 · Sky &amp; Slate</h2><span class="sub">Left-aligned modernist; author up top, big serif title, Roman volume number.</span></div>
+  <div class="row">
+
+    <div class="card"><div class="cover g4 v1">
+      <div class="num">XI</div>
+      <div class="author-block">F. Scott<br>Fitzgerald</div>
+      <div class="title-block"><div class="t">The<br>Great<br>Gatsby</div></div>
+      <div class="imprint">Lodestar Editions · 1925</div>
+    </div><div class="cap"><b>4a · Sky</b>The original.<span class="swatch"><span style="background:#d6e2ea"></span><span style="background:#335068"></span></span></div></div>
+
+    <div class="card"><div class="cover g4 v2">
+      <div class="num">XII</div>
+      <div class="author-block">E. M.<br>Forster</div>
+      <div class="title-block"><div class="t">Howards<br>End</div></div>
+      <div class="imprint">Lodestar Editions · 1910</div>
+    </div><div class="cap"><b>4b · Seafoam</b>Cooler, greener.<span class="swatch"><span style="background:#d8e8de"></span><span style="background:#2c5e48"></span></span></div></div>
+
+    <div class="card"><div class="cover g4 v3">
+      <div class="num">XIII</div>
+      <div class="author-block">Virginia<br>Woolf</div>
+      <div class="title-block"><div class="t">Mrs<br>Dalloway</div></div>
+      <div class="imprint">Lodestar Editions · 1925</div>
+    </div><div class="cap"><b>4c · Lavender</b>Pale Bloomsbury violet.<span class="swatch"><span style="background:#e6e0e8"></span><span style="background:#5a4a72"></span></span></div></div>
+
+    <div class="card"><div class="cover g4 v4">
+      <div class="num">XIV</div>
+      <div class="author-block">Willa<br>Cather</div>
+      <div class="title-block"><div class="t">My<br>Ántonia</div></div>
+      <div class="imprint">Lodestar Editions · 1918</div>
+    </div><div class="cap"><b>4d · Peach</b>Warm; sunset prairie.<span class="swatch"><span style="background:#f4dccc"></span><span style="background:#8a4818"></span></span></div></div>
+
+    <div class="card"><div class="cover g4 v5">
+      <div class="num">XV</div>
+      <div class="author-block">Edith<br>Wharton</div>
+      <div class="title-block"><div class="t">The Age<br>of Innocence</div></div>
+      <div class="imprint">Lodestar Editions · 1920</div>
+    </div><div class="cap"><b>4e · Stone</b>Neutral; quietest.<span class="swatch"><span style="background:#e4dccc"></span><span style="background:#5a4a28"></span></span></div></div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- GROUP 6 — Pale Gold & Black Serif (LIGHTENED) -->
+  <!-- ============================================================ -->
+  <hr class="rule">
+  <div class="section-head"><h2>6 · Pale Gold &amp; Black Serif</h2><span class="sub">Lightened per your note — accent tones now read pale, not heavy.</span></div>
+  <div class="row">
+
+    <div class="card"><div class="cover g6 v1">
+      <div class="pub">LODESTAR EDITIONS</div>
+      <div class="frame">
+        <div class="a">VIRGINIA WOOLF</div>
+        <div class="divider"></div>
+        <div class="t">Mrs<br>Dalloway</div>
+        <div class="orn">✧</div>
+      </div>
+      <div class="year">MCMXXV</div>
+    </div><div class="cap"><b>6a · Champagne</b>Lighter ground, soft gold rule.<span class="swatch"><span style="background:#faf3df"></span><span style="background:#d8b860"></span></span></div></div>
+
+    <div class="card"><div class="cover g6 v2">
+      <div class="pub">LODESTAR EDITIONS</div>
+      <div class="frame">
+        <div class="a">THOMAS HARDY</div>
+        <div class="divider"></div>
+        <div class="t">Jude<br>the Obscure</div>
+        <div class="orn">✧</div>
+      </div>
+      <div class="year">MDCCCXCV</div>
+    </div><div class="cap"><b>6b · Muted Rose</b>Warm, terracotta accent.<span class="swatch"><span style="background:#f8ece4"></span><span style="background:#cc9678"></span></span></div></div>
+
+    <div class="card"><div class="cover g6 v3">
+      <div class="pub">LODESTAR EDITIONS</div>
+      <div class="frame">
+        <div class="a">E. M. FORSTER</div>
+        <div class="divider"></div>
+        <div class="t">Howards<br>End</div>
+        <div class="orn">✧</div>
+      </div>
+      <div class="year">MCMX</div>
+    </div><div class="cap"><b>6c · Pale Sage</b>Cooler, herbal.<span class="swatch"><span style="background:#eef2e2"></span><span style="background:#9ab06c"></span></span></div></div>
+
+    <div class="card"><div class="cover g6 v4">
+      <div class="pub">LODESTAR EDITIONS</div>
+      <div class="frame">
+        <div class="a">HENRY JAMES</div>
+        <div class="divider"></div>
+        <div class="t">The Portrait<br>of a Lady</div>
+        <div class="orn">✧</div>
+      </div>
+      <div class="year">MDCCCLXXXI</div>
+    </div><div class="cap"><b>6d · Dove Grey</b>Neutral, museum-label.<span class="swatch"><span style="background:#ededea"></span><span style="background:#a8a094"></span></span></div></div>
+
+    <div class="card"><div class="cover g6 v5">
+      <div class="pub">LODESTAR EDITIONS</div>
+      <div class="frame">
+        <div class="a">WILLA CATHER</div>
+        <div class="divider"></div>
+        <div class="t">My<br>Ántonia</div>
+        <div class="orn">✧</div>
+      </div>
+      <div class="year">MCMXVIII</div>
+    </div><div class="cap"><b>6e · Soft Amber</b>Warmer pale gold, still light.<span class="swatch"><span style="background:#fbecd0"></span><span style="background:#e0a868"></span></span></div></div>
+
+  </div>
+
+  <hr class="rule">
+  <p class="lede" style="text-align:center; max-width:680px; margin: 30px auto 0;">
+    Tell me a winner per family (e.g. "1c, 2a, 3d, 4e, 6a") and I'll lock it.
+    Or pick the single best across all 25 and I'll spread it across the catalog.
+  </p>
+
+</div>
+</body>
+</html>

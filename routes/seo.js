@@ -82,7 +82,7 @@ router.get('/sitemap.xml', (req, res) => {
     '/wanderings/kinema',
     '/wanderings/airs',
     '/wanderings/diversions',
-    '/about', '/about/pricing', '/about/billing', '/about/terms',
+    '/about', '/about/pricing', '/about/billing', '/about/credits', '/about/terms',
     '/login',
   ]) {
     urls.push({ loc: BASE + u, lastmod: today, changefreq: 'weekly', priority: u === '/' ? '1.0' : '0.8' });

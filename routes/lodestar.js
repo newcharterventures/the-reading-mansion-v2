@@ -7,7 +7,24 @@ import { loadBookContent } from '../lib/books.js';
 
 const router = Router();
 
+// Cover renderer for Lodestar Editions.
+// Design 8 (Jae 2026-05-17, locked): PD painting fills the top of the cover,
+// title + author sit on a warm cream caption band beneath. Falls back to the
+// cloth+ornament look when no painting is assigned.
 function coverHtml(b, { large = false } = {}) {
+  if (b.painting) {
+    const p = b.painting;
+    const bg = p.bg_position || 'center';
+    return `
+<div class="book-cover book-cover-painting">
+  <div class="cover-img" style="background-image:url('${escapeHtml(p.url)}'); background-position:${escapeHtml(bg)};" aria-hidden="true"></div>
+  <div class="cover-band">
+    <div class="cover-author">${escapeHtml(b.author)}</div>
+    <div class="cover-title">${escapeHtml(b.title)}</div>
+  </div>
+</div>`;
+  }
+  // Fallback: legacy cloth + ornament.
   return `
 <div class="book-cover" style="background:${escapeHtml(b.cover.cloth)}; color:${escapeHtml(b.cover.text)};">
   <div class="ornament">${escapeHtml(b.cover.ornament || '✦')}</div>
@@ -24,7 +41,7 @@ function priceLabel(cents) {
 router.get('/', (req, res) => {
   const user = req.user || null;
 
-  const tiles = LODESTAR_BOOKS.map(b => `
+  const tileHtml = b => `
 <a class="book-tile" href="/mansion/lodestar/${escapeHtml(b.id)}">
   ${coverHtml(b)}
   <div class="book-meta">
@@ -32,21 +49,37 @@ router.get('/', (req, res) => {
     <div>${escapeHtml(b.author)} · ${b.year}</div>
     <div class="book-price">${priceLabel(b.price_cents)}</div>
   </div>
-</a>`).join('');
+</a>`;
+
+  const launch = LODESTAR_BOOKS.filter(b => b.collection === 'launch-20');
+  const guardian = LODESTAR_BOOKS.filter(b => b.collection === 'guardian-100');
+  const launchTiles = launch.map(tileHtml).join('');
+  const guardianTiles = guardian.map(tileHtml).join('');
+
+  const guardianSection = guardian.length > 0 ? `
+<hr class="section-rule" style="margin: 48px 0 28px;">
+<p class="kicker">New · from the Guardian 100</p>
+<h2 style="font-family: var(--serif-old); font-style: italic; font-weight: 400; font-size: 28px; margin: 4px 0 8px;">A second shelf</h2>
+<p style="font-family: var(--serif-text); color: var(--ink-2); max-width: 680px; margin: 0 0 24px;">Twenty-seven more titles, drawn from the Guardian's 100 Best Novels of All Time (2026). Sold individually at $0.99 — they are not part of the launch bundle.</p>
+<div class="book-grid">${guardianTiles}</div>
+` : '';
 
   const body = `
 <p class="kicker">The Bookshop</p>
 <h1 class="page-title">Lodestar</h1>
-<p class="page-subtitle">Twenty classics, newly bound, with introductions worth keeping.</p>
+<p class="page-subtitle">${launch.length} classics, newly bound, with introductions worth keeping — plus ${guardian.length} more from the Guardian 100.</p>
 
 <div class="lodestar-banner">
   <span>The text is in the public domain. You're paying for the introduction and the cover.</span>
-  <span><b>$0.99 each</b> · <a href="/mansion/lodestar/bundles" style="color:var(--accent)">5 for $3.99 · 10 for $6.99 · all 20 for $9.99</a></span>
+  <span><b>$0.99 each</b> · <a href="/mansion/lodestar/bundles" style="color:var(--accent)">5 for $3.99 · 10 for $6.99 · all ${launch.length} launch books for $9.99</a></span>
 </div>
 
+<p class="kicker" style="margin-top: 6px;">The launch ${launch.length}</p>
 <div class="book-grid">
-  ${tiles}
+  ${launchTiles}
 </div>
+
+${guardianSection}
 `;
 
   res.send(layout({ title: 'Lodestar', body, user, surface: 'lodestar' }));
@@ -56,7 +89,9 @@ router.get('/', (req, res) => {
 // IMPORTANT: must be registered before /:id so 'bundles' is not captured as a book slug.
 router.get('/bundles', (req, res) => {
   const user = req.user || null;
-  const tiles = LODESTAR_BOOKS.map(b => `
+  // Bundles operate on the launch-20 collection only.
+  const bundleBooks = LODESTAR_BOOKS.filter(b => b.collection === 'launch-20');
+  const tiles = bundleBooks.map(b => `
 <label class="bundle-tile" data-id="${escapeHtml(b.id)}">
   <input type="checkbox" name="book_ids" value="${escapeHtml(b.id)}">
   ${coverHtml(b)}
@@ -69,7 +104,7 @@ router.get('/bundles', (req, res) => {
   const body = `
 <p class="kicker"><a href="/mansion/lodestar" style="color:var(--ink-3)">← Lodestar</a></p>
 <h1 class="page-title">Bundles</h1>
-<p class="page-subtitle">Pick the books you want; we'll send them all in one charge.</p>
+<p class="page-subtitle">Pick from the launch ${bundleBooks.length}; we'll send them all in one charge.</p>
 
 <div class="bundle-bar" id="bundle-bar">
   <div class="bundle-bar-inner">
@@ -78,7 +113,7 @@ router.get('/bundles', (req, res) => {
     <div class="bundle-options">
       <button type="button" class="bundle-opt active" data-size="5">5 for $3.99</button>
       <button type="button" class="bundle-opt" data-size="10">10 for $6.99</button>
-      <button type="button" class="bundle-opt" data-size="all">All 20 for $9.99</button>
+      <button type="button" class="bundle-opt" data-size="all">All ${bundleBooks.length} for $9.99</button>
     </div>
     <form id="bundle-form" method="POST" action="/mansion/checkout/lodestar-bundle/5">
       <button class="btn btn-primary" type="submit" id="bundle-buy" disabled>Pick books to buy</button>
@@ -118,9 +153,9 @@ router.get('/bundles', (req, res) => {
     tiles.forEach(t => t.classList.toggle('selected', t.querySelector('input').checked));
     if (size === 'all') {
       // 'all' bundle: ignore checkboxes, no picking required
-      status.textContent = 'All 20 books selected';
+      status.textContent = 'All launch books selected';
       buy.disabled = false;
-      buy.textContent = 'Buy all 20 — $9.99';
+      buy.textContent = 'Buy the launch — $9.99';
       form.action = '/mansion/checkout/lodestar-bundle/all';
       need.textContent = 'all';
       return;

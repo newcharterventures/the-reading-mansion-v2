@@ -106,14 +106,30 @@ router.get('/', (req, res) => {
 
 // ──────── Marketing landing (unsigned visitors) ────────
 function marketingLanding(poem, featured) {
-  const featTiles = featured.map(b => `
+  const featTiles = featured.map(b => {
+    if (b.painting) {
+      const p = b.painting;
+      const bg = p.bg_position || 'center';
+      return `
+<a class="feat-tile" href="/mansion/lodestar/${escapeHtml(b.id)}">
+  <div class="feat-cover feat-cover-painting">
+    <div class="feat-img" style="background-image:url('${escapeHtml(p.url)}'); background-position:${escapeHtml(bg)};" aria-hidden="true"></div>
+    <div class="feat-band">
+      <div class="feat-author">${escapeHtml(b.author)}</div>
+      <div class="feat-title">${escapeHtml(b.title)}</div>
+    </div>
+  </div>
+</a>`;
+    }
+    return `
 <a class="feat-tile" href="/mansion/lodestar/${escapeHtml(b.id)}">
   <div class="feat-cover" style="background:${escapeHtml(b.cover.cloth)}; color:${escapeHtml(b.cover.text)};">
     <div class="feat-orn">${escapeHtml(b.cover.ornament || '✦')}</div>
     <div class="feat-title">${escapeHtml(b.title)}</div>
     <div class="feat-author">${escapeHtml(b.author)}</div>
   </div>
-</a>`).join('');
+</a>`;
+  }).join('');
 
   const todaysPoemFirstStanza = (poem.english_text || '').split('\n\n')[0] || '';
 

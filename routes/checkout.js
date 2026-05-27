@@ -62,7 +62,9 @@ router.post('/checkout/lodestar-bundle/:size', async (req, res, next) => {
     // 'all' just grabs every book in the catalog.
     let bookIds;
     if (size === 'all') {
-      bookIds = LODESTAR_BOOKS.map(b => b.id);
+      // The 'all' bundle is the launch-20 collection only — the Guardian-100
+      // additions are sold individually at $0.99 each.
+      bookIds = LODESTAR_BOOKS.filter(b => b.collection === 'launch-20').map(b => b.id);
     } else {
       const want = size === '5' ? 5 : 10;
       const raw = req.body?.book_ids;

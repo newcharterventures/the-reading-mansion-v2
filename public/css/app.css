@@ -712,3 +712,156 @@ a:hover { color: var(--accent); }
   font-style: italic;
   color: var(--ink-3);
 }
+
+/* ============================================================
+   Cover design 8 (painting + caption band), locked 2026-05-17
+   Used when a book has a painting assigned. Falls back to the
+   legacy cloth+ornament cover otherwise.
+   ============================================================ */
+
+.book-cover.book-cover-painting {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  padding: 0;
+  background: #1f1a14;
+  color: #4a2818;
+  text-align: center;
+  container-type: inline-size;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.book-cover.book-cover-painting::before,
+.book-cover.book-cover-painting::after { content: none !important; }
+.book-cover.book-cover-painting .cover-img {
+  display: block;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #1f1a14;
+}
+.book-cover.book-cover-painting .cover-band {
+  flex: 0 0 auto;
+}
+.book-cover.book-cover-painting .cover-band {
+  background: #f4e6c8;
+  color: #4a2818;
+  padding: 8% 7% 7%;
+  border-top: 2px solid #c8a064;
+}
+.book-cover.book-cover-painting .cover-band .cover-author {
+  font-family: var(--sans);
+  font-size: 4.8cqw;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a5e2a;
+  opacity: 1;
+  margin: 0 0 3%;
+}
+.book-cover.book-cover-painting .cover-band .cover-title {
+  font-family: var(--serif-old);
+  font-style: italic;
+  font-size: 12cqw;
+  line-height: 1.0;
+  color: #4a2818;
+  margin: 0;
+  letter-spacing: 0;
+}
+
+/* Featured tile (Today / marketing landing) variant */
+.feat-cover.feat-cover-painting {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  background: #1f1a14;
+  color: #4a2818;
+  border-radius: 1px;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 2/3;
+}
+.feat-cover.feat-cover-painting .feat-img {
+  display: block;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #1f1a14;
+}
+.feat-cover.feat-cover-painting .feat-band {
+  flex: 0 0 auto;
+}
+.feat-cover.feat-cover-painting .feat-band {
+  background: #f4e6c8;
+  padding: 8% 7% 7%;
+  border-top: 2px solid #c8a064;
+  text-align: center;
+}
+.feat-cover.feat-cover-painting .feat-author {
+  font-family: var(--sans);
+  font-size: 4.8cqw;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a5e2a;
+  margin: 0 0 3%;
+}
+.feat-cover.feat-cover-painting .feat-title {
+  font-family: var(--serif-old);
+  font-style: italic;
+  font-size: 12cqw;
+  line-height: 1.0;
+  color: #4a2818;
+  margin: 0;
+}
+
+/* Currently-reading rail variant on Holdings */
+.current-cover.current-cover-painting {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0;
+  background: #1f1a14;
+  border-radius: 1px;
+  overflow: hidden;
+  container-type: inline-size;
+  aspect-ratio: 2/3;
+}
+.current-cover.current-cover-painting .current-img {
+  display: block;
+  flex: 1 1 0%;
+  min-height: 0;
+  width: 100%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #1f1a14;
+}
+.current-cover.current-cover-painting .current-band {
+  flex: 0 0 auto;
+}
+.current-cover.current-cover-painting .current-band {
+  background: #f4e6c8;
+  padding: 8% 7% 7%;
+  border-top: 2px solid #c8a064;
+  text-align: center;
+}
+.current-cover.current-cover-painting .current-author {
+  font-family: var(--sans);
+  font-size: 4.8cqw;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #8a5e2a;
+  margin: 0 0 3%;
+}
+.current-cover.current-cover-painting .current-title {
+  font-family: var(--serif-old);
+  font-style: italic;
+  font-size: 12cqw;
+  line-height: 1.0;
+  color: #4a2818;
+  margin: 0;
+}

@@ -1,0 +1,290 @@
+{
+  "_meta": "Vision-audited PD painting library for Lodestar covers (design 8). All paintings PASS the seven-rule test in skills/paideia-covers/SKILL.md and are vision-confirmed bright/balanced/no-horror. Generated 2026-05-17.",
+
+  "paintings": {
+    "tissot-ball-shipboard": {
+      "title": "The Ball on Shipboard",
+      "painter": "James Tissot",
+      "year": "c. 1874",
+      "museum": "Tate Britain",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/James_Tissot_%281836-1902%29_-_The_Ball_on_Shipboard_-_N04892_-_National_Gallery.jpg",
+      "bg_position": "32% 22%"
+    },
+    "renoir-moulin-galette": {
+      "title": "Dance at Le Moulin de la Galette",
+      "painter": "Pierre-Auguste Renoir",
+      "year": "1876",
+      "museum": "Musée d'Orsay",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg/1280px-Pierre-Auguste_Renoir%2C_Le_Moulin_de_la_Galette.jpg",
+      "bg_position": "center 30%"
+    },
+    "renoir-luncheon-boating": {
+      "title": "Luncheon of the Boating Party",
+      "painter": "Pierre-Auguste Renoir",
+      "year": "1881",
+      "museum": "The Phillips Collection",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg/1280px-Pierre-Auguste_Renoir_-_Luncheon_of_the_Boating_Party_-_Google_Art_Project.jpg",
+      "bg_position": "center 30%"
+    },
+    "renoir-two-sisters": {
+      "title": "Two Sisters (On the Terrace)",
+      "painter": "Pierre-Auguste Renoir",
+      "year": "1881",
+      "museum": "Art Institute of Chicago",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Pierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_Google_Art_Project.jpg/1280px-Pierre-Auguste_Renoir_-_Two_Sisters_%28On_the_Terrace%29_-_Google_Art_Project.jpg",
+      "bg_position": "center 30%"
+    },
+    "renoir-watering-can": {
+      "title": "A Girl with a Watering Can",
+      "painter": "Pierre-Auguste Renoir",
+      "year": "1876",
+      "museum": "National Gallery of Art, Washington",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Auguste_Renoir_-_A_Girl_with_a_Watering_Can_-_Google_Art_Project.jpg/1280px-Auguste_Renoir_-_A_Girl_with_a_Watering_Can_-_Google_Art_Project.jpg",
+      "bg_position": "center 30%"
+    },
+    "monet-women-garden": {
+      "title": "Women in the Garden",
+      "painter": "Claude Monet",
+      "year": "1866",
+      "museum": "Musée d'Orsay",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Claude_Monet_024.jpg/1280px-Claude_Monet_024.jpg",
+      "bg_position": "center 30%"
+    },
+    "hassam-celia-garden": {
+      "title": "Celia Thaxter's Garden, Appledore, Isles of Shoals",
+      "painter": "Childe Hassam",
+      "year": "1890",
+      "museum": "Metropolitan Museum of Art",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Hassam_-_celia-thaxter-s-garden-appledore-isles-of-shoals.jpg",
+      "bg_position": "center 35%"
+    },
+    "hassam-geraniums": {
+      "title": "Geraniums",
+      "painter": "Childe Hassam",
+      "year": "1888-89",
+      "museum": "Hood Museum of Art",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Childe_Hassam%2C_Geraniums.jpg",
+      "bg_position": "center 35%"
+    },
+    "hassam-poppies": {
+      "title": "Poppies, Isles of Shoals",
+      "painter": "Childe Hassam",
+      "year": "1891",
+      "museum": "National Gallery of Art, Washington",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Childe_Hassam%2C_Poppies%2C_Isles_of_Shoals%2C_1891.jpg/1280px-Childe_Hassam%2C_Poppies%2C_Isles_of_Shoals%2C_1891.jpg",
+      "bg_position": "center 38%"
+    },
+    "hassam-flag-day": {
+      "title": "Allies Day, May 1917",
+      "painter": "Childe Hassam",
+      "year": "1917",
+      "museum": "National Gallery of Art, Washington",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Childe_Hassam_-_Allies_Day.jpg/1280px-Childe_Hassam_-_Allies_Day.jpg",
+      "bg_position": "center 30%"
+    },
+    "sorolla-walk-beach": {
+      "title": "Strolling along the Seashore",
+      "painter": "Joaquín Sorolla y Bastida",
+      "year": "1909",
+      "museum": "Museo Sorolla",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Joaquin_Sorolla_Walk_on_the_Beach.jpg",
+      "bg_position": "center 32%"
+    },
+    "sargent-vickers-garden": {
+      "title": "Garden Study of the Vickers Children",
+      "painter": "John Singer Sargent",
+      "year": "1884",
+      "museum": "Flint Institute of Arts",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Garden_Study_of_the_Vickers_Children.jpg",
+      "bg_position": "center 30%"
+    },
+    "sargent-lady-agnew": {
+      "title": "Lady Agnew of Lochnaw",
+      "painter": "John Singer Sargent",
+      "year": "1893",
+      "museum": "Scottish National Gallery",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw.jpg/1280px-John_Singer_Sargent_-_Lady_Agnew_of_Lochnaw.jpg",
+      "bg_position": "center 22%"
+    },
+    "alma-tadema-reading-homer": {
+      "title": "A Reading from Homer",
+      "painter": "Lawrence Alma-Tadema",
+      "year": "1885",
+      "museum": "Philadelphia Museum of Art",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Sir_Lawrence_Alma-Tadema%2C_English_%28born_Netherlands%29_-_A_Reading_from_Homer_-_Google_Art_Project.jpg/1280px-Sir_Lawrence_Alma-Tadema%2C_English_%28born_Netherlands%29_-_A_Reading_from_Homer_-_Google_Art_Project.jpg",
+      "bg_position": "center 30%"
+    },
+    "alma-tadema-spring": {
+      "title": "Spring",
+      "painter": "Lawrence Alma-Tadema",
+      "year": "1894",
+      "museum": "J. Paul Getty Museum",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Lawrence_Alma-Tadema_-_Spring.jpg/1280px-Lawrence_Alma-Tadema_-_Spring.jpg",
+      "bg_position": "center 20%"
+    },
+    "tissot-too-early": {
+      "title": "Too Early",
+      "painter": "James Tissot",
+      "year": "1873",
+      "museum": "Guildhall Art Gallery",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/be/James_Tissot_-_Too_Early.jpg",
+      "bg_position": "center 30%"
+    },
+    "tissot-conservatory": {
+      "title": "In the Conservatory (Rivals)",
+      "painter": "James Tissot",
+      "year": "c. 1875-78",
+      "museum": "Private collection",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/In_the_conservatory%2C_by_James_Tissot.jpg/1280px-In_the_conservatory%2C_by_James_Tissot.jpg",
+      "bg_position": "center 30%"
+    },
+    "caillebotte-rainy": {
+      "title": "Paris Street; Rainy Day",
+      "painter": "Gustave Caillebotte",
+      "year": "1877",
+      "museum": "Art Institute of Chicago",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg/1280px-Gustave_Caillebotte_-_Paris_Street%3B_Rainy_Day_-_Google_Art_Project.jpg",
+      "bg_position": "center 35%"
+    },
+    "hunt-hireling-shepherd": {
+      "title": "The Hireling Shepherd",
+      "painter": "William Holman Hunt",
+      "year": "1851",
+      "museum": "Manchester Art Gallery",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/46/William_Holman_Hunt_-_The_Hireling_Shepherd.jpg",
+      "bg_position": "center 35%"
+    },
+    "gainsborough-andrews": {
+      "title": "Mr and Mrs Andrews",
+      "painter": "Thomas Gainsborough",
+      "year": "c. 1750",
+      "museum": "National Gallery, London",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Thomas_Gainsborough_-_Mr_and_Mrs_Andrews.jpg/1280px-Thomas_Gainsborough_-_Mr_and_Mrs_Andrews.jpg",
+      "bg_position": "center 35%"
+    },
+    "levitan-golden-autumn": {
+      "title": "Golden Autumn",
+      "painter": "Isaac Levitan",
+      "year": "1895",
+      "museum": "Tretyakov Gallery",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Levitan_Zolotaya_Osen.jpg/1280px-Levitan_Zolotaya_Osen.jpg",
+      "bg_position": "center 40%"
+    },
+    "kustodiev-maslenitsa": {
+      "title": "Maslenitsa (Shrovetide)",
+      "painter": "Boris Kustodiev",
+      "year": "1916",
+      "museum": "State Russian Museum",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Maslenitsa_kustodiev.jpg/1280px-Maslenitsa_kustodiev.jpg",
+      "bg_position": "center 38%"
+    },
+    "pissarro-hyde-park": {
+      "title": "Hyde Park, London",
+      "painter": "Camille Pissarro",
+      "year": "c. 1890",
+      "museum": "Various",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Pissarro_Hyde_Park.jpg",
+      "bg_position": "center 38%"
+    },
+    "frith-ramsgate": {
+      "title": "Ramsgate Sands (Life at the Seaside)",
+      "painter": "William Powell Frith",
+      "year": "1854",
+      "museum": "Royal Collection",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Ramsgate_Sands.jpg/1280px-Ramsgate_Sands.jpg",
+      "bg_position": "center 30%"
+    },
+    "clausen-mowers": {
+      "title": "The Mowers",
+      "painter": "Sir George Clausen",
+      "year": "1885",
+      "museum": "Usher Gallery",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/George_Clausen%2C_1885_-_The_Mowers.jpeg",
+      "bg_position": "center 38%"
+    },
+    "cassatt-children-beach": {
+      "title": "Children Playing on the Beach",
+      "painter": "Mary Cassatt",
+      "year": "1884",
+      "museum": "National Gallery of Art, Washington",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Cassatt_Mary_Children_on_the_Beach_1884.jpg",
+      "bg_position": "center 35%"
+    },
+    "prendergast-may-day": {
+      "title": "May Day, Central Park",
+      "painter": "Maurice Prendergast",
+      "year": "1901",
+      "museum": "Whitney Museum of American Art",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Prendergast_Maurice_May_Day_Central_Park_1901.jpg",
+      "bg_position": "center 30%"
+    },
+    "rousseau-exotic": {
+      "title": "Exotic Landscape",
+      "painter": "Henri Rousseau",
+      "year": "1910",
+      "museum": "Norton Simon Museum",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Henri_Rousseau_-_Exotic_Landscape.jpg",
+      "bg_position": "center 30%"
+    },
+    "homer-wall-nassau": {
+      "title": "A Wall, Nassau",
+      "painter": "Winslow Homer",
+      "year": "1898",
+      "museum": "Metropolitan Museum of Art",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Winslow_Homer_-_A_Wall%2C_Nassau.jpg/1280px-Winslow_Homer_-_A_Wall%2C_Nassau.jpg",
+      "bg_position": "center 38%"
+    }
+  },
+
+  "_assignment_notes": "Each Lodestar book is assigned the best subject-matching painting from the library above. Books with dark subjects (Dracula, Frankenstein, Heart of Darkness, etc.) get a painting that evokes the SETTING in bright daylight rather than the menace.",
+
+  "assignments": {
+    "wuthering-heights":              "hunt-hireling-shepherd",
+    "pride-and-prejudice":            "gainsborough-andrews",
+    "jane-eyre":                      "sargent-lady-agnew",
+    "great-expectations":             "frith-ramsgate",
+    "frankenstein":                   "alma-tadema-spring",
+    "dracula":                        "hassam-poppies",
+    "the-picture-of-dorian-gray":     "tissot-conservatory",
+    "heart-of-darkness":              "rousseau-exotic",
+    "dr-jekyll-and-mr-hyde":          "caillebotte-rainy",
+    "moby-dick":                      "homer-wall-nassau",
+    "the-adventures-of-sherlock-holmes": "pissarro-hyde-park",
+    "a-tale-of-two-cities":           "caillebotte-rainy",
+    "the-importance-of-being-earnest": "renoir-luncheon-boating",
+    "sense-and-sensibility":          "renoir-two-sisters",
+    "tess-of-the-durbervilles":       "clausen-mowers",
+    "treasure-island":                "homer-wall-nassau",
+    "the-war-of-the-worlds":          "pissarro-hyde-park",
+    "the-turn-of-the-screw":          "cassatt-children-beach",
+    "middlemarch":                    "hunt-hireling-shepherd",
+    "the-scarlet-letter":             "hassam-poppies",
+    "emma":                           "renoir-watering-can",
+    "mansfield-park":                 "sargent-vickers-garden",
+    "persuasion":                     "hassam-celia-garden",
+    "vanity-fair":                    "tissot-ball-shipboard",
+    "david-copperfield":              "frith-ramsgate",
+    "bleak-house":                    "caillebotte-rainy",
+    "our-mutual-friend":              "pissarro-hyde-park",
+    "madame-bovary":                  "tissot-too-early",
+    "anna-karenina":                  "tissot-ball-shipboard",
+    "war-and-peace":                  "levitan-golden-autumn",
+    "crime-and-punishment":           "kustodiev-maslenitsa",
+    "the-brothers-karamazov":         "levitan-golden-autumn",
+    "don-quixote":                    "sorolla-walk-beach",
+    "the-portrait-of-a-lady":         "sargent-lady-agnew",
+    "the-golden-bowl":                "alma-tadema-reading-homer",
+    "jude-the-obscure":               "clausen-mowers",
+    "the-return-of-the-native":       "clausen-mowers",
+    "howards-end":                    "sargent-vickers-garden",
+    "the-good-soldier":               "hassam-geraniums",
+    "the-rainbow":                    "monet-women-garden",
+    "my-antonia":                     "hassam-poppies",
+    "the-age-of-innocence":           "renoir-moulin-galette",
+    "jacobs-room":                    "renoir-luncheon-boating",
+    "ulysses":                        "prendergast-may-day",
+    "mrs-dalloway":                   "pissarro-hyde-park",
+    "tristram-shandy":                "gainsborough-andrews",
+    "the-great-gatsby":               "hassam-flag-day"
+  }
+}

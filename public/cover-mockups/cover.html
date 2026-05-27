@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lodestar Cover Mockup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f8f5ee; color: #2b2620; font-family: 'EB Garamond', Georgia, serif; min-height: 100%; }
+  .page { max-width: 980px; margin: 0 auto; padding: 40px 24px 80px; }
+  .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+  .top a { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a7e6c; text-decoration: none; }
+  .top a:hover { color: #2c2620; }
+  .nav { display: flex; gap: 14px; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 26px; }
+  .label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #6a6052; }
+  .title { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: 28px; color: #1f1a14; margin: 0; }
+  .note { font-family: 'EB Garamond', serif; font-size: 16px; color: #5b5240; max-width: 560px; text-align: center; line-height: 1.5; margin: 0; }
+
+  /* Cover is much larger here */
+  .cover-stage {
+    width: min(420px, 100%);
+    aspect-ratio: 2 / 3;
+    margin: 20px auto;
+    position: relative;
+  }
+  .cover {
+    position: absolute; inset: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6) inset,
+      0 0 0 1px rgba(0,0,0,0.04),
+      0 24px 60px -28px rgba(40,30,20,0.40),
+      0 8px 16px -10px rgba(40,30,20,0.22);
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ====== styles below: identical to index.html so single source of truth ====== */
+
+  .cover.c1 {
+    background: linear-gradient(180deg, #faf4e6 0%, #f1e8d2 100%);
+    color: #5a3a1c; padding: 48px 36px 44px;
+    border: 1px solid #e3d6b6;
+    align-items: center; justify-content: space-between;
+  }
+  .cover.c1::before { content: ""; position: absolute; inset: 20px; border: 1px solid #d8c89c; pointer-events: none; }
+  .cover.c1 .top-tag { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.32em; color: #9a7a3c; margin-top: 12px; }
+  .cover.c1 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 56px; line-height: 1.0; text-align: center; color: #4a2a0c; margin: auto 0; }
+  .cover.c1 .orn { font-size: 38px; color: #b8902c; margin: 14px 0; }
+  .cover.c1 .a { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 0.22em; color: #7a5a1c; text-transform: uppercase; }
+
+  .cover.c2 {
+    background: #e8e9d8; color: #2c3a24;
+    padding: 56px 36px; align-items: center; text-align: center; justify-content: space-between;
+  }
+  .cover.c2 .header { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.35em; color: #6a7858; padding-top: 12px; }
+  .cover.c2 .frame { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 22px; border-top: 1px solid #aebb96; border-bottom: 1px solid #aebb96; margin: 28px 0; padding: 26px 0; width: 100%; }
+  .cover.c2 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 56px; line-height: 0.98; color: #243018; }
+  .cover.c2 .orn { font-size: 32px; color: #6a7858; }
+  .cover.c2 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 22px; color: #4c5a3a; }
+  .cover.c2 .footer { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.28em; color: #6a7858; padding-bottom: 8px; }
+
+  .cover.c3 {
+    background: linear-gradient(160deg, #f0d8d2 0%, #e8c8c0 50%, #f0d8d2 100%);
+    color: #5a2828; padding: 50px 38px;
+    align-items: center; text-align: center;
+    border-top: 6px double #b88a5c; border-bottom: 6px double #b88a5c;
+  }
+  .cover.c3 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 58px; line-height: 1.0; color: #4a1a1a; margin-top: 96px; }
+  .cover.c3 .orn { font-size: 48px; color: #b88a5c; margin: 26px 0 30px; line-height: 1; }
+  .cover.c3 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 24px; color: #6a3a30; }
+  .cover.c3 .mark { position: absolute; top: 36px; left: 0; right: 0; text-align: center; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.4em; color: #8a4a3a; }
+
+  .cover.c4 {
+    background: #d6e2ea; color: #1a2a3a;
+    padding: 54px 36px; justify-content: space-between; align-items: stretch; text-align: left;
+  }
+  .cover.c4::after { content: ""; position: absolute; left: 36px; right: 36px; top: 100px; height: 1px; background: #6a8aa2; }
+  .cover.c4 .author-block { font-family: 'Cinzel', serif; font-size: 17px; letter-spacing: 0.16em; color: #335068; text-transform: uppercase; }
+  .cover.c4 .title-block { flex: 1; display: flex; align-items: center; }
+  .cover.c4 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 68px; line-height: 0.95; color: #1a2a3a; }
+  .cover.c4 .imprint { font-family: 'Inter', sans-serif; font-size: 13px; letter-spacing: 0.3em; color: #5a7a92; text-transform: uppercase; }
+  .cover.c4 .num { position: absolute; top: 38px; right: 38px; font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 0.2em; color: #335068; }
+
+  .cover.c5 {
+    background: #efe4cd; color: #6a3a1a;
+    padding: 48px 38px; align-items: center; text-align: center;
+  }
+  .cover.c5 .stripe { position: absolute; top: 0; left: 0; right: 0; height: 100px; background: #c8784a; display: flex; align-items: center; justify-content: center; color: #fdf7e4; font-family: 'Cinzel', serif; font-size: 15px; letter-spacing: 0.28em; }
+  .cover.c5 .content { margin-top: 150px; display: flex; flex-direction: column; align-items: center; gap: 28px; flex: 1; justify-content: center; }
+  .cover.c5 .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 56px; line-height: 1.0; color: #5a2c14; }
+  .cover.c5 .orn { font-size: 38px; color: #c8784a; }
+  .cover.c5 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 24px; color: #8a5234; }
+
+  .cover.c6 {
+    background: #f6efd8; color: #1a1a14;
+    padding: 52px 38px; align-items: center; text-align: center; justify-content: space-between;
+  }
+  .cover.c6 .pub { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.32em; color: #8a6a14; padding-top: 16px; }
+  .cover.c6 .frame { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 24px; align-items: center; padding: 0 10px; }
+  .cover.c6 .a { font-family: 'Cinzel', serif; font-size: 18px; letter-spacing: 0.22em; color: #5a4a18; }
+  .cover.c6 .divider { width: 68px; height: 1px; background: #c2a634; margin: 6px 0; }
+  .cover.c6 .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 60px; line-height: 0.95; color: #1a1a14; padding: 0 4px; }
+  .cover.c6 .orn { color: #c2a634; font-size: 34px; margin-top: 10px; }
+  .cover.c6 .year { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.3em; color: #8a6a14; padding-bottom: 10px; }
+
+  .cover.c7 {
+    background: #fbfaf5; color: #2c2620;
+    padding: 60px 38px; align-items: center; text-align: center;
+    border: 1px solid #ebe2cc;
+  }
+  .cover.c7::before { content: ""; position: absolute; top: 36px; bottom: 36px; left: 36px; right: 36px; border: 1px solid #e3d6b6; pointer-events: none; }
+  .cover.c7 .orn-large { font-size: 120px; color: #c8a850; line-height: 1; margin-top: 100px; margin-bottom: 50px; font-family: serif; }
+  .cover.c7 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 48px; line-height: 1.05; color: #2c2620; padding: 0 8px; }
+  .cover.c7 .a { font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 0.24em; color: #8a7a4a; margin-top: 50px; text-transform: uppercase; }
+  .cover.c7 .imprint { font-family: 'Inter', sans-serif; font-size: 12px; letter-spacing: 0.3em; color: #b8a878; margin-top: auto; padding-bottom: 10px; }
+
+  .cover.c8 {
+    background: #1f1a14; color: #f4ead6; padding: 0; flex-direction: column; align-items: stretch;
+  }
+  .cover.c8 .img { flex: 1; background-image: url('https://upload.wikimedia.org/wikipedia/commons/0/0f/James_Tissot_%281836-1902%29_-_The_Ball_on_Shipboard_-_N04892_-_National_Gallery.jpg'); background-size: cover; background-position: 32% 22%; }
+  .cover.c8 .band { background: linear-gradient(0deg, #5a3a1c 0%, #6a4a2c 100%); padding: 30px 26px 28px; color: #fdf3d8; border-top: 3px solid #d4b46c; text-align: center; }
+  .cover.c8 .a { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.3em; opacity: 0.9; }
+  .cover.c8 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 38px; line-height: 1.0; margin-top: 8px; }
+
+  .cover.c9 {
+    background: #f4eddc; color: #3a2a14; padding: 28px 28px 0;
+    flex-direction: column; gap: 18px; text-align: center;
+    border: 1px solid #d8c89c; align-items: stretch;
+  }
+  .cover.c9 .a-top { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.3em; color: #7a5a2c; padding-top: 6px; }
+  .cover.c9 .img { flex: 1; background-image: url('https://upload.wikimedia.org/wikipedia/commons/6/6f/Hassam_-_celia-thaxter-s-garden-appledore-isles-of-shoals.jpg'); background-size: cover; background-position: center; border: 1px solid #b88a3c; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5); }
+  .cover.c9 .footer { padding: 18px 0 22px; display: flex; flex-direction: column; gap: 10px; background: #f4eddc; }
+  .cover.c9 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 42px; line-height: 1.0; color: #5a2c14; }
+  .cover.c9 .orn { font-size: 24px; color: #b88a3c; }
+
+  .cover.c10 {
+    background: #f8eee0; color: #5a2828; padding: 0; flex-direction: column; align-items: stretch;
+  }
+  .cover.c10 .img { flex: 1; background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg/1280px-Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg'); background-size: cover; background-position: center 30%; }
+  .cover.c10 .frame { background: #f6e6cc; padding: 26px 24px 22px; border-top: 1px solid #d4a878; text-align: center; }
+  .cover.c10 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 38px; line-height: 1.0; color: #5a2c14; }
+  .cover.c10 .a { font-family: 'Cinzel', serif; font-size: 14px; letter-spacing: 0.28em; color: #8a4a2c; margin-top: 8px; }
+
+  .meta { max-width: 480px; margin: 0 auto; font-family: 'EB Garamond', serif; font-size: 15px; color: #5b5240; line-height: 1.55; }
+  .meta b { font-family: 'Cormorant Garamond', serif; font-style: italic; color: #1f1a14; font-size: 17px; display: block; margin-bottom: 4px; font-weight: 500; }
+  .meta .credit { font-family: 'Inter', sans-serif; font-size: 11px; color: #8a7e6c; margin-top: 14px; padding-top: 12px; border-top: 1px solid #ebe2cc; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top">
+    <a href="index.html">← all ten</a>
+    <div class="nav">
+      <a id="prev" href="?n=1">prev</a>
+      <span id="count" style="color:#a89c84">1 / 10</span>
+      <a id="next" href="?n=2">next</a>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="label" id="label">Cover 1 of 10</div>
+    <h1 class="title" id="caption">—</h1>
+
+    <div class="cover-stage">
+      <div class="cover" id="cover"></div>
+    </div>
+
+    <div class="meta" id="meta"></div>
+  </div>
+</div>
+
+<script>
+const data = [
+  { n:1, name:"Ivory & Botanical",
+    blurb:"Cream gradient background with a hairline double-rule inner frame. Italic Cormorant title in walnut-brown, Cinzel small-caps for imprint and author. Reads as a 1908 limited edition.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="top-tag">LODESTAR EDITIONS</div>
+           <div class="t">Pride<br>and<br>Prejudice</div>
+           <div class="orn">✤</div>
+           <div class="a">Jane Austen</div>` },
+  { n:2, name:"Sage & Cream",
+    blurb:"Pale eucalyptus ground, sage-grey hairline rules top and bottom of the title block. Small-caps Cinzel for headers and footers; ornamented mid-cover divider.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="header">LODESTAR · NO. 21</div>
+           <div class="frame">
+             <div class="orn">❦</div>
+             <div class="t">Howards<br>End</div>
+             <div class="a">E. M. Forster</div>
+           </div>
+           <div class="footer">A NEW EDITION · 1910</div>` },
+  { n:3, name:"Dusty Rose & Gold",
+    blurb:"Three-stop dusty-rose gradient with double-rule gold edges top and bottom. Pre-Raphaelite in feel without leaning on imagery. Italic oxblood title.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="mark">LODESTAR EDITIONS</div>
+           <div class="t">Tess<br>of the<br>d'Urbervilles</div>
+           <div class="orn">✦</div>
+           <div class="a">Thomas Hardy</div>` },
+  { n:4, name:"Sky & Slate",
+    blurb:"Pale blue ground, left-aligned modernist layout. Author at the head, title large in the body, imprint at the foot. Roman volume number in the upper right.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="num">XI</div>
+           <div class="author-block">F. Scott<br>Fitzgerald</div>
+           <div class="title-block"><div class="t">The<br>Great<br>Gatsby</div></div>
+           <div class="imprint">Lodestar Editions · 1925</div>` },
+  { n:5, name:"Sand & Terracotta",
+    blurb:"Cream body with a single terracotta band across the head, carrying the imprint in cream small-caps. Slightly warmer and more decorative than the Sky/Slate variant.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="stripe">LODESTAR · No. 33</div>
+           <div class="content">
+             <div class="t">David<br>Copperfield</div>
+             <div class="orn">⚓</div>
+             <div class="a">Charles Dickens</div>
+           </div>` },
+  { n:6, name:"Pale Gold & Black Serif",
+    blurb:"Champagne-gold ground. Cinzel small-caps author at the top of the central block, gold hairline divider, large serif title beneath, Roman-numeral year at the foot.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="pub">LODESTAR EDITIONS</div>
+           <div class="frame">
+             <div class="a">VIRGINIA WOOLF</div>
+             <div class="divider"></div>
+             <div class="t">Mrs<br>Dalloway</div>
+             <div class="orn">✧</div>
+           </div>
+           <div class="year">MCMXXV</div>` },
+  { n:7, name:"White & Single Ornament",
+    blurb:"The quietest of the seven. Bone-white ground inside a hairline frame, one large gold ornament at the centre, italic title, Cinzel author beneath. Penguin Modern Classics chastity.",
+    credit:"Typographic only. No image.",
+    inner:`<div class="orn-large">❦</div>
+           <div class="t">A Room<br>with a View</div>
+           <div class="a">E. M. Forster</div>
+           <div class="imprint">LODESTAR EDITIONS</div>` },
+  { n:8, name:"Anna Karenina · Tissot",
+    blurb:"Image-led. Tissot's deck-ball gives the cover Belle Époque colour and motion without quoting any specific Anna Karenina scene. Title block on a warm walnut band beneath, separated from the painting by a gold rule.",
+    credit:"James Tissot, <i>The Ball on Shipboard</i>, c. 1874. Tate Britain (public domain). Source: Wikimedia Commons.",
+    inner:`<div class="img"></div>
+           <div class="band">
+             <div class="a">LEO TOLSTOY</div>
+             <div class="t">Anna Karenina</div>
+           </div>` },
+  { n:9, name:"My Ántonia · Hassam",
+    blurb:"Framed-plate layout. Hassam's sunlit American garden sits inside a thin gold border, with the imprint above and the italic title and ornament below on cream. Bright, prairie-warm, daylight palette.",
+    credit:"Childe Hassam, <i>Celia Thaxter's Garden, Appledore, Isles of Shoals</i>, 1890. Metropolitan Museum of Art (public domain).",
+    inner:`<div class="a-top">WILLA CATHER</div>
+           <div class="img"></div>
+           <div class="footer">
+             <div class="t">My Ántonia</div>
+             <div class="orn">❀</div>
+           </div>` },
+  { n:10, name:"Age of Innocence · Renoir",
+    blurb:"Image dominates the upper two-thirds; lower third is a warm cream caption block with the title and author. Period-faithful to Wharton's 1870s New York subject — same social-dance world, just Parisian instead of Fifth Avenue.",
+    credit:"Pierre-Auguste Renoir, <i>Dance at Le Moulin de la Galette</i>, 1876. Musée d'Orsay (public domain).",
+    inner:`<div class="img"></div>
+           <div class="frame">
+             <div class="t">The Age<br>of Innocence</div>
+             <div class="a">EDITH WHARTON</div>
+           </div>` }
+];
+
+const params = new URLSearchParams(window.location.search);
+let n = parseInt(params.get('n') || '1', 10);
+if (n < 1) n = 1; if (n > 10) n = 10;
+const d = data[n - 1];
+
+const cover = document.getElementById('cover');
+cover.className = 'cover c' + n;
+cover.innerHTML = d.inner;
+
+document.getElementById('label').textContent = `Cover ${n} of 10`;
+document.getElementById('caption').textContent = d.name;
+document.getElementById('count').textContent = `${n} / 10`;
+document.getElementById('prev').href = '?n=' + (n > 1 ? n - 1 : 10);
+document.getElementById('next').href = '?n=' + (n < 10 ? n + 1 : 1);
+document.getElementById('meta').innerHTML =
+  `<b>${d.name}</b>${d.blurb}<div class="credit">${d.credit}</div>`;
+document.title = `Cover ${n} · ${d.name} · Lodestar mockup`;
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lodestar Cover Mockups — 2026-05-17</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cinzel:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #f8f5ee; color: #2b2620; font-family: 'EB Garamond', Georgia, serif; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 56px 32px 80px; }
+  h1.title { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 44px; letter-spacing: -0.01em; margin: 0 0 6px; color: #1f1a14; }
+  .kicker { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #8a7e6c; margin: 0 0 8px; }
+  .lede { font-family: 'EB Garamond', serif; font-size: 18px; line-height: 1.55; color: #4d4435; max-width: 680px; margin: 0 0 48px; }
+  hr.rule { border: 0; border-top: 1px solid #d8cdb8; margin: 36px 0 28px; }
+  .group-label { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #6a6052; margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 36px 28px; }
+  .card { display: flex; flex-direction: column; gap: 12px; }
+  .card .cap { font-family: 'EB Garamond', serif; font-size: 14px; color: #5b5240; line-height: 1.35; }
+  .card .cap b { display: block; font-family: 'Cormorant Garamond', serif; font-weight: 500; color: #1f1a14; font-size: 15.5px; margin-bottom: 2px; font-style: italic; }
+  .card .cap em { color: #8a7e6c; font-style: normal; font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-top: 4px; }
+  .cover-link { display: block; text-decoration: none; }
+
+  /* ============================================================ */
+  /* CORE COVER FRAME — all mockups share aspect ratio and shadow */
+  /* ============================================================ */
+  .cover {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    width: 100%;
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6) inset,
+      0 0 0 1px rgba(0,0,0,0.04),
+      0 12px 30px -14px rgba(40,30,20,0.30),
+      0 4px 10px -6px rgba(40,30,20,0.18);
+    font-family: 'Cormorant Garamond', serif;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .cover-link:hover .cover { transform: translateY(-3px); box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 0 0 1px rgba(0,0,0,0.04), 0 18px 40px -14px rgba(40,30,20,0.40), 0 6px 14px -6px rgba(40,30,20,0.22); }
+
+  /* ===================== 1. Ivory & Botanical ===================== */
+  .cover.c1 {
+    background: linear-gradient(180deg, #faf4e6 0%, #f1e8d2 100%);
+    color: #5a3a1c;
+    padding: 28px 22px 24px;
+    border: 1px solid #e3d6b6;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cover.c1::before {
+    content: ""; position: absolute; inset: 12px;
+    border: 1px solid #d8c89c; border-radius: 1px; pointer-events: none;
+  }
+  .cover.c1 .top-tag { font-family: 'Cinzel', serif; font-size: 9.5px; letter-spacing: 0.32em; color: #9a7a3c; margin-top: 6px; }
+  .cover.c1 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 30px; line-height: 1.05; text-align: center; color: #4a2a0c; margin: auto 0; }
+  .cover.c1 .orn { font-size: 22px; color: #b8902c; margin: 8px 0; }
+  .cover.c1 .a { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.22em; color: #7a5a1c; text-transform: uppercase; }
+
+  /* ===================== 2. Sage & Cream ====================== */
+  .cover.c2 {
+    background: #e8e9d8;
+    color: #2c3a24;
+    padding: 32px 22px;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+  }
+  .cover.c2 .header { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.35em; color: #6a7858; padding-top: 8px; }
+  .cover.c2 .frame { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 14px; border-top: 1px solid #aebb96; border-bottom: 1px solid #aebb96; margin: 18px 0; padding: 18px 0; width: 100%; }
+  .cover.c2 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 30px; line-height: 1.0; letter-spacing: -0.005em; color: #243018; }
+  .cover.c2 .orn { font-size: 18px; color: #6a7858; }
+  .cover.c2 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 14px; color: #4c5a3a; }
+  .cover.c2 .footer { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 0.28em; color: #6a7858; padding-bottom: 4px; }
+
+  /* ============== 3. Dusty Rose & Gold (Pre-Raphaelite feel) ============== */
+  .cover.c3 {
+    background: linear-gradient(160deg, #f0d8d2 0%, #e8c8c0 50%, #f0d8d2 100%);
+    color: #5a2828;
+    padding: 26px 20px;
+    align-items: center;
+    text-align: center;
+    border-top: 4px double #b88a5c;
+    border-bottom: 4px double #b88a5c;
+  }
+  .cover.c3 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 32px; line-height: 1.0; color: #4a1a1a; margin-top: 56px; }
+  .cover.c3 .orn { font-size: 28px; color: #b88a5c; margin: 14px 0 18px; line-height: 1; }
+  .cover.c3 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 16px; color: #6a3a30; }
+  .cover.c3 .mark { position: absolute; top: 20px; left: 0; right: 0; text-align: center; font-family: 'Cinzel', serif; font-size: 9.5px; letter-spacing: 0.4em; color: #8a4a3a; }
+
+  /* ===================== 4. Sky Blue & Slate ====================== */
+  .cover.c4 {
+    background: #d6e2ea;
+    color: #1a2a3a;
+    padding: 30px 22px;
+    justify-content: space-between;
+    align-items: stretch;
+    text-align: left;
+  }
+  .cover.c4::after { content: ""; position: absolute; left: 22px; right: 22px; top: 56px; height: 1px; background: #6a8aa2; }
+  .cover.c4 .author-block { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 0.16em; color: #335068; text-transform: uppercase; }
+  .cover.c4 .title-block { flex: 1; display: flex; align-items: center; }
+  .cover.c4 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 38px; line-height: 1.0; color: #1a2a3a; }
+  .cover.c4 .imprint { font-family: 'Inter', sans-serif; font-size: 9.5px; letter-spacing: 0.3em; color: #5a7a92; text-transform: uppercase; }
+  .cover.c4 .num { position: absolute; top: 22px; right: 24px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.2em; color: #335068; }
+
+  /* ===================== 5. Sand & Terracotta ====================== */
+  .cover.c5 {
+    background: #efe4cd;
+    color: #6a3a1a;
+    padding: 26px 22px;
+    align-items: center;
+    text-align: center;
+  }
+  .cover.c5 .stripe { position: absolute; top: 0; left: 0; right: 0; height: 56px; background: #c8784a; display: flex; align-items: center; justify-content: center; color: #fdf7e4; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.28em; }
+  .cover.c5 .content { margin-top: 90px; display: flex; flex-direction: column; align-items: center; gap: 16px; flex: 1; justify-content: center; }
+  .cover.c5 .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 30px; line-height: 1.02; color: #5a2c14; }
+  .cover.c5 .orn { font-size: 22px; color: #c8784a; }
+  .cover.c5 .a { font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px; color: #8a5234; }
+
+  /* ===================== 6. Pale Gold & Black serif ====================== */
+  .cover.c6 {
+    background: #f6efd8;
+    color: #1a1a14;
+    padding: 28px 22px;
+    align-items: center;
+    text-align: center;
+    justify-content: space-between;
+  }
+  .cover.c6 .pub { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.32em; color: #8a6a14; padding-top: 10px; }
+  .cover.c6 .frame { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; align-items: center; padding: 0 6px; }
+  .cover.c6 .a { font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 0.22em; color: #5a4a18; }
+  .cover.c6 .divider { width: 38px; height: 1px; background: #c2a634; margin: 4px 0; }
+  .cover.c6 .t { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 32px; line-height: 1.0; color: #1a1a14; padding: 0 4px; }
+  .cover.c6 .orn { color: #c2a634; font-size: 20px; margin-top: 6px; }
+  .cover.c6 .year { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; color: #8a6a14; padding-bottom: 6px; }
+
+  /* ===================== 7. White & Single Ornament ====================== */
+  .cover.c7 {
+    background: #fbfaf5;
+    color: #2c2620;
+    padding: 36px 24px;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #ebe2cc;
+  }
+  .cover.c7::before {
+    content: ""; position: absolute; top: 20px; bottom: 20px; left: 20px; right: 20px;
+    border: 1px solid #e3d6b6; pointer-events: none;
+  }
+  .cover.c7 .orn-large { font-size: 64px; color: #c8a850; line-height: 1; margin-top: 60px; margin-bottom: 30px; font-family: serif; }
+  .cover.c7 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 26px; line-height: 1.1; color: #2c2620; padding: 0 6px; }
+  .cover.c7 .a { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 0.24em; color: #8a7a4a; margin-top: 30px; text-transform: uppercase; }
+  .cover.c7 .imprint { font-family: 'Inter', sans-serif; font-size: 9px; letter-spacing: 0.3em; color: #b8a878; margin-top: auto; padding-bottom: 6px; }
+
+  /* ===================== 8. PAINTING — Anna Karenina (Tissot) ====================== */
+  .cover.c8 {
+    background: #1f1a14;
+    color: #f4ead6;
+    padding: 0;
+    align-items: stretch;
+    text-align: center;
+    flex-direction: column;
+  }
+  .cover.c8 .img {
+    flex: 1;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/0/0f/James_Tissot_%281836-1902%29_-_The_Ball_on_Shipboard_-_N04892_-_National_Gallery.jpg');
+    background-size: cover;
+    background-position: 32% 22%;
+  }
+  .cover.c8 .band {
+    background: linear-gradient(0deg, #5a3a1c 0%, #6a4a2c 100%);
+    padding: 18px 16px 16px;
+    color: #fdf3d8;
+    border-top: 2px solid #d4b46c;
+  }
+  .cover.c8 .a { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; opacity: 0.85; }
+  .cover.c8 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 22px; line-height: 1.0; margin-top: 4px; }
+
+  /* ===================== 9. PAINTING — My Ántonia (Hassam) ====================== */
+  .cover.c9 {
+    background: #f4eddc;
+    color: #3a2a14;
+    padding: 18px 18px 0;
+    align-items: stretch;
+    text-align: center;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #d8c89c;
+  }
+  .cover.c9 .a-top {
+    font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.3em; color: #7a5a2c; padding-top: 4px;
+  }
+  .cover.c9 .img {
+    flex: 1;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/6/6f/Hassam_-_celia-thaxter-s-garden-appledore-isles-of-shoals.jpg');
+    background-size: cover;
+    background-position: center;
+    border: 1px solid #b88a3c;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+  }
+  .cover.c9 .footer {
+    padding: 10px 0 14px;
+    display: flex; flex-direction: column; gap: 6px;
+    background: #f4eddc;
+  }
+  .cover.c9 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 24px; line-height: 1.0; color: #5a2c14; }
+  .cover.c9 .orn { font-size: 14px; color: #b88a3c; }
+
+  /* ===================== 10. PAINTING — Age of Innocence (Renoir) ====================== */
+  .cover.c10 {
+    background: #f8eee0;
+    color: #5a2828;
+    padding: 0;
+    align-items: stretch;
+    text-align: center;
+    flex-direction: column;
+  }
+  .cover.c10 .img {
+    flex: 1;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg/1280px-Renoir%2C_Pierre-Auguste_-_Dance_at_Le_Moulin_de_la_Galette%2C_1876.jpg');
+    background-size: cover;
+    background-position: center 30%;
+  }
+  .cover.c10 .frame {
+    background: #f6e6cc;
+    padding: 16px 14px 14px;
+    border-top: 1px solid #d4a878;
+  }
+  .cover.c10 .t { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: 22px; line-height: 1.0; color: #5a2c14; }
+  .cover.c10 .a { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 0.28em; color: #8a4a2c; margin-top: 4px; }
+
+  /* layout for the painting-cover credits */
+  .credit { font-family: 'Inter', sans-serif; font-size: 10.5px; color: #8a7e6c; line-height: 1.4; margin-top: 4px; }
+  .credit b { color: #5b5240; font-weight: 500; }
+
+  .pair-note { font-family: 'EB Garamond', serif; font-style: italic; font-size: 15px; color: #6a6052; max-width: 720px; margin: 22px auto 0; text-align: center; }
+  footer { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.16em; color: #a89c84; text-align: center; padding: 56px 0 0; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <p class="kicker">Lodestar Editions · cover redesigns</p>
+  <h1 class="title">Ten mockups, brighter palette</h1>
+  <p class="lede">
+    The launch covers ran dark — jewel-tone cloths against gold leaf, an
+    approach borrowed from late-Victorian publishers' boards. The redesigns
+    below test a lighter register: ivory, sage, dusty rose, sky, sand, pale
+    gold, and three with public-domain paintings on the front. Each cover
+    links to its own page for higher-resolution review.
+  </p>
+
+  <hr class="rule">
+  <p class="group-label">Typographic covers (7)</p>
+
+  <div class="grid">
+
+    <a class="cover-link" href="cover.html?n=1">
+      <div class="cover c1">
+        <div class="top-tag">LODESTAR EDITIONS</div>
+        <div class="t">Pride<br>and<br>Prejudice</div>
+        <div class="orn">✤</div>
+        <div class="a">Jane Austen</div>
+      </div>
+      <div class="cap"><b>1 · Ivory &amp; Botanical</b>Cream gradient, double-rule frame, antiqued gold. Reads as a small chapbook from 1908.<em>Cover 1 of 10</em></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=2">
+      <div class="cover c2">
+        <div class="header">LODESTAR · NO. 21</div>
+        <div class="frame">
+          <div class="orn">❦</div>
+          <div class="t">Howards<br>End</div>
+          <div class="a">E. M. Forster</div>
+        </div>
+        <div class="footer">A NEW EDITION · 1910</div>
+      </div>
+      <div class="cap"><b>2 · Sage &amp; Cream</b>Pale eucalyptus ground, hairline rules, Cinzel small-caps headers and footers.<em>Cover 2 of 10</em></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=3">
+      <div class="cover c3">
+        <div class="mark">LODESTAR EDITIONS</div>
+        <div class="t">Tess<br>of the<br>d'Urbervilles</div>
+        <div class="orn">✦</div>
+        <div class="a">Thomas Hardy</div>
+      </div>
+      <div class="cap"><b>3 · Dusty Rose &amp; Gold</b>Pre-Raphaelite-adjacent. Double rule top and bottom. Italic title in oxblood serif.<em>Cover 3 of 10</em></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=4">
+      <div class="cover c4">
+        <div class="num">XI</div>
+        <div class="author-block">F. Scott<br>Fitzgerald</div>
+        <div class="title-block">
+          <div class="t">The<br>Great<br>Gatsby</div>
+        </div>
+        <div class="imprint">Lodestar Editions · 1925</div>
+      </div>
+      <div class="cap"><b>4 · Sky &amp; Slate</b>Pale blue ground, left-aligned, modernist. Author up top, title large in the body, imprint at foot.<em>Cover 4 of 10</em></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=5">
+      <div class="cover c5">
+        <div class="stripe">LODESTAR · No. 33</div>
+        <div class="content">
+          <div class="t">David<br>Copperfield</div>
+          <div class="orn">⚓</div>
+          <div class="a">Charles Dickens</div>
+        </div>
+      </div>
+      <div class="cap"><b>5 · Sand &amp; Terracotta</b>Cream body with a single terracotta band at the head. Warmer, more decorative than 4.<em>Cover 5 of 10</em></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=6">
+      <div class="cover c6">
+        <div class="pub">LODESTAR EDITIONS</div>
+        <div class="frame">
+          <div class="a">VIRGINIA WOOLF</div>
+          <div class="divider"></div>
+          <div class="t">Mrs<br>Dalloway</div>
+          <div class="orn">✧</div>
+        </div>
+        <div class="year">MCMXXV</div>
+      </div>
+      <div class="cap"><b>6 · Pale Gold &amp; Black Serif</b>Champagne ground, Cinzel small-caps author, large serif title. Roman numeral year.<em>Cover 6 of 10</em></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=7">
+      <div class="cover c7">
+        <div class="orn-large">❦</div>
+        <div class="t">A Room<br>with a View</div>
+        <div class="a">E. M. Forster</div>
+        <div class="imprint">LODESTAR EDITIONS</div>
+      </div>
+      <div class="cap"><b>7 · White &amp; Single Ornament</b>Quietest of the set. One large gold ornament; italic title; nothing else. Penguin Modern Classics chastity.<em>Cover 7 of 10</em></div>
+    </a>
+
+  </div>
+
+  <hr class="rule">
+  <p class="group-label">Painting covers (3) · PD-verified, vision-audited</p>
+
+  <div class="grid">
+
+    <a class="cover-link" href="cover.html?n=8">
+      <div class="cover c8">
+        <div class="img"></div>
+        <div class="band">
+          <div class="a">LEO TOLSTOY</div>
+          <div class="t">Anna Karenina</div>
+        </div>
+      </div>
+      <div class="cap"><b>8 · Anna Karenina · Tissot</b>James Tissot, <i>The Ball on Shipboard</i> (1874, Tate). Belle Époque deck-ball, bright colour, balanced.<em>Cover 8 of 10</em><div class="credit"><b>Image:</b> James Tissot, <i>The Ball on Shipboard</i>, 1874. Tate Britain (PD).</div></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=9">
+      <div class="cover c9">
+        <div class="a-top">WILLA CATHER</div>
+        <div class="img"></div>
+        <div class="footer">
+          <div class="t">My Ántonia</div>
+          <div class="orn">❀</div>
+        </div>
+      </div>
+      <div class="cap"><b>9 · My Ántonia · Hassam</b>Childe Hassam, <i>Celia Thaxter's Garden, Appledore</i> (1890). American Impressionist garden — sunlit, calm, prairie-adjacent in palette.<em>Cover 9 of 10</em><div class="credit"><b>Image:</b> Childe Hassam, <i>Celia Thaxter's Garden, Appledore, Isles of Shoals</i>, 1890. Metropolitan Museum (PD).</div></div>
+    </a>
+
+    <a class="cover-link" href="cover.html?n=10">
+      <div class="cover c10">
+        <div class="img"></div>
+        <div class="frame">
+          <div class="t">The Age<br>of Innocence</div>
+          <div class="a">EDITH WHARTON</div>
+        </div>
+      </div>
+      <div class="cap"><b>10 · The Age of Innocence · Renoir</b>Pierre-Auguste Renoir, <i>Dance at Le Moulin de la Galette</i> (1876). Belle Époque social dance, dappled light. Period-faithful to Wharton's 1870s subject.<em>Cover 10 of 10</em><div class="credit"><b>Image:</b> Pierre-Auguste Renoir, <i>Dance at Le Moulin de la Galette</i>, 1876. Musée d'Orsay (PD).</div></div>
+    </a>
+
+  </div>
+
+  <p class="pair-note">All ten covers also viewable individually at <code>/mansion/cover-mockups/cover.html?n=1</code> through <code>?n=10</code>.</p>
+
+  <footer>Reading Mansion · Lodestar Editions · cover study · 2026-05-17</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+# robots.txt for The Reading Mansion (newcharterventures.com/mansion)
+# A product of New Charter Ventures LLC.
+
+# Standard search engines: welcome.
+User-agent: *
+Allow: /
+
+# AI training crawlers: not permitted to use Site content for model training,
+# dataset construction, or commercial AI products. This signals our intent
+# under emerging industry norms (IETF "ai.txt", Spawning ai.txt, and the
+# robots.txt extensions adopted by major AI labs). It is not a license; all
+# content remains subject to /mansion/about/terms.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: FacebookBot
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+# Content sourcing note: Lodestar texts are public-domain works from Project
+# Gutenberg / Standard Ebooks / Internet Archive; films stream via iframe
+# from archive.org; Folio plates are CC0 from the Met. Our editorial work
+# (introductions, translations, audio, design) is © New Charter Ventures.
+# See /mansion/about/credits.
+
+Sitemap: https://newcharterventures.com/mansion/sitemap.xml
